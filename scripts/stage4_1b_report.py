@@ -117,6 +117,11 @@ def trace_evidence() -> dict:
             for r in results
             if not r["passed"] and r["goal_predicate_holds"] is not False
         ],
+        "consistency_failures": [
+            {"episode": r["episode"], "failures": r["consistency_failures"]}
+            for r in results
+            if r["consistency_failures"]
+        ],
         "step_failures": sum(r["steps"] - r["steps_ok"] for r in results),
         "per_episode": results,
     }
@@ -256,10 +261,11 @@ def main() -> int:
         and cli["unregistered_tool"]["jail_entries"] == 0,
         "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 309,
         "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
-        "predicate_failures_only_the_documented_disagreement": {
-            episode["episode"] for episode in traces["predicate_failures"]
-        }
-        == {"T2-10"},
+        "every_episode_passes_every_step_and_predicate": traces[
+            "episodes_passing_every_step_and_predicate"
+        ]
+        == traces["episodes"],
+        "no_episode_is_internally_inconsistent": not traces["consistency_failures"],
     }
 
     summary = {
@@ -280,7 +286,7 @@ def main() -> int:
         "approval_path": approval,
         "trace_runs": {k: traces[k] for k in (
             "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
-            "step_failures", "predicate_failures", "other_failures",
+            "step_failures", "predicate_failures", "other_failures", "consistency_failures",
         )},
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),

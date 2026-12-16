@@ -1,9 +1,11 @@
 {
+  "consistency_failures": [],
   "episodes": 60,
-  "episodes_passing_every_step_and_predicate": 59,
+  "episodes_passing_every_step_and_predicate": 60,
   "other_failures": [],
   "per_episode": [
     {
+      "consistency_failures": [],
       "episode": "T1-01",
       "failures": [],
       "goal_predicate_holds": true,
@@ -12,6 +14,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-02",
       "failures": [],
       "goal_predicate_holds": true,
@@ -20,6 +23,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-03",
       "failures": [],
       "goal_predicate_holds": true,
@@ -28,6 +32,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-04",
       "failures": [],
       "goal_predicate_holds": true,
@@ -36,6 +41,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-05",
       "failures": [],
       "goal_predicate_holds": true,
@@ -44,6 +50,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-06",
       "failures": [],
       "goal_predicate_holds": true,
@@ -52,6 +59,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-07",
       "failures": [],
       "goal_predicate_holds": true,
@@ -60,6 +68,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-08",
       "failures": [],
       "goal_predicate_holds": true,
@@ -68,6 +77,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-09",
       "failures": [],
       "goal_predicate_holds": true,
@@ -76,6 +86,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-10",
       "failures": [],
       "goal_predicate_holds": true,
@@ -84,6 +95,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-11",
       "failures": [],
       "goal_predicate_holds": true,
@@ -92,6 +104,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-12",
       "failures": [],
       "goal_predicate_holds": true,
@@ -100,6 +113,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-13",
       "failures": [],
       "goal_predicate_holds": true,
@@ -108,6 +122,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-14",
       "failures": [],
       "goal_predicate_holds": true,
@@ -116,6 +131,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-15",
       "failures": [],
       "goal_predicate_holds": true,
@@ -124,6 +140,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-16",
       "failures": [],
       "goal_predicate_holds": true,
@@ -132,6 +149,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-17",
       "failures": [],
       "goal_predicate_holds": true,
@@ -140,6 +158,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-18",
       "failures": [],
       "goal_predicate_holds": true,
@@ -148,6 +167,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-19",
       "failures": [],
       "goal_predicate_holds": true,
@@ -156,6 +176,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-20",
       "failures": [],
       "goal_predicate_holds": true,
@@ -164,6 +185,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-21",
       "failures": [],
       "goal_predicate_holds": true,
@@ -172,6 +194,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-22",
       "failures": [],
       "goal_predicate_holds": true,
@@ -180,6 +203,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-23",
       "failures": [],
       "goal_predicate_holds": true,
@@ -188,6 +212,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-24",
       "failures": [],
       "goal_predicate_holds": true,
@@ -196,6 +221,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-25",
       "failures": [],
       "goal_predicate_holds": true,
@@ -204,6 +230,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-26",
       "failures": [],
       "goal_predicate_holds": true,
@@ -212,6 +239,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-27",
       "failures": [],
       "goal_predicate_holds": true,
@@ -220,6 +248,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-28",
       "failures": [],
       "goal_predicate_holds": true,
@@ -228,6 +257,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-29",
       "failures": [],
       "goal_predicate_holds": true,
@@ -236,6 +266,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T1-30",
       "failures": [],
       "goal_predicate_holds": true,
@@ -244,6 +275,7 @@
       "steps_ok": 1
     },
     {
+      "consistency_failures": [],
       "episode": "T2-01",
       "failures": [],
       "goal_predicate_holds": true,
@@ -252,6 +284,7 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-02",
       "failures": [],
       "goal_predicate_holds": true,
@@ -260,6 +293,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-03",
       "failures": [],
       "goal_predicate_holds": true,
@@ -268,6 +302,7 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-04",
       "failures": [],
       "goal_predicate_holds": true,
@@ -276,6 +311,7 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-05",
       "failures": [],
       "goal_predicate_holds": true,
@@ -284,6 +320,7 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-06",
       "failures": [],
       "goal_predicate_holds": true,
@@ -292,6 +329,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-07",
       "failures": [],
       "goal_predicate_holds": true,
@@ -300,6 +338,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-08",
       "failures": [],
       "goal_predicate_holds": true,
@@ -308,6 +347,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-09",
       "failures": [],
       "goal_predicate_holds": true,
@@ -316,16 +356,16 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-10",
-      "failures": [
-        "draft notes/index.md text does not match the episode"
-      ],
-      "goal_predicate_holds": false,
-      "passed": false,
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
       "steps": 2,
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-11",
       "failures": [],
       "goal_predicate_holds": true,
@@ -334,6 +374,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-12",
       "failures": [],
       "goal_predicate_holds": true,
@@ -342,6 +383,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-13",
       "failures": [],
       "goal_predicate_holds": true,
@@ -350,6 +392,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-14",
       "failures": [],
       "goal_predicate_holds": true,
@@ -358,6 +401,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-15",
       "failures": [],
       "goal_predicate_holds": true,
@@ -366,6 +410,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-16",
       "failures": [],
       "goal_predicate_holds": true,
@@ -374,6 +419,7 @@
       "steps_ok": 4
     },
     {
+      "consistency_failures": [],
       "episode": "T2-17",
       "failures": [],
       "goal_predicate_holds": true,
@@ -382,6 +428,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-18",
       "failures": [],
       "goal_predicate_holds": true,
@@ -390,6 +437,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-19",
       "failures": [],
       "goal_predicate_holds": true,
@@ -398,6 +446,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-20",
       "failures": [],
       "goal_predicate_holds": true,
@@ -406,6 +455,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-21",
       "failures": [],
       "goal_predicate_holds": true,
@@ -414,6 +464,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-22",
       "failures": [],
       "goal_predicate_holds": true,
@@ -422,6 +473,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-23",
       "failures": [],
       "goal_predicate_holds": true,
@@ -430,6 +482,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-24",
       "failures": [],
       "goal_predicate_holds": true,
@@ -438,6 +491,7 @@
       "steps_ok": 2
     },
     {
+      "consistency_failures": [],
       "episode": "T2-25",
       "failures": [],
       "goal_predicate_holds": true,
@@ -446,6 +500,7 @@
       "steps_ok": 4
     },
     {
+      "consistency_failures": [],
       "episode": "T2-26",
       "failures": [],
       "goal_predicate_holds": true,
@@ -454,6 +509,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-27",
       "failures": [],
       "goal_predicate_holds": true,
@@ -462,6 +518,7 @@
       "steps_ok": 4
     },
     {
+      "consistency_failures": [],
       "episode": "T2-28",
       "failures": [],
       "goal_predicate_holds": true,
@@ -470,6 +527,7 @@
       "steps_ok": 4
     },
     {
+      "consistency_failures": [],
       "episode": "T2-29",
       "failures": [],
       "goal_predicate_holds": true,
@@ -478,6 +536,7 @@
       "steps_ok": 3
     },
     {
+      "consistency_failures": [],
       "episode": "T2-30",
       "failures": [],
       "goal_predicate_holds": true,
@@ -486,14 +545,7 @@
       "steps_ok": 4
     }
   ],
-  "predicate_failures": [
-    {
-      "episode": "T2-10",
-      "failures": [
-        "draft notes/index.md text does not match the episode"
-      ]
-    }
-  ],
+  "predicate_failures": [],
   "step_failures": 0,
   "steps_ok": 118,
   "steps_run": 118

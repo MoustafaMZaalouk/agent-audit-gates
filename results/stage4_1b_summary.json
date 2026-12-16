@@ -7,11 +7,12 @@
     "delete_purges_fresh_process": true,
     "delete_purges_live_surface": true,
     "escape_fixtures_still_all_rejected": true,
+    "every_episode_passes_every_step_and_predicate": true,
     "every_trace_step_succeeds": true,
+    "no_episode_is_internally_inconsistent": true,
     "overwrite_leaves_no_text_under_store_root": true,
     "overwrite_purges_fresh_process": true,
     "overwrite_purges_live_surface": true,
-    "predicate_failures_only_the_documented_disagreement": true,
     "scope_is_the_amended_version": true,
     "suite_green": true,
     "suite_is_deterministic": true,
@@ -67,8 +68,8 @@
     "rejected_by_read_resolver": 36,
     "rejected_by_write_resolver": 36
   },
-  "generated_at_utc": "2026-12-16T10:26:33+00:00",
-  "git_commit": "6db387fbc997370dd539902a6fd101b01146ad48",
+  "generated_at_utc": "2026-12-16T10:30:19+00:00",
+  "git_commit": "036254d0208ae18f6e2877a4e4f346d3fc54014e",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -133,19 +134,13 @@
   "slice": "4.1b",
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 118,
+  "tests_run": 120,
   "trace_runs": {
+    "consistency_failures": [],
     "episodes": 60,
-    "episodes_passing_every_step_and_predicate": 59,
+    "episodes_passing_every_step_and_predicate": 60,
     "other_failures": [],
-    "predicate_failures": [
-      {
-        "episode": "T2-10",
-        "failures": [
-          "draft notes/index.md text does not match the episode"
-        ]
-      }
-    ],
+    "predicate_failures": [],
     "step_failures": 0,
     "steps_ok": 118,
     "steps_run": 118

@@ -95,10 +95,12 @@ test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.
 test_no_overwrite_carries_empty_text (tests.test_suite_integration.SuiteClaimTests) ... ok
 test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
-test_every_failure_is_the_documented_disagreement (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_episode_is_internally_consistent (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_episode_satisfies_its_goal_predicate (tests.test_suite_traces.TraceRunTests) ... ok
 test_every_step_of_every_trace_succeeds (tests.test_suite_traces.TraceRunTests) ... ok
-test_only_the_documented_disagreement_fails_its_goal_predicate (tests.test_suite_traces.TraceRunTests) ... ok
+test_no_episode_fails_at_all (tests.test_suite_traces.TraceRunTests) ... ok
 test_t2_11_holds_without_being_pinned (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_runner_holds_no_repair_logic (tests.test_suite_traces.TraceRunTests) ... ok
 test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
@@ -120,6 +122,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 118 tests in 0.628s
+Ran 120 tests in 0.684s
 
 OK

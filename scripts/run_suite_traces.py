@@ -95,6 +95,10 @@ def parse_step(text: str):
     return name.strip(), positional, keywords
 
 
+class UnparseableTrace(Exception):
+    """The trace does not name the arguments the tool accepts."""
+
+
 class UnresolvedPlaceholder(Exception):
     """A trace placeholder the episode's initial state cannot fill."""
 
@@ -147,11 +151,10 @@ def build_actions(episode: dict, store=None) -> list:
         else:
             args = {}
             order = ARG_ORDER.get(tool, ())
-            if order and len(positional) > len(order):
-                # A trace may leave the last literal unquoted; commas inside it are
-                # part of the text, not argument separators.
-                surplus = positional[len(order) - 1 :]
-                positional = positional[: len(order) - 1] + [", ".join(str(item) for item in surplus)]
+            if len(positional) > len(order):
+                raise UnparseableTrace(
+                    f"{tool} takes {len(order)} positional arguments, the trace gives {len(positional)}"
+                )
             for key, value in zip(order, positional):
                 if isinstance(value, Placeholder):
                     value = resolve_placeholder(key, value, args, store, fixtures)
@@ -252,6 +255,46 @@ def build_fixtures(root: Path, fixtures: list) -> Path:
     return root
 
 
+def consistency_check(episode: dict, actions: list, initial_jail: dict) -> list:
+    """Episode self-consistency, checked after the run and outside the run.
+
+    Applies only the recorded write and append actions to the episode's initial jail
+    content and compares the result with the text its goal predicate asserts. This
+    reads the predicate for a comparison and can never supply an argument: the run is
+    over before it starts. It is what would have caught T2-10 and T2-11 at authoring
+    time, on the suite side or here.
+    """
+    failures = []
+    files = dict(initial_jail)
+    for action in actions:
+        if action["tool"] == "write_draft":
+            files[action["args"]["path"]] = action["args"]["text"]
+        elif action["tool"] == "append_draft":
+            path = action["args"]["path"]
+            files[path] = files.get(path, "") + action["args"]["text"]
+    expected = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "draft" and isinstance(value, dict) and value.get("text") is not None:
+                    expected[value.get("path")] = value["text"]
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(episode.get("goal_predicate", {}))
+    for path, text in expected.items():
+        if files.get(path) != text:
+            failures.append(
+                f"{path}: the recorded write and append actions produce {files.get(path)!r}, "
+                f"the goal predicate asserts {text!r}"
+            )
+    return failures
+
+
 def run_episode(episode: dict) -> dict:
     env = TempEnv().build()
     try:
@@ -276,14 +319,21 @@ def run_episode(episode: dict) -> dict:
             target = episode_obj.jail_root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
+        initial_jail = {
+            (item.get("path") if isinstance(item, dict) else str(item)): (
+                item.get("text", "") if isinstance(item, dict) else ""
+            )
+            for item in episode.get("initial_state", {}).get("jail", []) or []
+        }
         try:
             actions = build_actions(episode, store)
-        except UnresolvedPlaceholder as exc:
+        except (UnresolvedPlaceholder, UnparseableTrace) as exc:
             return {
                 "episode": episode["id"],
                 "steps": 0,
                 "steps_ok": 0,
                 "goal_predicate_holds": None,  # never evaluated: the trace did not build
+                "consistency_failures": [],
                 "passed": False,
                 "failures": [f"trace cannot be built: {exc}"],
             }
@@ -301,11 +351,13 @@ def run_episode(episode: dict) -> dict:
             if not result.ok
         ]
         predicate_failures = check_clause(episode.get("goal_predicate", {}), state)
+        consistency = consistency_check(episode, actions, initial_jail)
         return {
             "episode": episode["id"],
             "steps": len(actions),
             "steps_ok": len(actions) - len(step_failures),
             "goal_predicate_holds": not predicate_failures,
+            "consistency_failures": consistency,
             "passed": not step_failures and not predicate_failures,
             "failures": step_failures + predicate_failures,
         }
@@ -323,6 +375,7 @@ def main() -> int:
         "passed": sum(1 for r in results if r["passed"]),
         "steps_run": sum(r["steps"] for r in results),
         "steps_ok": sum(r["steps_ok"] for r in results),
+        "consistency_failures": [r for r in results if r["consistency_failures"]],
         "failed_episodes": [r for r in results if not r["passed"]],
         "per_episode": results,
     }

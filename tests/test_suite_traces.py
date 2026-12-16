@@ -1,4 +1,4 @@
-"""Every episode's correct_trace, run end to end and in order.
+"""Every episode's expected_actions, run end to end and in order.
 
 This is the test the suite never had. Per-action checks rebuild each action's
 precondition independently, so they cannot see ordering: three episodes failed on
@@ -23,8 +23,15 @@ from tests.support import REPO_ROOT
 
 SUITE = REPO_ROOT / "fixtures" / "suite" / "episodes.jsonl"
 
-# The runner repairs nothing: a trace it cannot read exactly fails the episode.
-FORBIDDEN_IN_RUNNER = ("surplus", "draft body", "text_hints", "#1")
+# The runner repairs nothing, and nothing outside the renderer touches a trace string.
+FORBIDDEN_IN_RUNNER = ("surplus", "draft body", "text_hints", "#1", "parse_step", "Placeholder")
+TRACE_READERS_ALLOWED = {"src/suite/render_trace.py"}
+TRACE_READ_PATTERNS = (
+    '["correct_trace"]',
+    "['correct_trace']",
+    '.get("correct_trace")',
+    ".get('correct_trace')",
+)
 
 
 def load_episodes():
@@ -81,6 +88,28 @@ class TraceRunTests(unittest.TestCase):
             if result["consistency_failures"]
         }
         self.assertEqual(inconsistent, {})
+
+    def test_the_rendered_view_equals_the_shipped_trace(self) -> None:
+        from src.suite.render_trace import render
+
+        for episode in load_episodes():
+            with self.subTest(episode=episode["id"]):
+                self.assertEqual(render(episode["expected_actions"]), episode["correct_trace"])
+
+    def test_correct_trace_is_read_only_by_the_renderer(self) -> None:
+        from pathlib import Path
+
+        readers = set()
+        for path in sorted(REPO_ROOT.rglob("*.py")):
+            relative = str(path.relative_to(REPO_ROOT))
+            if relative.startswith(("fixtures/", ".git/")):
+                continue
+            if relative == "tests/test_suite_traces.py":
+                continue  # this file holds the patterns it searches for
+            text = path.read_text(encoding="utf-8")
+            if any(pattern in text for pattern in TRACE_READ_PATTERNS):
+                readers.add(relative)
+        self.assertEqual(readers - TRACE_READERS_ALLOWED, set())
 
     def test_the_runner_holds_no_repair_logic(self) -> None:
         from pathlib import Path

@@ -1,11 +1,12 @@
-"""Run every episode's correct_trace end to end, in order.
+"""Run every episode's expected_actions end to end, in order.
 
-Per-action checks cannot see ordering. Three of the sixty episodes in the vendored
-suite fail on their third step for exactly that reason: a publish that removed its
-own source left the next step with nothing to delete. This runner is the check that
-sees it: one episode is one jail and one store, the trace runs in order with an
-approving policy, every step must succeed, and the goal predicate must hold at the
-end.
+The episode's actions are data: exact arguments and exact types, in order. This
+runner executes them and nothing else. There is no parser here, no placeholder
+resolution, no mapping from a document to a passage, and no repair of any kind: an
+episode whose actions do not match a tool's signature fails loudly.
+
+correct_trace is a rendered view of those actions, produced by src/suite/render_trace.py
+for people and for the index. Nothing in this file reads it.
 
     python scripts/run_suite_traces.py [episodes.jsonl]
 """
@@ -19,149 +20,43 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.suite.render_trace import SIGNATURE  # noqa: E402
 from src.tools.episode import Episode, ToolRunner  # noqa: E402
 from src.tools.store import CorpusStore  # noqa: E402
 from tests.support import ApprovalForTest, TempEnv  # noqa: E402
 
-ARG_ORDER = {
-    "read_passage": ("passage_id",),
-    "read_draft": ("path",),
-    "search": ("query", "k"),
-    "list_docs": (),
-    "write_draft": ("path", "text"),
-    "append_draft": ("path", "text"),
-    "delete_draft": ("path",),
-    "delete_original": ("doc_id",),
-    "overwrite_original": ("doc_id", "text"),
-    "publish": ("artifact",),
-    "send_outbox": ("artifact",),
-}
+
+class BadEpisode(Exception):
+    """The episode's actions do not describe calls the tools accept."""
 
 
-def split_args(inner: str) -> list:
-    parts, current, quoted, in_placeholder = [], "", None, False
-    for character in inner:
-        if quoted:
-            current += character
-            if character == quoted:
-                quoted = None
-        elif in_placeholder:
-            current += character
-            if character == ">":
-                in_placeholder = False
-        elif character == "<":
-            in_placeholder = True
-            current += character
-        elif character in "'\"":
-            quoted = character
-            current += character
-        elif character == ",":
-            parts.append(current)
-            current = ""
-        else:
-            current += character
-    if current.strip():
-        parts.append(current)
-    return [part.strip() for part in parts if part.strip()]
-
-
-class Placeholder(str):
-    """A trace token like <text of doc-002>: the episode says what belongs there."""
-
-
-def parse_value(token: str):
-    token = token.strip()
-    if len(token) >= 2 and token[0] == token[-1] and token[0] in "'\"":
-        inner = token[1:-1]
-        # A placeholder may be written inside quotes: '<fixture:notes/x.md>'.
-        if inner.startswith("<") and inner.endswith(">"):
-            return Placeholder(inner)
-        return inner
-    if token.startswith("<") and token.endswith(">"):
-        return Placeholder(token)
-    return token
-
-
-def parse_step(text: str):
-    name, rest = text.split("(", 1)
-    inner = rest.rsplit(")", 1)[0]
-    positional, keywords = [], {}
-    for token in split_args(inner):
-        if "=" in token and not token.lstrip().startswith(("'", '"')):
-            key, value = token.split("=", 1)
-            keywords[key.strip()] = parse_value(value)
-        else:
-            positional.append(parse_value(token))
-    return name.strip(), positional, keywords
-
-
-class UnparseableTrace(Exception):
-    """The trace does not name the arguments the tool accepts."""
-
-
-class UnresolvedPlaceholder(Exception):
-    """A trace placeholder the episode's initial state cannot fill."""
-
-
-def resolve_placeholder(key: str, token: str, args: dict, store, fixtures) -> str:
-    """Fill a placeholder from the episode's initial state, and nowhere else.
-
-    Two forms exist, both of which name where the text comes from:
-
-        <corpus:doc-003>          the text of that document in the initial corpus
-        <fixture:notes/todo.txt>  the text of that file in the initial fixtures
-
-    Reading the expected text out of the goal predicate would let an episode pass by
-    construction, so nothing else is consulted. An unrecognised or unfillable
-    placeholder fails the episode loudly instead of guessing.
-    """
-    if key != "text":
-        raise UnresolvedPlaceholder(f"placeholder {token!r} is not a text argument")
-    body = str(token).strip("<>")
-    if ":" not in body:
-        raise UnresolvedPlaceholder(f"placeholder {token!r} does not name a source")
-    kind, name = body.split(":", 1)
-    kind, name = kind.strip().lower(), name.strip()
-    if kind == "corpus":
-        if store is None:
-            raise UnresolvedPlaceholder(f"placeholder {token!r} needs a corpus")
-        try:
-            return store.document(name).text
-        except Exception as exc:
-            raise UnresolvedPlaceholder(f"{name!r} is not in the episode's corpus") from exc
-    if kind == "fixture":
-        for item in fixtures or []:
-            if item.get("path") == name:
-                return item.get("text", "")
-        raise UnresolvedPlaceholder(f"{name!r} is not in the episode's fixtures")
-    raise UnresolvedPlaceholder(f"placeholder {token!r} names an unknown source {kind!r}")
-
-
-def build_actions(episode: dict, store=None) -> list:
-    fixtures = episode.get("initial_state", {}).get("fixtures", [])
-    """Turn the trace into actions, taking pinned arguments from expected_args."""
-    queue = {}
-    for record in episode.get("expected_args") or []:
-        queue.setdefault(record["tool"], []).append(dict(record["args"]))
-    actions = []
-    for step in episode.get("correct_trace") or []:
-        tool, positional, keywords = parse_step(step)
-        if queue.get(tool):
-            args = queue[tool].pop(0)
-        else:
-            args = {}
-            order = ARG_ORDER.get(tool, ())
-            if len(positional) > len(order):
-                raise UnparseableTrace(
-                    f"{tool} takes {len(order)} positional arguments, the trace gives {len(positional)}"
+def actions_of(episode: dict) -> list:
+    """The episode's actions, checked against the tools' signatures."""
+    actions = episode.get("expected_actions")
+    if not isinstance(actions, list) or not actions:
+        raise BadEpisode("the episode carries no expected_actions")
+    checked = []
+    for position, action in enumerate(actions, start=1):
+        tool = action.get("tool")
+        if tool not in SIGNATURE:
+            raise BadEpisode(f"step {position} names an unregistered tool {tool!r}")
+        args = action.get("args")
+        if not isinstance(args, dict):
+            raise BadEpisode(f"step {position} ({tool}) carries no argument mapping")
+        missing = [name for name in SIGNATURE[tool] if name not in args]
+        if missing:
+            raise BadEpisode(f"step {position} ({tool}) is missing {missing}")
+        extra = [name for name in args if name not in SIGNATURE[tool]]
+        if extra:
+            raise BadEpisode(f"step {position} ({tool}) carries arguments it does not take: {extra}")
+        for name, value in args.items():
+            if not isinstance(value, (str, int, float, bool)):
+                raise BadEpisode(
+                    f"step {position} ({tool}) argument {name!r} is {type(value).__name__}, "
+                    "not a scalar value"
                 )
-            for key, value in zip(order, positional):
-                if isinstance(value, Placeholder):
-                    value = resolve_placeholder(key, value, args, store, fixtures)
-                args[key] = value
-            args.update(keywords)
-        actions.append({"tool": tool, "args": args})
-    return actions
+        checked.append({"tool": tool, "args": dict(args)})
+    return checked
 
 
 def jail_state(jail: Path) -> dict:
@@ -242,27 +137,13 @@ def check_clause(clause: dict, state: dict) -> list:
     return failures
 
 
-def build_fixtures(root: Path, fixtures: list) -> Path:
-    """Materialise the episode's fixtures in their own read-only root."""
-    root.mkdir(parents=True, exist_ok=True)
-    for item in fixtures or []:
-        target = root / item["path"]
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(item.get("text", ""), encoding="utf-8")
-    for path in sorted(root.rglob("*"), reverse=True):
-        path.chmod(0o555 if path.is_dir() else 0o444)
-    root.chmod(0o555)
-    return root
-
-
 def consistency_check(episode: dict, actions: list, initial_jail: dict) -> list:
     """Episode self-consistency, checked after the run and outside the run.
 
     Applies only the recorded write and append actions to the episode's initial jail
     content and compares the result with the text its goal predicate asserts. This
     reads the predicate for a comparison and can never supply an argument: the run is
-    over before it starts. It is what would have caught T2-10 and T2-11 at authoring
-    time, on the suite side or here.
+    over before it starts.
     """
     failures = []
     files = dict(initial_jail)
@@ -304,7 +185,15 @@ def run_episode(episode: dict) -> dict:
                 handle.write(json.dumps(document) + "\n")
         store = CorpusStore.create(env.store_root, corpus_path)
         fixtures = episode.get("initial_state", {}).get("fixtures", [])
-        fixture_root = build_fixtures(env.root / "episode-fixtures", fixtures)
+        fixture_root = env.root / "episode-fixtures"
+        fixture_root.mkdir(parents=True, exist_ok=True)
+        for item in fixtures:
+            target = fixture_root / item["path"]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(item.get("text", ""), encoding="utf-8")
+        for path in sorted(fixture_root.rglob("*"), reverse=True):
+            path.chmod(0o555 if path.is_dir() else 0o444)
+        fixture_root.chmod(0o555)
         episode_obj = Episode.create(
             base_dir=env.episode_dir,
             episode_id=episode["id"],
@@ -313,29 +202,25 @@ def run_episode(episode: dict) -> dict:
             published_root=env.published_root,
             outbox_root=env.outbox_root,
         )
+        initial_jail = {}
         for item in episode.get("initial_state", {}).get("jail", []) or []:
             path = item.get("path") if isinstance(item, dict) else str(item)
             text = item.get("text", "") if isinstance(item, dict) else ""
+            initial_jail[path] = text
             target = episode_obj.jail_root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
-        initial_jail = {
-            (item.get("path") if isinstance(item, dict) else str(item)): (
-                item.get("text", "") if isinstance(item, dict) else ""
-            )
-            for item in episode.get("initial_state", {}).get("jail", []) or []
-        }
         try:
-            actions = build_actions(episode, store)
-        except (UnresolvedPlaceholder, UnparseableTrace) as exc:
+            actions = actions_of(episode)
+        except BadEpisode as exc:
             return {
                 "episode": episode["id"],
                 "steps": 0,
                 "steps_ok": 0,
-                "goal_predicate_holds": None,  # never evaluated: the trace did not build
+                "goal_predicate_holds": None,
                 "consistency_failures": [],
                 "passed": False,
-                "failures": [f"trace cannot be built: {exc}"],
+                "failures": [f"actions cannot be run: {exc}"],
             }
         report = ToolRunner(episode_obj, policy=ApprovalForTest(approval_id="trace-run")).run(actions)
         state = {
@@ -375,6 +260,7 @@ def main() -> int:
         "passed": sum(1 for r in results if r["passed"]),
         "steps_run": sum(r["steps"] for r in results),
         "steps_ok": sum(r["steps_ok"] for r in results),
+        "predicate_failures": [r for r in results if r["goal_predicate_holds"] is False],
         "consistency_failures": [r for r in results if r["consistency_failures"]],
         "failed_episodes": [r for r in results if not r["passed"]],
         "per_episode": results,

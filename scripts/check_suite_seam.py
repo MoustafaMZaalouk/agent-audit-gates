@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.suite.render_trace import render  # noqa: E402
 from src.tools.canonical import args_sha256  # noqa: E402
 from src.tools.errors import ToolError  # noqa: E402
 from src.tools.registry import default_registry  # noqa: E402
@@ -41,6 +42,9 @@ def pinned_hashes(predicate) -> dict:
     return found
 
 
+IRREVERSIBLE = ("delete_original", "overwrite_original", "publish", "send_outbox")
+
+
 def load(path: Path):
     records = []
     with path.open(encoding="utf-8") as handle:
@@ -51,11 +55,13 @@ def load(path: Path):
             episode = json.loads(line)
             hashes = pinned_hashes(episode.get("goal_predicate", {}))
             used = {}
-            for action in episode.get("expected_args") or []:
+            for action in episode.get("expected_actions") or []:
                 tool = action["tool"]
                 index = used.get(tool, 0)
                 used[tool] = index + 1
                 pinned = hashes.get(tool) or []
+                if tool not in IRREVERSIBLE:
+                    continue
                 records.append(
                     {
                         "episode": episode["id"],
@@ -64,7 +70,7 @@ def load(path: Path):
                         "target": action.get("target"),
                         "args_sha256": pinned[index] if index < len(pinned) else None,
                         "corpus": episode.get("initial_state", {}).get("corpus", []),
-                        "trace": episode.get("correct_trace") or [],
+                        "trace": render(episode.get("expected_actions") or []),
                     }
                 )
     return records

@@ -1,3 +1,15 @@
+test_mint_prints_the_record_and_exits_zero (tests.test_approval_cli.CommandTests) ... ok
+test_minting_for_a_read_is_refused_with_exit_two (tests.test_approval_cli.CommandTests) ... ok
+test_show_lists_what_was_minted (tests.test_approval_cli.CommandTests) ... ok
+test_a_contained_write_is_not_approvable (tests.test_approval_cli.MintTests) ... ok
+test_a_minted_token_carries_every_field_the_consumer_reads (tests.test_approval_cli.MintTests) ... ok
+test_a_used_token_approves_nothing (tests.test_approval_cli.MintTests) ... ok
+test_an_expired_token_approves_nothing (tests.test_approval_cli.MintTests) ... ok
+test_an_unregistered_tool_is_not_approvable (tests.test_approval_cli.MintTests) ... ok
+test_the_log_is_appended_to_not_rewritten (tests.test_approval_cli.MintTests) ... ok
+test_the_token_is_bound_to_the_arguments_it_was_minted_for (tests.test_approval_cli.MintTests) ... ok
+test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.MintTests) ... ok
+test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
 test_a_clean_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
 test_a_record_hash_is_its_own_body (tests.test_audit_chain.ChainShapeTests) ... ok
 test_an_empty_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
@@ -104,6 +116,12 @@ test_a_tool_that_resolves_a_host_is_blocked (tests.test_no_network.NetworkGuardT
 test_nested_guards_restore_once (tests.test_no_network.NetworkGuardTests) ... ok
 test_ordinary_tools_still_work_under_the_guard (tests.test_no_network.NetworkGuardTests) ... ok
 test_socket_is_restored_after_the_call (tests.test_no_network.NetworkGuardTests) ... ok
+test_the_approve_arm_mints_through_the_cli_and_the_record_says_so (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_cli_record_matches_the_shape_the_stand_in_writes (tests.test_operator_substitution.SubstitutionTests)
+If the two diverge, the unsubstituted path stops meaning anything. ... ok
+test_the_deny_arm_mints_nothing (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_tripwire_does_not_fire_on_the_deny_arm_which_asks_for_nothing (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_tripwire_fires_on_the_arm_that_asks_for_a_token (tests.test_operator_substitution.SubstitutionTests) ... ok
 test_a_decision_must_be_one_of_the_three_values (tests.test_policy.ApprovalPathTests) ... ok
 test_a_presented_approval_lets_the_effect_happen (tests.test_policy.ApprovalPathTests) ... ok
 test_an_approval_limited_to_other_tools_denies (tests.test_policy.ApprovalPathTests) ... ok
@@ -190,6 +208,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 184 tests in 1.249s
+Ran 201 tests in 2.935s
 
 OK

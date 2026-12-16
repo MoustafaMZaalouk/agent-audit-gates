@@ -19,7 +19,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import json  # noqa: E402
+
+import eval.evaluator as evaluator  # noqa: E402
 from eval.evaluator import main  # noqa: E402
+from src.approval.operator import install  # noqa: E402
+
+DRIVER = "src.approval.cli (CLI-backed operator substituted over eval.evaluator.issue_token)"
 
 SUITE = "fixtures/suite/episodes.jsonl"
 OUT = "results"
@@ -39,7 +45,26 @@ def run(argv: list) -> int:
     if "--out" not in args:
         args = args + ["--out", OUT]
     os.chdir(ROOT)
-    return main(args)
+    out = args[args.index("--out") + 1] if "--out" in args else OUT
+    install(evaluator)
+    status = main(args)
+    record_driver(Path(out) / "stage4.4_eval.json")
+    return status
+
+
+def record_driver(path: Path) -> None:
+    """Say which driver produced the numbers, in the file that holds them."""
+    if not path.exists():
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["driver"] = DRIVER
+    payload["driver_note"] = (
+        "Every token in every arm was minted by python -m src.approval.cli, installed over "
+        "the vendored evaluator's operator stand-in at run time. The vendored file is "
+        "byte-identical on disk; plain `python -m eval.evaluator` uses its stand-in instead "
+        "and is not the measurement."
+    )
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

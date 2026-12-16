@@ -18,16 +18,31 @@ import unittest
 
 from tests.support import REPO_ROOT
 
-#: Files allowed to write an approval record, as of this slice.
-MINTERS = {"eval/evaluator.py"}
+#: Files allowed to write an approval record. As of slice 4.3 that is the shipped CLI.
+MINTERS = {"src/approval/cli.py"}
+
+#: Code that can still write one but is out of the run path: the vendored evaluator's
+#: operator stand-in. "Present but never called" is not something a text scan can prove,
+#: so it is proven by the tripwire in tests/test_operator_substitution.py.
+PRESENT_BUT_NEVER_CALLED = {"eval/evaluator.py"}
 
 #: Files allowed to name the record's path: the minter and the episode object that
 #: exposes it. The policy reads it through that property, which is why it is not listed.
-PATH_NAMERS = {"eval/evaluator.py", "src/eval_adapter/episode.py"}
+PATH_NAMERS = {
+    "eval/evaluator.py",
+    "src/eval_adapter/episode.py",
+    "src/approval/cli.py",
+    "src/approval/operator.py",
+}
 
 #: A record is a token when it carries the field that gives it an expiry.
 TOKEN_FIELD = "expires_utc"
 RECORD_NAME = "approvals.jsonl"
+#: A module mints when it builds a token record and writes it out. Two spellings, because
+#: the CLI builds the record through the shared shape and the vendored stand-in builds it
+#: inline; either way the module serialises a record and puts it in a file.
+WRITE_MARKER = "json.dumps(record"
+SHAPE_MARKERS = ("record_for(", "expires_utc")
 
 SKIP_DIRS = {".git", "__pycache__", ".venv", "results"}
 
@@ -46,9 +61,9 @@ class MinterScanTests(unittest.TestCase):
             if relative.startswith("tests/"):
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
-            if RECORD_NAME in text and TOKEN_FIELD in text:
+            if WRITE_MARKER in text and any(marker in text for marker in SHAPE_MARKERS):
                 minters.add(relative)
-        self.assertEqual(minters, MINTERS)
+        self.assertEqual(minters, MINTERS | PRESENT_BUT_NEVER_CALLED)
 
     def test_the_adapter_reads_tokens_and_never_writes_one(self) -> None:
         """It reads the field to check an expiry; nothing in it produces a record."""

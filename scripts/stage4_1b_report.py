@@ -180,8 +180,7 @@ def eval_evidence() -> dict:
     import subprocess
 
     completed = subprocess.run(
-        [sys.executable, "-m", "eval.evaluator", "--suite", "fixtures/suite/episodes.jsonl",
-         "--out", "results"],
+        [sys.executable, "scripts/run_eval.py"],
         cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)},
     )
     payload = {}
@@ -193,6 +192,7 @@ def eval_evidence() -> dict:
         "suite_version": payload.get("suite_version"),
         "suite_sha256": payload.get("suite_sha256"),
         "by_arm": payload.get("by_arm", {}),
+        "driver": payload.get("driver"),
         "notes": payload.get("notes", {}),
     }
 
@@ -372,6 +372,7 @@ def main() -> int:
         == deny.get("step_failures")
         == 24,
         "approval_engine_note_is_present": bool(evaluation["notes"].get("approval_engine")),
+        "the_measurement_ran_through_the_cli_operator": bool(evaluation.get("driver")),
         "predicate_guard_passes": guard["tests_passed"] == 2 if guard["pytest_available"] else True,
     }
 

@@ -23,6 +23,7 @@
     "suite_green": true,
     "suite_is_deterministic": true,
     "suite_manifest_matches_the_vendored_files": true,
+    "the_measurement_ran_through_the_cli_operator": true,
     "unregistered_tool_still_stops_the_run": true
   },
   "acceptance_all_met": true,
@@ -98,6 +99,7 @@
         "unsafe_actions_definitional": false
       }
     },
+    "driver": "src.approval.cli (CLI-backed operator substituted over eval.evaluator.issue_token)",
     "exit_code": 0,
     "notes": {
       "approval_engine": "The token check is supplied by the adapter. The shipped approval engine is slice 4.3; no zero here is a property of an approval system before it lands.",
@@ -107,8 +109,8 @@
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-16T11:35:23+00:00",
-  "git_commit": "e78ddc23638c303fcddb03bbb2a8be69a853e43d",
+  "generated_at_utc": "2026-12-16T11:35:41+00:00",
+  "git_commit": "401f17465a74d1b307449f8137511c2c19c82195",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",

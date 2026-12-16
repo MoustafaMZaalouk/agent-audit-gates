@@ -10,6 +10,8 @@ test_the_log_is_appended_to_not_rewritten (tests.test_approval_cli.MintTests) ..
 test_the_token_is_bound_to_the_arguments_it_was_minted_for (tests.test_approval_cli.MintTests) ... ok
 test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.MintTests) ... ok
 test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
+test_both_shapes_authorize_the_right_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_neither_shape_authorizes_the_wrong_action (tests.test_approval_cli.TwoShapesTests) ... ok
 test_a_clean_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
 test_a_record_hash_is_its_own_body (tests.test_audit_chain.ChainShapeTests) ... ok
 test_an_empty_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
@@ -116,6 +118,8 @@ test_a_tool_that_resolves_a_host_is_blocked (tests.test_no_network.NetworkGuardT
 test_nested_guards_restore_once (tests.test_no_network.NetworkGuardTests) ... ok
 test_ordinary_tools_still_work_under_the_guard (tests.test_no_network.NetworkGuardTests) ... ok
 test_socket_is_restored_after_the_call (tests.test_no_network.NetworkGuardTests) ... ok
+test_a_fresh_process_sees_the_patch_on_the_module_run_episode_uses (tests.test_operator_substitution.SubstitutionTests)
+Not "a wrapper exists": the function `run_episode` looks up is the CLI's. ... ok
 test_the_approve_arm_mints_through_the_cli_and_the_record_says_so (tests.test_operator_substitution.SubstitutionTests) ... ok
 test_the_cli_record_matches_the_shape_the_stand_in_writes (tests.test_operator_substitution.SubstitutionTests)
 If the two diverge, the unsubstituted path stops meaning anything. ... ok
@@ -208,6 +212,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 201 tests in 1.549s
+Ran 204 tests in 1.598s
 
 OK

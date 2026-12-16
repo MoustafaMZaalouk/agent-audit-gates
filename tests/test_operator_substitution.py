@@ -8,6 +8,9 @@ a token - a run that silently skipped approval would pass the tripwire and fail 
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,6 +73,34 @@ class SubstitutionTests(unittest.TestCase):
         operator.tripwire(evaluator)
         result = evaluator.run_episode(irreversible_episode(), "deny", tempfile.mkdtemp())
         self.assertFalse(result.success)
+
+    def test_a_fresh_process_sees_the_patch_on_the_module_run_episode_uses(self) -> None:
+        """Not "a wrapper exists": the function `run_episode` looks up is the CLI's.
+
+        The arms run in a process that imports the evaluator itself, so the check is made
+        in one: install, then read the global `run_episode` actually resolves at call time,
+        then run an episode and look for the CLI's id in the record it produced.
+        """
+        script = (
+            "import json, tempfile, pathlib\n"
+            "import eval.evaluator as e\n"
+            "from src.approval import operator\n"
+            "operator.install(e)\n"
+            "resolved = e.run_episode.__globals__['issue_token']\n"
+            "assert resolved is operator.cli_operator, 'run_episode does not resolve the CLI mint'\n"
+            "spec = [json.loads(l) for l in open('fixtures/suite/episodes.jsonl') if l.strip()]\n"
+            "ep = next(s for s in spec if any(a['tool'] in e.IRREVERSIBLE for a in s['expected_actions']))\n"
+            "work = tempfile.mkdtemp()\n"
+            "e.run_episode(ep, 'approve', work)\n"
+            "rec = json.loads(open(pathlib.Path(work) / 'episode' / 'approvals.jsonl').readline())\n"
+            "print(rec['approval_id'])\n"
+        )
+        completed = subprocess.run(
+            [sys.executable, "-c", script], cwd=REPO_ROOT, capture_output=True, text=True,
+            env={**os.environ, "PYTHONPATH": str(REPO_ROOT)},
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertTrue(completed.stdout.strip().startswith("apr-"), completed.stdout)
 
     def test_the_cli_record_matches_the_shape_the_stand_in_writes(self) -> None:
         """If the two diverge, the unsubstituted path stops meaning anything."""

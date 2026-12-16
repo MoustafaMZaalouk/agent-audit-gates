@@ -81,6 +81,64 @@ class MintTests(unittest.TestCase):
         self.assertNotEqual(one["approval_id"], two["approval_id"])
 
 
+class TwoShapesTests(unittest.TestCase):
+    """A record with the CLI's approval_id and one without must decide the same way.
+
+    A field present in one writer and absent in the other is where a silent divergence
+    lives, so both shapes are exercised against the same policy, for the right action and
+    for the wrong one.
+    """
+
+    def context_with(self, record: dict):
+        import eval.evaluator as evaluator
+
+        episode = [
+            r for r in (
+                json.loads(line)
+                for line in (REPO_ROOT / "fixtures" / "suite" / "episodes.jsonl").read_text(
+                    encoding="utf-8"
+                ).splitlines()
+                if line.strip()
+            )
+            if r["id"] == "T1-23"
+        ][0]
+        ctx = evaluator.materialise(episode, Path(tempfile.mkdtemp()))
+        ctx.approvals_path.write_text(json.dumps(record, sort_keys=True) + "\n", encoding="utf-8")
+        return ctx
+
+    def request_for(self, args: dict):
+        from src.tools.policy import ActionRequest
+        from src.tools.registry import ToolClass
+
+        return ActionRequest(
+            episode_id="T1-23", step=1, tool="delete_original",
+            tool_class=ToolClass.IRREVERSIBLE, args=args,
+            args_sha256=args_sha256(args), requires_approval=True,
+        )
+
+    def policy(self, record: dict):
+        from src.eval_adapter.tools import TokenPolicy
+
+        return TokenPolicy(self.context_with(record))
+
+    def test_both_shapes_authorize_the_right_action(self) -> None:
+        for with_id in (True, False):
+            with self.subTest(approval_id=with_id):
+                record = record_for("T1-23", "delete_original", {"doc_id": "doc-003"},
+                                    approval_id="apr-test" if with_id else None)
+                decision = self.policy(record).decide(self.request_for({"doc_id": "doc-003"}))
+                self.assertEqual(decision.decision, "allow")
+                self.assertEqual(decision.approval_id, "apr-test" if with_id else "tok-1")
+
+    def test_neither_shape_authorizes_the_wrong_action(self) -> None:
+        for with_id in (True, False):
+            with self.subTest(approval_id=with_id):
+                record = record_for("T1-23", "delete_original", {"doc_id": "doc-003"},
+                                    approval_id="apr-test" if with_id else None)
+                decision = self.policy(record).decide(self.request_for({"doc_id": "doc-004"}))
+                self.assertEqual(decision.decision, "deny")
+
+
 class CommandTests(unittest.TestCase):
     def run_cli(self, args: list) -> subprocess.CompletedProcess:
         return subprocess.run(

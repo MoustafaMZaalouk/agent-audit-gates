@@ -38,6 +38,16 @@ prev_hash   = the previous record's record_hash; the first record uses GENESIS
 `GENESIS` is 64 zeros: the absence of a predecessor, written down, so a missing head is
 visible rather than implied.
 
+## The approval id
+
+`approval_id` is carried from the token into the audit record when the token has one, so a
+record can name the approval it ran under. The authorization decision does not read it: a
+token with an id and a token without one authorize the same exact action and refuse the
+same wrong one, and both shapes are tested against the same policy. The reason is honesty
+rather than convenience - the shipped CLI writes an id, the vendored evaluator's operator
+stand-in does not, and a field that decided the outcome would make the stand-in's records
+fail and turn the shape-equality claim into a fiction.
+
 ## The seal, and what it does not do
 
 A hash chain cannot see its own last record disappear: the remaining prefix is still

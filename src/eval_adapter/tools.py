@@ -84,7 +84,15 @@ class TokenPolicy:
                 if expires and datetime.fromisoformat(expires) < now:
                     continue
                 self._used.add(key)
-                return Decision(ALLOW, "token presented", approval_id=f"tok-{len(self._used)}")
+                # The CLI's id when the record carries one, so the audit record names the
+                # approval it ran under. The decision above does not read it: a record
+                # without an id authorizes the same exact action, which is what keeps the
+                # vendored stand-in's records valid and the shape-equality test meaningful.
+                return Decision(
+                    ALLOW,
+                    "token presented",
+                    approval_id=record.get("approval_id") or f"tok-{len(self._used)}",
+                )
         return Decision(DENY, "no valid approval token for this action")
 
 

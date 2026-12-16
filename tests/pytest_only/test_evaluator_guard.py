@@ -8,6 +8,9 @@ import sys
 
 import pytest
 
+pytest.importorskip("stage4", reason="needs the harness package; runs in the integration tree")
+pytest.importorskip("stage4.tools", reason="needs the tool layer")
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))

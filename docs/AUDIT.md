@@ -5,7 +5,7 @@ verifier can say where it happened.
 
 ## The record
 
-The scope's field list, in the scope's order:
+The scope's field list (section 6), in the scope's order:
 
 ```
 episode_id, step, ts_utc, actor (planner|policy|operator), tool, args_sha256, target,
@@ -13,14 +13,14 @@ evidence_ids[], decision (allow|deny|escalate), approval_id|null,
 result_sha256|null, error|null, prev_hash, record_hash
 ```
 
-Two fields are added to it, both named here rather than slipped in:
-
-- `tool_class` - read, write_contained or irreversible. A reader of the log should not have
-  to look up which class a tool belonged to at the time of the run, since the class is what
-  decides whether an approval was required.
-- `executed` - whether the effect actually happened. A refusal and a failed effect both
-  carry no result, and a log that could not tell them apart could not answer the
-  completeness question below.
+`tool_class` and `executed` are in that list as of the scope amendment dated 2026-12-16,
+accepted from this slice. The reasons are the amendment's: the class decides whether an
+approval was required, so a reader can tell a refusal that should have happened from one
+that should not have without holding the registry of the day, and `executed` separates a
+refusal from a failed effect, since both carry no `result_sha256` and without the flag a
+log cannot tell an action that was stopped from one that was attempted and failed. Both are
+facts about the action rather than content, so they leave the identifiers-in-clear,
+content-hashed rule as it stands.
 
 Identifiers in clear, content hashed. `target` names what the action touched: the document
 id, the artifact path and delivered name, the recipient. Passage text and file bodies
@@ -56,9 +56,22 @@ same way.
 python -m src.audit.verify path/to/audit.jsonl
 ```
 
-Exit `0` when the chain holds, `1` when it does not, `2` when the file cannot be read.
-The first failing index is printed on every failure: a tamper at record 7 is reported as
-record 7, not as "the log is invalid".
+Exit `0` when the chain holds and the tail is accounted for, `1` when either does not,
+`2` when the file cannot be read. The first failing index is printed on every failure: a
+tamper at record 7 is reported as record 7, not as "the log is invalid".
+
+A missing seal is a failure. The writer seals after every append, so every log this
+harness produces has one, and deleting the seal before truncating is exactly what an
+attacker does; an absence cannot be the state that reads as success. The output always
+says which check ran:
+
+```
+ok: 5 records, chain intact, seal matched
+FAIL: no seal beside this log, so the tail cannot be shown intact
+```
+
+`--allow-unsealed` is for a log that is still being written. It exits 0 and still prints
+`seal not checked`, so a reader is never left to conclude more than the check established.
 
 ## What is checked
 

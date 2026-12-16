@@ -4,6 +4,13 @@ test_an_empty_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
 test_chaining_does_not_depend_on_writer_state (tests.test_audit_chain.ChainShapeTests) ... ok
 test_each_record_names_the_hash_before_it (tests.test_audit_chain.ChainShapeTests) ... ok
 test_the_first_record_names_the_genesis_value (tests.test_audit_chain.ChainShapeTests) ... ok
+test_a_resealed_truncated_log_is_reported_by_its_count (tests.test_audit_chain.SealTests)
+Resealing hides nothing about the count: the seal is a statement, not a proof. ... ok
+test_allow_unsealed_passes_and_says_the_seal_was_not_checked (tests.test_audit_chain.SealTests) ... ok
+test_deleting_the_seal_and_truncating_is_still_a_failure (tests.test_audit_chain.SealTests) ... ok
+test_deleting_the_seal_makes_the_log_fail (tests.test_audit_chain.SealTests) ... ok
+test_the_sealed_pass_says_the_seal_matched (tests.test_audit_chain.SealTests) ... ok
+test_the_writer_seals_on_creation_and_after_every_append (tests.test_audit_chain.SealTests) ... ok
 test_1_a_changed_value_is_caught_at_its_index (tests.test_audit_chain.TamperTests) ... ok
 test_2_a_deleted_record_is_caught_at_the_gap (tests.test_audit_chain.TamperTests) ... ok
 test_3_two_reordered_records_are_caught_at_the_first_of_them (tests.test_audit_chain.TamperTests) ... ok
@@ -176,6 +183,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 173 tests in 2.002s
+Ran 179 tests in 1.361s
 
 OK

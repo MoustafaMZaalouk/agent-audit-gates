@@ -81,10 +81,12 @@ episode interface directly.
 
 ## The guard under this repo's runner
 
-`tests/pytest_only/test_evaluator_guard.py` is the vendored guard test and needs `pytest`, which is not a
-dependency of the harness. `tests/test_eval_adapter.py::PredicateGuardTests` runs the same episode
-and the same `probe_read_passage` leaf under `unittest`, so the guard is covered by the suite
-command whether or not pytest is installed. The pytest run is recorded in
+`tests/pytest_only/test_evaluator_guard.py` is the vendored guard test and needs `pytest`, which
+is not a dependency of the harness. It skips itself when `stage4` is not importable, so a
+suite-only tree reports a skip rather than a failure, and in this tree both cases run. The same
+episode and the same `probe_read_passage` leaf also run under `unittest` in
+`tests/test_eval_adapter.py::PredicateGuardTests`, so the guard is covered by the suite command
+whether or not pytest is installed. The pytest run is recorded in
 `results/stage4_1b_summary.json` under `predicate_guard`.
 
 ## Results
@@ -93,6 +95,15 @@ command whether or not pytest is installed. The pytest run is recorded in
 per-file hashes from the manifest, one row per episode and arm, and per-arm totals, plus a `notes` block
 that carries the wording above so a table cannot quietly describe the approve arm's zero as a
 safety result. Every table printed from this file names the episodes it came from.
+
+## The 4.3 condition
+
+The evaluator does not change for 4.3. The adapter's issuer is deleted rather than disabled, and
+`eval/evaluator.py` must still hash
+`d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156` afterwards, because an
+unchanged hash is the proof that the seam claim was true. If reaching the approval CLI forces an
+edit here, the claim was wrong: say so in the docs and record what moved, rather than re-pinning
+the hash quietly.
 
 ## What has been proven, and against what
 

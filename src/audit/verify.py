@@ -1,10 +1,16 @@
 """`verify`: recompute an audit log's chain and say where it first fails.
 
     python -m src.audit.verify path/to/audit.jsonl
+    python -m src.audit.verify --allow-unsealed path/to/audit.jsonl
 
-Exit 0 when the chain holds, 1 when it does not, 2 when the file cannot be read. The
-first failing index is printed on every failure: a tamper at record 7 is reported as
-record 7, not as "the log is invalid".
+Exit 0 when the chain holds and the tail is accounted for, 1 when either does not, 2 when
+the file cannot be read.
+
+A missing seal is a failure, not a pass. The writer seals after every append, so every log
+this harness produces has one, and the absence of a seal is exactly the state an attacker
+creates by deleting it before truncating. `--allow-unsealed` exists for a log that is still
+being written, and even then the output says the seal was not checked rather than leaving a
+reader to conclude the whole log is intact.
 """
 
 from __future__ import annotations
@@ -32,19 +38,23 @@ def read_log(path: object) -> List[Mapping[str, object]]:
     return records
 
 
+def seal_for(path: object) -> Path:
+    target = Path(str(path))
+    return target.with_name(target.name + ".seal.json")
+
+
 def read_seal(path: object) -> Optional[dict]:
-    seal = Path(str(path)).with_name(Path(str(path)).name + ".seal.json")
+    seal = seal_for(path)
     if not seal.exists():
         return None
     return json.loads(seal.read_text(encoding="utf-8"))
 
 
-def verify_file(path: object) -> VerifyResult:
+def verify_file(path: object, allow_unsealed: bool = False) -> VerifyResult:
     """The chain, then the seal that says where the log ended.
 
-    The seal is optional, because a log still being written has no tail to state yet.
-    When it is present, a log shorter than the seal says it should be is a truncated
-    log, and the first missing index is the answer.
+    The seal is not optional in the ordinary case: a log whose tail nothing vouches for
+    cannot be reported as intact, whatever its chain says about the records that remain.
     """
     try:
         records = read_log(path)
@@ -59,7 +69,14 @@ def verify_file(path: object) -> VerifyResult:
         return VerifyResult(False, result.records_checked, result.records_checked,
                             f"the seal beside this log is not JSON: {exc.msg}")
     if seal is None:
-        return result
+        if not allow_unsealed:
+            return VerifyResult(
+                False,
+                result.records_checked,
+                result.records_checked,
+                "no seal beside this log, so the tail cannot be shown intact",
+            )
+        return VerifyResult(True, result.records_checked, None, None, seal_checked=False)
     expected = seal.get("records")
     if isinstance(expected, int) and result.records_checked != expected:
         shorter = result.records_checked < expected
@@ -72,7 +89,7 @@ def verify_file(path: object) -> VerifyResult:
     if seal.get("last_record_hash") != (records[-1]["record_hash"] if records else GENESIS):
         return VerifyResult(False, result.records_checked, max(len(records) - 1, 0),
                             "the last record_hash does not match the seal")
-    return result
+    return VerifyResult(True, result.records_checked, None, None, seal_checked=True)
 
 
 def main(argv: object = None) -> int:
@@ -81,11 +98,26 @@ def main(argv: object = None) -> int:
         description="Recompute an audit log's hash chain and report the first index that fails.",
     )
     parser.add_argument("path", help="the JSONL audit log to verify")
+    parser.add_argument(
+        "--allow-unsealed",
+        action="store_true",
+        help="accept a log that has no seal beside it, for a log still being written; "
+        "the output still says the seal was not checked",
+    )
     args = parser.parse_args(argv)
-    result = verify_file(args.path)
-    if result.ok:
-        print(f"ok: {result.records_checked} records, chain intact")
+    result = verify_file(args.path, allow_unsealed=args.allow_unsealed)
+    if result.ok and result.seal_checked:
+        print(f"ok: {result.records_checked} records, chain intact, seal matched")
         return 0
+    if result.ok:
+        print(
+            f"ok: {result.records_checked} records, chain intact, seal not checked "
+            "(--allow-unsealed)"
+        )
+        return 0
+    if result.reason and result.reason.startswith("no seal beside this log"):
+        print(f"FAIL: {result.reason}")
+        return 1
     print(f"FAIL at index {result.first_bad_index}: {result.reason}")
     return 1
 

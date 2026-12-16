@@ -44,6 +44,9 @@ class VerifyResult:
     records_checked: int
     first_bad_index: Optional[int] = None
     reason: Optional[str] = None
+    #: False only when the caller allowed an unsealed log. A pass without a seal is a
+    #: statement about the chain alone, and the output has to say so.
+    seal_checked: bool = False
 
     def as_dict(self) -> Dict[str, Any]:
         return {
@@ -51,6 +54,7 @@ class VerifyResult:
             "records_checked": self.records_checked,
             "first_bad_index": self.first_bad_index,
             "reason": self.reason,
+            "seal_checked": self.seal_checked,
         }
 
 

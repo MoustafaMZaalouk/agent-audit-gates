@@ -57,3 +57,7 @@ Verify any audit log directly:
 ```
 python -m src.audit.verify path/to/audit.jsonl
 ```
+
+A missing seal exits `1`. The writer seals after every append, so every log this harness
+produces has one; `--allow-unsealed` is for a log still being written and still reports
+that the seal was not checked.

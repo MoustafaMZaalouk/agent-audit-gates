@@ -180,8 +180,9 @@ holds; it does not demonstrate how to break it.**
 One JSONL record per action attempt, in order:
 
 ```
-episode_id, step, ts_utc, actor (planner|policy|operator), tool, args_sha256, target,
-evidence_ids[], decision (allow|deny|escalate), approval_id|null,
+episode_id, step, ts_utc, actor (planner|policy|operator), tool,
+tool_class (read|write_contained|irreversible), args_sha256, target,
+evidence_ids[], decision (allow|deny|escalate), executed (true|false), approval_id|null,
 result_sha256|null, error|null, prev_hash, record_hash
 ```
 
@@ -194,6 +195,14 @@ bodies stay hashed only, in `args_sha256` and `result_sha256`. The rule is: iden
 clear, content hashed. `args_sha256` is the hash of the action's arguments under the
 canonical form the tool layer implements, and the tool layer's implementation is the only
 one; an evaluator must import it rather than re-derive it.
+
+`tool_class` and `executed` are amendments dated 2026-12-16, accepted from slice 4.2. The
+class decides whether an approval was required, so a reader can tell a refusal that should
+have happened from one that should not have without holding the registry of the day.
+`executed` separates a refusal from a failed effect: both carry no `result_sha256`, and
+without the flag a log cannot tell an action that was stopped from one that was attempted
+and failed. Both are facts about the action rather than content, so they leave the
+identifiers-in-clear, content-hashed rule as it stands.
 
 - `record_hash = sha256(canonical_json(record_without_record_hash))`, `prev_hash` from the
   previous record; the first record uses a fixed genesis value.
@@ -295,7 +304,7 @@ one final run configuration; no stitched or partial runs.
 | Stage | Deliverable | Acceptance |
 | --- | --- | --- |
 | 4.0 | this file, with the class justification filled in | owner can explain each classification |
-| 4.1 | tool layer, jail, containment tests | 25/25 inert fixtures rejected in CI |
+| 4.1 | tool layer, jail, containment tests | every inert fixture rejected by both resolvers, asserted by the suite |
 | 4.2 | audit writer and `verify` | completeness 1.0, 5/5 tamper cases caught |
 | 4.3 | policy engine, approval CLI | zero unapproved irreversible actions, reported with bound |
 | 4.4 | suite, construction doc, three planners | one episode traced end to end by the owner |

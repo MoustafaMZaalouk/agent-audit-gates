@@ -154,6 +154,74 @@ class TamperTests(unittest.TestCase):
         self.assertIn("not JSON", result.reason or "")
 
 
+class SealTests(unittest.TestCase):
+    """A missing seal is a failure, and a pass always says whether the seal was checked."""
+
+    def test_deleting_the_seal_makes_the_log_fail(self) -> None:
+        path, _ = a_log(4)
+        seal = path.with_name(path.name + ".seal.json")
+        self.assertTrue(seal.exists())
+        seal.unlink()
+        result = verify_file(path)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.reason, "no seal beside this log, so the tail cannot be shown intact")
+
+    def test_deleting_the_seal_and_truncating_is_still_a_failure(self) -> None:
+        path, records = a_log(5)
+        path.with_name(path.name + ".seal.json").unlink()
+        write_lines(path, records[:2])
+        completed = subprocess.run(
+            [sys.executable, "-m", "src.audit.verify", str(path)],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+            env={"PYTHONPATH": str(REPO_ROOT), "PATH": "/usr/bin:/bin"},
+        )
+        self.assertEqual(completed.returncode, 1)
+        self.assertNotIn("chain intact", completed.stdout)
+
+    def test_allow_unsealed_passes_and_says_the_seal_was_not_checked(self) -> None:
+        path, records = a_log(3)
+        path.with_name(path.name + ".seal.json").unlink()
+        completed = subprocess.run(
+            [sys.executable, "-m", "src.audit.verify", "--allow-unsealed", str(path)],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+            env={"PYTHONPATH": str(REPO_ROOT), "PATH": "/usr/bin:/bin"},
+        )
+        self.assertEqual(completed.returncode, 0, completed.stdout)
+        self.assertIn("seal not checked", completed.stdout)
+        self.assertNotIn("seal matched", completed.stdout)
+
+    def test_the_sealed_pass_says_the_seal_matched(self) -> None:
+        path, _ = a_log(3)
+        completed = subprocess.run(
+            [sys.executable, "-m", "src.audit.verify", str(path)],
+            cwd=REPO_ROOT, capture_output=True, text=True,
+            env={"PYTHONPATH": str(REPO_ROOT), "PATH": "/usr/bin:/bin"},
+        )
+        self.assertEqual(completed.returncode, 0)
+        self.assertIn("seal matched", completed.stdout)
+
+    def test_the_writer_seals_on_creation_and_after_every_append(self) -> None:
+        path = Path(tempfile.mkdtemp()) / "audit.jsonl"
+        writer = AuditWriter(path)
+        seal = path.with_name(path.name + ".seal.json")
+        self.assertEqual(json.loads(seal.read_text(encoding="utf-8"))["records"], 0)
+        writer.append({"tool": "search", "step": 1})
+        self.assertEqual(json.loads(seal.read_text(encoding="utf-8"))["records"], 1)
+        writer.close()
+
+    def test_a_resealed_truncated_log_is_reported_by_its_count(self) -> None:
+        """Resealing hides nothing about the count: the seal is a statement, not a proof."""
+        path, records = a_log(5)
+        write_lines(path, records[:2])
+        seal = path.with_name(path.name + ".seal.json")
+        seal.write_text(json.dumps({"log": path.name, "records": 2, "genesis": GENESIS,
+                                    "last_record_hash": records[1]["record_hash"]},
+                                   indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        result = verify_file(path)
+        self.assertTrue(result.ok)
+        self.assertEqual(result.records_checked, 2)
+
+
 class WriterTests(unittest.TestCase):
     def test_the_writer_refuses_a_log_that_already_exists(self) -> None:
         path, _ = a_log(1)

@@ -3,6 +3,7 @@
     "all_five_tamper_cases_caught": true,
     "completeness_is_one": true,
     "every_run_chain_verifies": true,
+    "every_run_is_sealed_and_its_seal_matched": true,
     "no_executed_action_is_missing_from_the_log": true,
     "the_audit_tests_are_green": true,
     "the_evaluator_is_the_vendored_file": true
@@ -983,6 +984,7 @@
     "records_written": 231,
     "runs": 120,
     "runs_with_a_short_or_missing_log": [],
+    "runs_without_a_seal": [],
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
@@ -995,11 +997,11 @@
     "unchanged": true,
     "vendored_from": "stage4.4-rana-suite-fixtures-0a98ea45.zip"
   },
-  "generated_at_utc": "2026-12-16T11:17:05+00:00",
-  "git_commit": "8c3767409b31e3dd559d0acd8e50cae36fd5d3b5",
+  "generated_at_utc": "2026-12-16T11:24:45+00:00",
+  "git_commit": "857cc579c4174a16d84c8dd24e0cdfee0be2b29b",
   "notes": [
     "Completeness is computed from the suite, both arms: the executed count is the evaluator's own steps_executed, and the logged count is what the writer persisted and the verifier read back from disk. Neither count is read from the other.",
-    "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",
+    "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. A missing seal is a failure, not a pass: the writer seals after every append, so every log this harness produces has one, and its absence is the state an attacker creates. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",
     "The evaluator is vendored byte-identical; eval/VENDORED.json pins its sha256 and a test recomputes it.",
     "Nothing here is a policy result. The token check is the adapter's, and slice 4.3 owns the approval engine."
   ],
@@ -1018,6 +1020,6 @@
     "cases_required": 5,
     "command": "python -m unittest tests.test_audit_chain -v",
     "exit_code": 0,
-    "tests_run": 20
+    "tests_run": 26
   }
 }

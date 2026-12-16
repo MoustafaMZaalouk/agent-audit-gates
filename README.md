@@ -18,7 +18,7 @@ nothing measured through them is a planner result yet.
 
 Still absent: the approval CLI (slice 4.3), this project's own planners, the adversarial
 fixtures, and every planner metric. The authoritative scope is `STAGE4_SCOPE.md`
-(309 lines, the amended version).
+(318 lines, the amended version).
 
 ## What this slice ships
 
@@ -87,6 +87,19 @@ borrowed mechanism.
   episodes) and `adversarial.jsonl`; `MANIFEST.json` records the per-file hashes and
   `scripts/stage4_1b_report.py` recomputes them from the vendored bytes. The format
   fixture is recorded separately: it is not an episode and no metric comes from it.
+| what | value |
+| --- | --- |
+| suite version | v7 |
+| suite source zip | `7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4` |
+| measured files | `suite/episodes.jsonl`, `suite/adversarial.jsonl`, hashes in `suite/MANIFEST.json` |
+| evaluator build | `stage4.4-rana-suite-fixtures-0a98ea45.zip`, the repack after the predicate fix |
+| `eval/evaluator.py` | `d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156` |
+
+`0a98ea45` is the prefix of the archive hash as delivered, not a file inside this tree. It is the
+build that first carried the predicate fix and the evaluator hash above. Any archive after it
+differs only in documentation; if `eval/evaluator.py` ever hashes differently, this table is wrong
+and the difference is a code change that needs saying out loud.
+
 - **Evaluator** `eval/evaluator.py`, byte-identical to `out/eval/evaluator.py` in the
   same zip (sha256 `d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156`).
   `eval/VENDORED.json` pins that hash and a test recomputes it, so an edit to the
@@ -194,8 +207,10 @@ Verify an audit log's chain:
 python -m src.audit.verify path/to/audit.jsonl
 ```
 
-Exit `0` when the chain holds, `1` when it does not, and the first failing index is
-printed on every failure.
+Exit `0` when the chain holds and the tail is accounted for, `1` when either does not, and
+the first failing index is printed on every failure. A missing seal is a failure: the
+output says `seal matched`, `seal not checked (--allow-unsealed)` or that the seal is
+absent, and never "chain intact" on its own.
 
 ## Layout
 

@@ -57,6 +57,7 @@ def completeness() -> dict:
     records_total = 0
     chain_failures = []
     missing = []
+    unsealed = []
     for spec in episodes:
         for arm in ARMS:
             work = Path(tempfile.mkdtemp(prefix=f"stage4-2-{spec['id']}-{arm}-"))
@@ -72,6 +73,8 @@ def completeness() -> dict:
                 executed_actions += result.steps_executed
                 executed_logged += logged_executed
                 records_total += len(records)
+                if not verification.seal_checked:
+                    unsealed.append({"episode_id": spec["id"], "arm": arm})
                 if not verification.ok:
                     chain_failures.append(
                         {
@@ -114,6 +117,7 @@ def completeness() -> dict:
         "completeness": (executed_logged / executed_actions) if executed_actions else None,
         "runs_with_a_short_or_missing_log": missing,
         "chain_failures": chain_failures,
+        "runs_without_a_seal": unsealed,
         "per_run": runs,
     }
 
@@ -161,6 +165,7 @@ def main() -> int:
         "completeness_is_one": coverage["completeness"] == 1.0,
         "no_executed_action_is_missing_from_the_log": coverage["runs_with_a_short_or_missing_log"] == [],
         "every_run_chain_verifies": coverage["chain_failures"] == [],
+        "every_run_is_sealed_and_its_seal_matched": coverage["runs_without_a_seal"] == [],
         "all_five_tamper_cases_caught": tamper["cases_caught"] == tamper["cases_required"] == 5,
         "the_audit_tests_are_green": tamper["exit_code"] == 0,
         "the_evaluator_is_the_vendored_file": evaluator["unchanged"],
@@ -181,7 +186,7 @@ def main() -> int:
         "acceptance_all_met": all(acceptance.values()),
         "notes": [
             "Completeness is computed from the suite, both arms: the executed count is the evaluator's own steps_executed, and the logged count is what the writer persisted and the verifier read back from disk. Neither count is read from the other.",
-            "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",
+            "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. A missing seal is a failure, not a pass: the writer seals after every append, so every log this harness produces has one, and its absence is the state an attacker creates. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",
             "The evaluator is vendored byte-identical; eval/VENDORED.json pins its sha256 and a test recomputes it.",
             "Nothing here is a policy result. The token check is the adapter's, and slice 4.3 owns the approval engine.",
         ],

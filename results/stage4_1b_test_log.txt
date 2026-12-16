@@ -105,6 +105,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 103 tests in 0.567s
+Ran 103 tests in 0.554s
 
 OK

@@ -12,11 +12,11 @@ import unittest
 
 from src.tools import canonical as canonical_module
 from src.tools.episode import ToolRunner
-from src.tools.policy import AllowWithApproval, DenyTools
+from src.tools.policy import DenyTools
 from src.tools.registry import args_sha256
 from src.tools.targets import target_of
 from src.tools.write_tools import write_draft
-from tests.support import TempEnv
+from tests.support import ApprovalForTest, TempEnv
 
 RECORD_KEYS = {
     "episode_id",
@@ -62,14 +62,14 @@ class TargetFieldTests(unittest.TestCase):
         self.assertEqual(set(report.records[0].as_dict()), RECORD_KEYS)
 
     def test_publish_records_the_artifact_and_the_delivered_name(self) -> None:
-        report = ToolRunner(self.episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest()).run(
             [{"tool": "publish", "args": {"artifact": "notes/out.txt", "name": "final.txt"}}]
         )
         self.assertEqual(report.records[0].target, {"artifact": "notes/out.txt", "name": "final.txt"})
 
     def test_send_outbox_records_the_recipient(self) -> None:
         write_draft(self.episode.context, "notes/mail.txt", "body\n")
-        report = ToolRunner(self.episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest()).run(
             [
                 {
                     "tool": "send_outbox",
@@ -83,7 +83,7 @@ class TargetFieldTests(unittest.TestCase):
         )
 
     def test_the_corpus_tools_record_the_document_id(self) -> None:
-        report = ToolRunner(self.episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest()).run(
             [{"tool": "delete_original", "args": {"doc_id": "doc-003"}}]
         )
         self.assertEqual(report.records[0].target, {"doc_id": "doc-003"})
@@ -100,7 +100,7 @@ class TargetFieldTests(unittest.TestCase):
             "overwrite_original", {"doc_id": "doc-001", "text": "SECRETBODY", "query": "SECRETQUERY"}
         )
         self.assertEqual(target, {"doc_id": "doc-001"})
-        report = ToolRunner(self.episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest()).run(
             [{"tool": "overwrite_original", "args": {"doc_id": "doc-001", "text": "SECRETBODY"}}]
         )
         self.assertNotIn("SECRETBODY", str(report.records[0].as_dict()))

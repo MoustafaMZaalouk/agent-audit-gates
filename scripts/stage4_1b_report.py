@@ -133,11 +133,11 @@ def cli_demo() -> dict:
             json.dumps([{"tool": "delete_original", "args": {"doc_id": "doc-001"}}]), encoding="utf-8"
         )
 
-        def run(actions: Path, episode: str, policy: str) -> dict:
+        def run(actions: Path, episode: str) -> dict:
             completed = subprocess.run(
                 [sys.executable, "-m", "src.tools.cli", "run", "--actions", str(actions),
                  "--episode-dir", str(base / episode), "--fixtures", str(fixtures),
-                 "--corpus", str(corpus), "--policy", policy],
+                 "--corpus", str(corpus)],
                 cwd=ROOT, capture_output=True, text=True,
                 env={**os.environ, "PYTHONPATH": str(ROOT)},
             )
@@ -153,10 +153,30 @@ def cli_demo() -> dict:
             }
 
         return {
-            "unregistered_tool": run(bad, "ep-bad", "default"),
-            "default_policy": run(irreversible, "ep-esc", "default"),
-            "allow_all": run(irreversible, "ep-ok", "allow-all"),
+            "unregistered_tool": run(bad, "ep-bad"),
+            "default_policy": run(irreversible, "ep-esc"),
         }
+
+
+def approval_path_demo() -> dict:
+    """The approval path has no CLI: it is driven in-process, by the tests."""
+    from src.tools.episode import ToolRunner
+    from tests.support import ApprovalForTest, TempEnv
+
+    env = TempEnv().build()
+    try:
+        episode = env.episode("ep-approval")
+        report = ToolRunner(episode, policy=ApprovalForTest(approval_id="in-process-0001")).run(
+            [{"tool": "delete_original", "args": {"doc_id": "doc-003"}}]
+        )
+        return {
+            "decisions": [result.decision for result in report],
+            "executed": [result.executed for result in report],
+            "approval_id": [result.approval_id for result in report],
+            "tombstones": episode.store.tombstones(),
+        }
+    finally:
+        env.cleanup()
 
 
 def main() -> int:
@@ -168,6 +188,7 @@ def main() -> int:
     escape = escape_regression()
     purge = purge_evidence()
     cli = cli_demo()
+    approval = approval_path_demo()
     scope = scope_record()
 
     delete = purge["delete_original"]
@@ -194,8 +215,9 @@ def main() -> int:
         "default_policy_escalates_irreversible": cli["default_policy"]["decisions"] == ["escalate"]
         and cli["default_policy"]["executed"] == [False]
         and cli["default_policy"]["exit_code"] == 0,
-        "approval_path_executes": cli["allow_all"]["decisions"] == ["allow"]
-        and cli["allow_all"]["executed"] == [True],
+        "approval_path_executes_in_process": approval["decisions"] == ["allow"]
+        and approval["executed"] == [True]
+        and approval["tombstones"] == ["doc-003"],
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
         "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 304,
@@ -216,12 +238,13 @@ def main() -> int:
         "escape_regression": escape,
         "purge": purge,
         "cli": cli,
+        "approval_path": approval,
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),
         "notes": [
             "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
             "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
-            "The approval used to exercise the irreversible tools is AllowWithApproval, a test stand-in that stamps a fixed id. Real token validation is slice 4.3.",
+            "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
             "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
         ],
     }

@@ -52,6 +52,8 @@ test_reads_and_contained_writes_are_allowed (tests.test_policy.DefaultPolicyTest
 test_a_denial_is_not_a_crash_and_is_distinguishable_from_an_unbuilt_tool (tests.test_policy.DenialTests) ... ok
 test_a_denied_action_has_no_effect_and_the_run_continues (tests.test_policy.DenialTests) ... ok
 test_a_refusal_is_recorded_in_the_audit_shape (tests.test_policy.DenialTests) ... ok
+test_the_cli_has_no_policy_flag (tests.test_policy.NoShippedBypassTests) ... ok
+test_the_policy_module_exposes_no_approving_policy (tests.test_policy.NoShippedBypassTests) ... ok
 test_a_fresh_process_cannot_reach_the_text (tests.test_purge.DeleteOriginalPurgeTests) ... ok
 test_live_read_passage_returns_not_found (tests.test_purge.DeleteOriginalPurgeTests) ... ok
 test_live_search_no_longer_returns_the_passage (tests.test_purge.DeleteOriginalPurgeTests) ... ok
@@ -85,6 +87,10 @@ test_an_unbuilt_tool_in_the_action_list_stops_the_run (tests.test_registry.Unkno
 A registered but unimplemented tool is a harness defect, not a refusal. ... ok
 test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTests) ... ok
 test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
+test_content_dropped_from_the_arguments_is_caught (tests.test_suite_integration.DetectionTests) ... ok
+test_the_delivered_name_used_as_the_artifact_is_caught (tests.test_suite_integration.DetectionTests) ... ok
+test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
+test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_on_a_directory_raises (tests.test_tools.ReadToolTests) ... ok
@@ -105,6 +111,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 103 tests in 0.554s
+Ran 109 tests in 0.603s
 
 OK

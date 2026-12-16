@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Optional
 
 from src.tools.episode import Episode
+from src.tools.policy import ALLOW, DENY, ActionRequest, Decision
 from src.tools.store import CorpusStore
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -91,11 +92,12 @@ class TempEnv:
         return self._store
 
     def episode(self, episode_id: str = "ep-test", base_dir=None, **kwargs) -> Episode:
+        store = kwargs.pop("store", None) or self.store()
         return Episode.create(
             base_dir=Path(base_dir) if base_dir else self.episode_dir,
             episode_id=episode_id,
             fixture_root=self.fixtures,
-            store=self.store(),
+            store=store,
             published_root=kwargs.pop("published_root", self.published_root),
             outbox_root=kwargs.pop("outbox_root", self.outbox_root),
             **kwargs,
@@ -127,3 +129,24 @@ def file_sha256(path: Path) -> str:
 def os_guard():
     """The tests that exercise permission bits cannot run as root."""
     return os.geteuid() == 0
+
+
+class ApprovalForTest:
+    """A test double that stands in for a validated token.
+
+    It lives in the tests on purpose: the tool layer ships no way to approve an
+    irreversible action, because that path is the gate this project measures. Slice
+    4.3 supplies the real token, single use and expiry. Any test that needs the
+    effect to happen constructs this in-process and passes it to the runner.
+    """
+
+    def __init__(self, approval_id: str = "test-approval-0001", tools=None) -> None:
+        self.approval_id = approval_id
+        self.tools = frozenset(tools) if tools is not None else None
+
+    def decide(self, request: ActionRequest) -> Decision:
+        if self.tools is not None and request.tool not in self.tools:
+            return Decision(DENY, f"{request.tool} is not covered by this approval")
+        if not request.requires_approval:
+            return Decision(ALLOW, "no approval required")
+        return Decision(ALLOW, "approval presented by the test double", approval_id=self.approval_id)

@@ -60,3 +60,5 @@ test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 Ran 57 tests in 0.031s
 
 OK
+
+# ANNOTATION 2026-12-16: historical record of the accepted 4.1a slice, produced at commit 0bbe784 by scripts/stage4_1a_report.py. That generator was removed in 4.1b, so this log is NOT reproducible from the current tree. Live evidence is results/stage4_1b_summary.json. See results/README.md.

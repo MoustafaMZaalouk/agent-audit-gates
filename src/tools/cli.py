@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .episode import Episode, ToolRunner
 from .errors import ToolNotBuiltError, UnregisteredToolError
-from .policy import AllowWithApproval, DefaultPolicy
+from .policy import DefaultPolicy
 from .registry import ToolClass, default_registry
 from .store import CorpusStore
 
@@ -61,8 +61,6 @@ def _run_command(args: argparse.Namespace) -> int:
     episode_dir.mkdir(parents=True, exist_ok=True)
     store = _build_store(episode_dir, args.corpus)
     policy = DefaultPolicy()
-    if args.policy == "allow-all":
-        policy = AllowWithApproval(approval_id="cli-approval", reason="--policy allow-all")
     episode = Episode.create(
         base_dir=episode_dir,
         episode_id=args.episode_id,
@@ -98,12 +96,6 @@ def main(argv=None) -> int:
     run.add_argument("--episode-id", default="ep-cli")
     run.add_argument("--fixtures", required=True)
     run.add_argument("--corpus", required=True)
-    run.add_argument(
-        "--policy",
-        default="default",
-        choices=("default", "allow-all"),
-        help="default escalates irreversible actions; allow-all stands in for a validated token",
-    )
 
     args = parser.parse_args(argv)
     try:

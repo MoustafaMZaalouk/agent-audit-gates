@@ -1,0 +1,218 @@
+{
+  "args_sha256_matches": 26,
+  "executes": 26,
+  "failures": [],
+  "per_action": [
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-23",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-24",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-25",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-26",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-27",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-28",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-29",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T1-30",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-15",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-16",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-17",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-18",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-19",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "send_outbox"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-20",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "send_outbox"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-21",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-22",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-23",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-24",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "delete_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-25",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-25",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "send_outbox"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-26",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-26",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-27",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-28",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "publish"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-29",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "overwrite_original"
+    },
+    {
+      "args_sha256_matches": true,
+      "episode": "T2-30",
+      "executes": true,
+      "failures": [],
+      "target_matches": true,
+      "tool": "send_outbox"
+    }
+  ],
+  "records": 26,
+  "suite_file": "/tmp/r/s4/agent-audit-gates/fixtures/suite/episodes.jsonl",
+  "target_matches": 26
+}

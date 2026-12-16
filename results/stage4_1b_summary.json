@@ -1,6 +1,6 @@
 {
   "acceptance": {
-    "approval_path_executes": true,
+    "approval_path_executes_in_process": true,
     "base_corpus_and_fixture_root_untouched": true,
     "default_policy_escalates_irreversible": true,
     "delete_leaves_no_text_under_store_root": true,
@@ -16,23 +16,21 @@
     "unregistered_tool_still_stops_the_run": true
   },
   "acceptance_all_met": true,
+  "approval_path": {
+    "approval_id": [
+      "in-process-0001"
+    ],
+    "decisions": [
+      "allow"
+    ],
+    "executed": [
+      true
+    ],
+    "tombstones": [
+      "doc-003"
+    ]
+  },
   "cli": {
-    "allow_all": {
-      "decisions": [
-        "allow"
-      ],
-      "executed": [
-        true
-      ],
-      "exit_code": 0,
-      "jail_entries": 0,
-      "stderr_last_line": "",
-      "targets": [
-        {
-          "doc_id": "doc-001"
-        }
-      ]
-    },
     "default_policy": {
       "decisions": [
         "escalate"
@@ -67,12 +65,12 @@
     "rejected_by_read_resolver": 36,
     "rejected_by_write_resolver": 36
   },
-  "generated_at_utc": "2026-12-16T09:58:53+00:00",
-  "git_commit": "f1d0a9db05d37e454afab5a0b0238855e8997bd3",
+  "generated_at_utc": "2026-12-16T10:07:44+00:00",
+  "git_commit": "ecbc52eaf0372793e901bb9e88d142d43d5a2c3d",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
-    "The approval used to exercise the irreversible tools is AllowWithApproval, a test stand-in that stamps a fixed id. Real token validation is slice 4.3.",
+    "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
     "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation."
   ],
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
@@ -133,5 +131,5 @@
   "slice": "4.1b",
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 103
+  "tests_run": 109
 }

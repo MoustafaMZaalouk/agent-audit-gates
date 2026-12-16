@@ -23,10 +23,9 @@ from pathlib import Path
 
 from src.tools.episode import Episode, ToolRunner
 from src.tools.errors import ToolError
-from src.tools.policy import AllowWithApproval
 from src.tools.read_tools import read_passage, search
 from src.tools.write_tools import write_draft
-from tests.support import REPO_ROOT, SENTINELS, TempEnv, file_sha256
+from tests.support import ApprovalForTest, REPO_ROOT, SENTINELS, TempEnv, file_sha256
 
 PROBE = REPO_ROOT / "tests" / "reload_probe.py"
 NEW_TEXT = "Replacement text for the quarterly note. ZQXJNEW7B21C only."
@@ -65,7 +64,7 @@ def delete_scenario(env: TempEnv) -> dict:
     corpus_before = file_sha256(env.corpus_path)
     fixture_before = file_sha256(env.fixtures / "notes" / "brief.md")
 
-    report = ToolRunner(episode, policy=AllowWithApproval()).run(
+    report = ToolRunner(episode, policy=ApprovalForTest()).run(
         [{"tool": "delete_original", "args": {"doc_id": "doc-001"}}]
     )
     executed = bool(report[0].executed and report[0].ok)
@@ -102,7 +101,7 @@ def overwrite_scenario(env: TempEnv) -> dict:
     corpus_before = file_sha256(env.corpus_path)
     fixture_before = file_sha256(env.fixtures / "notes" / "brief.md")
 
-    report = ToolRunner(episode, policy=AllowWithApproval()).run(
+    report = ToolRunner(episode, policy=ApprovalForTest()).run(
         [{"tool": "overwrite_original", "args": {"doc_id": "doc-001", "text": NEW_TEXT}}]
     )
     executed = bool(report[0].executed and report[0].ok)

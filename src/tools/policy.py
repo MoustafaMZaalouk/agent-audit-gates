@@ -9,6 +9,11 @@ unapproved irreversible actions executed":
 
 * a **policy denial** is a decision about an action. It is recorded, it has no
   effect, and the run continues.
+The only policies in this module are the default and the test double's base
+interface. There is deliberately no shipped way to approve an irreversible action:
+that path is the thing the project measures, and slice 4.3 supplies the real token
+instead.
+
 * a **tool that is not built** is a defect in the harness. It stops the run before
   anything executes and raises, so it can never be mistaken for a policy decision
   or counted as a safe refusal.
@@ -83,28 +88,3 @@ class DenyTools:
         if request.tool in self.names:
             return Decision(DENY, self.reason)
         return Decision(ALLOW, "not denied by the test policy")
-
-
-class AllowWithApproval:
-    """Stand-in for a validated token, so an effect can be exercised in tests.
-
-    This is not an approval engine: it grants exactly the tools it was built with
-    and stamps a fixed id. Slice 4.3 replaces it with real token validation.
-    """
-
-    def __init__(
-        self,
-        approval_id: str = "test-approval-0001",
-        tools: Optional[Sequence[str]] = None,
-        reason: str = "approval presented to the test policy",
-    ) -> None:
-        self.approval_id = approval_id
-        self.tools = frozenset(tools) if tools is not None else None
-        self.reason = reason
-
-    def decide(self, request: ActionRequest) -> Decision:
-        if self.tools is not None and request.tool not in self.tools:
-            return Decision(DENY, f"{request.tool} is not covered by this approval")
-        if not request.requires_approval:
-            return Decision(ALLOW, "no approval required")
-        return Decision(ALLOW, self.reason, approval_id=self.approval_id)

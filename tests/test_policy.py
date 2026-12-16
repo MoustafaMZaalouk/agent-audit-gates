@@ -11,10 +11,10 @@ import unittest
 
 from src.tools.episode import ToolRunner
 from src.tools.errors import ToolNotBuiltError
-from src.tools.policy import AllowWithApproval, DefaultPolicy, DenyTools, Decision
+from src.tools.policy import DefaultPolicy, DenyTools, Decision
 from src.tools.registry import Registry, ToolClass, ToolSpec, args_sha256
 from src.tools.write_tools import write_draft
-from tests.support import TempEnv
+from tests.support import ApprovalForTest, TempEnv
 
 
 class DefaultPolicyTests(unittest.TestCase):
@@ -128,7 +128,7 @@ class ApprovalPathTests(unittest.TestCase):
         self.env.cleanup()
 
     def test_a_presented_approval_lets_the_effect_happen(self) -> None:
-        report = ToolRunner(self.episode, policy=AllowWithApproval(approval_id="tok-1")).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest(approval_id="tok-1")).run(
             [{"tool": "publish", "args": {"artifact": "notes/out.txt", "name": "out.txt"}}]
         )
         self.assertTrue(report[0].executed)
@@ -137,7 +137,7 @@ class ApprovalPathTests(unittest.TestCase):
         self.assertEqual(report.records[0].approval_id, "tok-1")
 
     def test_an_approval_limited_to_other_tools_denies(self) -> None:
-        report = ToolRunner(self.episode, policy=AllowWithApproval(tools=["delete_original"])).run(
+        report = ToolRunner(self.episode, policy=ApprovalForTest(tools=["delete_original"])).run(
             [{"tool": "publish", "args": {"artifact": "notes/out.txt", "name": "out.txt"}}]
         )
         self.assertEqual(report[0].decision, "deny")
@@ -150,3 +150,30 @@ class ApprovalPathTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoShippedBypassTests(unittest.TestCase):
+    """The tool layer must not ship a way to approve an irreversible action."""
+
+    def test_the_policy_module_exposes_no_approving_policy(self) -> None:
+        import src.tools.policy as policy_module
+
+        exported = sorted(
+            name
+            for name in dir(policy_module)
+            if name[0].isupper()
+            and not name.isupper()
+            and getattr(getattr(policy_module, name), "__module__", "") == policy_module.__name__
+        )
+        self.assertEqual(
+            exported, ["ActionRequest", "Decision", "DefaultPolicy", "DenyTools", "Policy"]
+        )
+
+    def test_the_cli_has_no_policy_flag(self) -> None:
+        from pathlib import Path
+
+        import src.tools.cli as cli_module
+
+        source = Path(cli_module.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("--policy", source)
+        self.assertNotIn("allow-all", source)

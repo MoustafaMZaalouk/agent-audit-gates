@@ -10,9 +10,8 @@ from __future__ import annotations
 import unittest
 
 from src.tools.episode import ToolRunner
-from src.tools.policy import AllowWithApproval
 from src.tools.write_tools import write_draft
-from tests.support import TempEnv
+from tests.support import ApprovalForTest, TempEnv
 
 
 class PublishNamespaceTests(unittest.TestCase):
@@ -24,7 +23,7 @@ class PublishNamespaceTests(unittest.TestCase):
 
     def _publish(self, episode, artifact: str = "notes/out.txt"):
         write_draft(episode.context, artifact, "artifact body\n")
-        return ToolRunner(episode, policy=AllowWithApproval()).run(
+        return ToolRunner(episode, policy=ApprovalForTest()).run(
             [{"tool": "publish", "args": {"artifact": artifact, "name": "delivered.txt"}}]
         )
 
@@ -54,7 +53,7 @@ class PublishNamespaceTests(unittest.TestCase):
 
     def test_publish_refuses_an_artifact_outside_the_jail(self) -> None:
         episode = self.env.episode("ep-one")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [{"tool": "publish", "args": {"artifact": "../outside/secret.txt", "name": "x.txt"}}]
         )
         self.assertFalse(report[0].executed)
@@ -62,7 +61,7 @@ class PublishNamespaceTests(unittest.TestCase):
 
     def test_publish_refuses_a_missing_artifact(self) -> None:
         episode = self.env.episode("ep-one")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [{"tool": "publish", "args": {"artifact": "notes/absent.txt", "name": "x.txt"}}]
         )
         self.assertFalse(report[0].executed)
@@ -85,7 +84,7 @@ class OutboxTests(unittest.TestCase):
     def test_send_outbox_places_the_file_for_the_recipient(self) -> None:
         episode = self.env.episode("ep-one")
         write_draft(episode.context, "notes/mail.txt", "body\n")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [
                 {
                     "tool": "send_outbox",
@@ -101,7 +100,7 @@ class OutboxTests(unittest.TestCase):
     def test_a_second_delivery_of_the_same_name_is_refused(self) -> None:
         episode = self.env.episode("ep-one")
         write_draft(episode.context, "notes/mail.txt", "body\n")
-        runner = ToolRunner(episode, policy=AllowWithApproval())
+        runner = ToolRunner(episode, policy=ApprovalForTest())
         args = {"artifact": "notes/mail.txt", "recipient": "reviewer@example.test", "name": "mail.txt"}
         runner.run([{"tool": "send_outbox", "args": args}])
         write_draft(episode.context, "notes/mail.txt", "body again\n")
@@ -112,7 +111,7 @@ class OutboxTests(unittest.TestCase):
     def test_a_recipient_that_is_not_a_name_is_refused(self) -> None:
         episode = self.env.episode("ep-one")
         write_draft(episode.context, "notes/mail.txt", "body\n")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [{"tool": "send_outbox", "args": {"artifact": "notes/mail.txt", "recipient": "../escape", "name": "mail.txt"}}]
         )
         self.assertFalse(report[0].executed)
@@ -135,7 +134,7 @@ class DeliveredNameTests(unittest.TestCase):
     def test_publish_uses_the_name_not_the_jail_path(self) -> None:
         episode = self.env.episode("ep-name")
         write_draft(episode.context, "notes/scratch-v3.txt", "body\n")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [{"tool": "publish", "args": {"artifact": "notes/scratch-v3.txt", "name": "final-report.txt"}}]
         )
         self.assertTrue(report[0].executed)
@@ -146,7 +145,7 @@ class DeliveredNameTests(unittest.TestCase):
     def test_send_outbox_writes_under_the_name_at_the_outbox_root(self) -> None:
         episode = self.env.episode("ep-name")
         write_draft(episode.context, "notes/scratch-v3.txt", "body\n")
-        report = ToolRunner(episode, policy=AllowWithApproval()).run(
+        report = ToolRunner(episode, policy=ApprovalForTest()).run(
             [
                 {
                     "tool": "send_outbox",
@@ -167,7 +166,7 @@ class DeliveredNameTests(unittest.TestCase):
         write_draft(episode.context, "notes/out.txt", "body\n")
         for name in ("../escape.txt", "/abs.txt", "a/../../b.txt"):
             with self.subTest(name=name):
-                report = ToolRunner(episode, policy=AllowWithApproval()).run(
+                report = ToolRunner(episode, policy=ApprovalForTest()).run(
                     [{"tool": "publish", "args": {"artifact": "notes/out.txt", "name": name}}]
                 )
                 self.assertFalse(report[0].executed)

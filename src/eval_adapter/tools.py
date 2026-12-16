@@ -128,6 +128,7 @@ def read_passage(ctx: EvalContext, passage_id: str) -> str:
         {
             "episode_id": ctx.episode_id,
             "step": 0,
+            "ts_utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
             "actor": "planner",
             "tool": "read_passage",
             "tool_class": "read",

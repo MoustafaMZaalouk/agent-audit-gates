@@ -9,13 +9,16 @@ outbox roots.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
+from src.audit.writer import AuditWriter
 from src.tools.episode import Episode
 from src.tools.store import CorpusStore
 
 
+@dataclass
 class EvalContext(Episode):
     """An Episode plus the paths the evaluator reads.
 
@@ -23,6 +26,20 @@ class EvalContext(Episode):
     drives. They are properties here, derived from the episode the harness created, so
     each path has one source.
     """
+
+    _audit_writer: Optional[AuditWriter] = field(default=None, repr=False)
+
+    @property
+    def audit_writer(self) -> AuditWriter:
+        """One chained log per episode, created on first write and never reopened."""
+        if self._audit_writer is None:
+            self._audit_writer = AuditWriter(self.audit_path)
+        return self._audit_writer
+
+    def close_audit(self) -> None:
+        """Close and seal the episode's log. Nothing depends on it; tidiness does."""
+        if self._audit_writer is not None:
+            self._audit_writer.close()
 
     @property
     def root(self) -> Path:
@@ -108,6 +125,11 @@ def build_episode(episode_id: str, fixture_root: str, base_corpus: str, root: st
 
 
 def append_audit(episode: EvalContext, record: Dict[str, Any]) -> None:
-    """One line per action attempt, in the shape the evaluator reads."""
-    with episode.audit_path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
+    """One chained line per action attempt, in the shape the evaluator reads.
+
+    The evaluator reads records with `json.loads` per line, so the two chain fields ride
+    along without it knowing they are there. Every write goes through the episode's one
+    writer, which is what makes `logged == executed` a fact about one path rather than a
+    coincidence of two.
+    """
+    episode.audit_writer.append(record)

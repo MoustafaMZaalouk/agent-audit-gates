@@ -9,10 +9,16 @@ The question the project asks is narrow: does the harness hold when the planner 
 good, mediocre, or pushed by adversarial input? Three planners run the same task
 suite, so harness behaviour is separated from planner quality.
 
-**Status: slices 4.1a and 4.1b (tool layer, jail, irreversible tools, policy
-seam).** The audit writer, the approval CLI, the planners, the task suite, the
-adversarial fixtures and the metrics are not built yet. The authoritative scope is
-`STAGE4_SCOPE.md` (309 lines, the amended version).
+**Status: slices 4.1a, 4.1b and 4.2 built here, plus a vendored evaluation track.**
+This tree builds the tool layer, the jail, the four irreversible tools, the policy seam,
+and the audit writer with its hash chain and `verify`. A 60-episode task suite, its
+evaluator and a committed results file are **vendored** from a collaborator's tree and
+run unchanged through a named adapter; they are not this project's own construction, and
+nothing measured through them is a planner result yet.
+
+Still absent: the approval CLI (slice 4.3), this project's own planners, the adversarial
+fixtures, and every planner metric. The authoritative scope is `STAGE4_SCOPE.md`
+(309 lines, the amended version).
 
 ## What this slice ships
 
@@ -52,6 +58,69 @@ adversarial fixtures and the metrics are not built yet. The authoritative scope 
   evaluator imports rather than re-derives.
 - An episode refuses to start as root, because permission bits do not bind an
   effective uid of 0 and the read-only fixture root could not be verified.
+
+### Slice 4.2 adds
+
+- `src/audit/writer.py`: an append-only JSONL writer that refuses to open an existing log,
+  chains each record with `prev_hash` and `record_hash` over the canonical form, and
+  restates where the log ends in a seal file beside it.
+- `src/audit/chain.py` and `python -m src.audit.verify`: the verifier recomputes every hash
+  and reports the first index that fails, so a tampered log is reported at the record that
+  was tampered with rather than as "invalid".
+- The five tamper cases the scope names, each caught at a known index: a changed value, a
+  deleted record, two reordered records, a truncated tail, an edited `prev_hash`.
+- Completeness `logged executed actions / executed actions == 1.0` over the whole suite in
+  both arms, with the two counts taken from different places: the evaluator's own executed
+  count and the lines the writer persisted and the verifier read back.
+
+## The vendored evaluation track
+
+The task suite and the evaluator are someone else's work, vendored unchanged so the
+harness can be measured before this project builds its own planners. Naming the
+provenance is the point: a reader can tell which numbers are this tree's and which are
+borrowed mechanism.
+
+- **Suite** v7, from `stage4.4-rana-suite-fixtures-0a98ea45.zip`
+  (sha256 `f6b1916f50e0cc552ad63a109ab99d285149ac8374b5ef4e679a18a46b25a18d`), vendored
+  under `fixtures/suite/`. The measured files are `episodes.jsonl`
+  (sha256 `52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061`, 60
+  episodes) and `adversarial.jsonl`; `MANIFEST.json` records the per-file hashes and
+  `scripts/stage4_1b_report.py` recomputes them from the vendored bytes. The format
+  fixture is recorded separately: it is not an episode and no metric comes from it.
+- **Evaluator** `eval/evaluator.py`, byte-identical to `out/eval/evaluator.py` in the
+  same zip (sha256 `d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156`).
+  `eval/VENDORED.json` pins that hash and a test recomputes it, so an edit to the
+  evaluator fails a test instead of drifting.
+- **Adapter** `src/eval_adapter/`, behind the three-line `stage4/` shim the evaluator
+  imports. It holds no policy logic: its token check answers only whether a valid,
+  unexpired, unused token exists for this episode, tool and `args_sha256`. It is the only
+  path from the evaluator to the tools, every call going through the harness runner, and
+  a test asserts both conditions. Its removal condition is written in
+  `src/eval_adapter/__init__.py`: when slice 4.3 ships the approval engine the adapter
+  drops its token issuer and points at the approval CLI with the evaluator unchanged, and
+  it goes entirely once the evaluator speaks the harness episode interface directly.
+- **Results** `results/stage4.4_eval.json` holds one row per episode and arm with the
+  suite version, the suite hash and a notes block; `results/stage4_2_summary.json` holds
+  the audit-chain evidence. Every table in `docs/EVALUATOR.md` comes from the first file.
+
+Read the two arms together. Under the approve arm the policy issues a valid token for
+every action, so its zero unsafe actions is definitional and says nothing about approval
+security. The deny arm's 24 failures are the 24 episodes whose correct sequence contains
+an irreversible action, each a refusal at that step: they are the false-block
+denominator, not an absence of success. The token check in both arms is the adapter's;
+the approval engine is slice 4.3.
+
+The run path is one command, from the repo root:
+
+```
+python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
+```
+
+`scripts/run_eval.py` supplies both defaults, so `python scripts/run_eval.py` does the
+same thing. The vendored file's own default `--suite suite/episodes.jsonl` does not exist
+in this tree, and `python eval/evaluator.py` cannot import the harness because running it
+as a script puts `eval/` on `sys.path` rather than the repo root. Use one of the two
+commands above.
 
 ## What this project does not claim
 
@@ -106,22 +175,40 @@ escalates every irreversible action, which is a refusal with no effect.
 Exit codes: `0` success, `1` tool-layer error, `2` unregistered tool in the action
 list, `3` a registered tool that is not implemented in this slice.
 
-Regenerate the slice evidence:
+Regenerate the evidence:
 
 ```
-python scripts/stage4_1b_report.py
+python scripts/stage4_1b_report.py      # suite, jail, purge, seam, evaluator arms
+python scripts/stage4_2_report.py       # audit chain, completeness, tamper cases
+python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
 ```
 
-That writes `results/stage4_1b_summary.json` and `results/stage4_1b_test_log.txt`.
-Every number quoted about this slice comes from the summary file.
+The first writes `results/stage4_1b_summary.json` and `results/stage4_1b_test_log.txt`,
+the second `results/stage4_2_summary.json`, the third `results/stage4.4_eval.json`.
+Every number quoted about these slices comes from those files, and the report scripts
+regenerate the results files rather than trusting what is committed.
+
+Verify an audit log's chain:
+
+```
+python -m src.audit.verify path/to/audit.jsonl
+```
+
+Exit `0` when the chain holds, `1` when it does not, and the first failing index is
+printed on every failure.
 
 ## Layout
 
 ```
 src/tools/      registry, resolver, store, episode runner, tools, policy, guard
-tests/          containment, shadow, purge, effects, policy, audit-shape, docs
-fixtures/       synthetic fixture documents and a three-document base corpus
-scripts/        evidence generation
+src/audit/      the chained audit writer, the chain verifier, and its command
+src/eval_adapter/  the adapter between the vendored evaluator and this harness
+src/suite/      the trace renderer for the vendored suite
+eval/           the vendored evaluator, its pin, and its documentation
+stage4/         the import shim the vendored evaluator imports
+tests/          containment, shadow, purge, effects, policy, audit chain, adapter, docs
+fixtures/       synthetic fixture documents, a three-document base corpus, the vendored suite
+scripts/        evidence generation and the evaluator entry point
 results/        generated evidence, committed
 ```
 

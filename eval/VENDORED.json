@@ -1,0 +1,10 @@
+{
+  "entry_point": "python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results",
+  "entry_point_note": "Run from the repo root. The vendored file expects the repo root on sys.path and defaults --suite to suite/episodes.jsonl, which does not exist here; scripts/run_eval.py supplies both.",
+  "file": "eval/evaluator.py",
+  "note": "Byte-identical to the file in that zip. tests/test_eval_adapter.py recomputes this hash, so an edit to the evaluator shows up as a failing test rather than as drift nobody notices.",
+  "sha256": "d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156",
+  "source_path_in_zip": "out/eval/evaluator.py",
+  "source_zip_sha256": "f6b1916f50e0cc552ad63a109ab99d285149ac8374b5ef4e679a18a46b25a18d",
+  "vendored_from": "stage4.4-rana-suite-fixtures-0a98ea45.zip"
+}

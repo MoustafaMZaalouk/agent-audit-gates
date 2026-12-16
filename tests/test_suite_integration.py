@@ -119,3 +119,28 @@ class DetectionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SuiteClaimTests(unittest.TestCase):
+    """The two claims Rana made that need the tools to check, not her word."""
+
+    def setUp(self) -> None:
+        self.records = load_records()
+        if not self.records:
+            self.skipTest(f"no suite records at {records_path()}")
+
+    def test_every_artifact_appears_in_that_episode_trace(self) -> None:
+        from scripts.check_suite_seam import check
+
+        artifacts = [r for r in self.records if isinstance(r["args"].get("artifact"), str)]
+        self.assertTrue(artifacts, "no publish or send_outbox record in the suite file")
+        missing = [r["episode"] for r in artifacts if not check(r)["artifact_in_trace"]]
+        self.assertEqual(missing, [])
+
+    def test_no_overwrite_carries_empty_text(self) -> None:
+        from scripts.check_suite_seam import check
+
+        overwrites = [r for r in self.records if r["tool"] == "overwrite_original"]
+        self.assertTrue(overwrites, "no overwrite_original record in the suite file")
+        empty = [r["episode"] for r in overwrites if not check(r)["overwrite_text_non_empty"]]
+        self.assertEqual(empty, [])

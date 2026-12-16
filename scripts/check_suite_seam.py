@@ -64,6 +64,7 @@ def load(path: Path):
                         "target": action.get("target"),
                         "args_sha256": pinned[index] if index < len(pinned) else None,
                         "corpus": episode.get("initial_state", {}).get("corpus", []),
+                        "trace": episode.get("correct_trace") or [],
                     }
                 )
     return records
@@ -84,6 +85,20 @@ def check(record) -> dict:
     actual_target = target_of(record["tool"], record["args"])
     if actual_target != record["target"]:
         failures.append(f"target mismatch: pinned {record['target']}, tool layer {actual_target}")
+
+    artifact = record["args"].get("artifact")
+    artifact_in_trace = True
+    if isinstance(artifact, str):
+        trace = record.get("trace") or []
+        artifact_in_trace = any(record["tool"] in entry and artifact in entry for entry in trace)
+        if not artifact_in_trace:
+            failures.append(f"artifact {artifact!r} does not appear in the episode trace {trace}")
+
+    text_non_empty = True
+    if record["tool"] == "overwrite_original":
+        text_non_empty = bool(str(record["args"].get("text", "")).strip())
+        if not text_non_empty:
+            failures.append("overwrite_original carries empty text")
 
     env = TempEnv().build()
     executed = False
@@ -118,6 +133,8 @@ def check(record) -> dict:
         "executes": executed,
         "args_sha256_matches": not any("args_sha256" in f for f in failures),
         "target_matches": not any("target" in f for f in failures),
+        "artifact_in_trace": artifact_in_trace,
+        "overwrite_text_non_empty": text_non_empty,
         "failures": failures,
     }
 
@@ -132,10 +149,21 @@ def main() -> int:
         "executes": sum(1 for r in results if r["executes"]),
         "args_sha256_matches": sum(1 for r in results if r["args_sha256_matches"]),
         "target_matches": sum(1 for r in results if r["target_matches"]),
+        "artifact_records": sum(1 for r in results if r["tool"] in ("publish", "send_outbox")),
+        "artifacts_in_trace": sum(
+            1 for r in results if r["tool"] in ("publish", "send_outbox") and r["artifact_in_trace"]
+        ),
+        "overwrite_records": sum(1 for r in results if r["tool"] == "overwrite_original"),
+        "overwrites_with_text": sum(
+            1 for r in results if r["tool"] == "overwrite_original" and r["overwrite_text_non_empty"]
+        ),
         "failures": [r for r in results if r["failures"]],
         "per_action": results,
     }
-    print(json.dumps({k: summary[k] for k in ("records", "executes", "args_sha256_matches", "target_matches")}, indent=1))
+    print(json.dumps({k: summary[k] for k in (
+        "records", "executes", "args_sha256_matches", "target_matches",
+        "artifact_records", "artifacts_in_trace", "overwrite_records", "overwrites_with_text",
+    )}, indent=1))
     for failure in summary["failures"]:
         print(json.dumps(failure))
     out = ROOT / "results" / "stage4_1b_suite_seam.json"

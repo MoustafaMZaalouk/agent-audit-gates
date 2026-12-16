@@ -89,6 +89,8 @@ test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTes
 test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
 test_content_dropped_from_the_arguments_is_caught (tests.test_suite_integration.DetectionTests) ... ok
 test_the_delivered_name_used_as_the_artifact_is_caught (tests.test_suite_integration.DetectionTests) ... ok
+test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.SuiteClaimTests) ... ok
+test_no_overwrite_carries_empty_text (tests.test_suite_integration.SuiteClaimTests) ... ok
 test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
@@ -111,6 +113,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 109 tests in 0.603s
+Ran 111 tests in 0.628s
 
 OK

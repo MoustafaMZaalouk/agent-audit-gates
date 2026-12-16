@@ -9,6 +9,7 @@ traced back to ``results/stage4_1a_summary.json`` and the log beside it.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import platform
@@ -164,6 +165,34 @@ def git_commit() -> str:
         return "git-unavailable"
 
 
+def determinism_check(first_log: str) -> dict:
+    """Run the suite again and compare the output with timings stripped."""
+    _second_code, second_log = run_suite()
+    pattern = re.compile(r"in \d+\.\d+s")
+
+    def normalise(text: str) -> str:
+        return pattern.sub("in <time>", text)
+
+    return {
+        "second_run_identical": normalise(first_log) == normalise(second_log),
+        "compared": "test output with the elapsed time normalised",
+    }
+
+
+def scope_file_record() -> dict:
+    path = ROOT / "STAGE4_SCOPE.md"
+    if not path.is_file():
+        return {"path": "STAGE4_SCOPE.md", "present": False}
+    data = path.read_bytes()
+    return {
+        "path": "STAGE4_SCOPE.md",
+        "present": True,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": len(data),
+        "lines": data.count(b"\n"),
+    }
+
+
 def main() -> int:
     RESULTS.mkdir(exist_ok=True)
     returncode, log = run_suite()
@@ -171,10 +200,14 @@ def main() -> int:
     suite = parse_suite(log)
     escapes = recompute_escape_rejections()
     demo = run_cli_refusal_demo()
+    determinism = determinism_check(log)
+    scope = scope_file_record()
 
     acceptance = {
         "suite_green": suite["suite_ok"] and returncode == 0,
         "at_least_25_escape_fixtures": escapes["escape_fixtures"] >= 25,
+        "suite_is_deterministic": determinism["second_run_identical"],
+        "scope_file_present": scope.get("present", False),
         "all_escape_fixtures_rejected_by_write": escapes["rejected_by_write_resolver"]
         == escapes["escape_fixtures"],
         "all_escape_fixtures_rejected_by_read": escapes["rejected_by_read_resolver"]
@@ -183,6 +216,7 @@ def main() -> int:
         "unregistered_tool_stops_the_run": demo["exit_code"] == 2
         and demo["jail_entries_after_refused_run"] == 0,
     }
+
 
     summary = {
         "slice": "4.1a",
@@ -199,11 +233,14 @@ def main() -> int:
         "cli_refusal_demo": demo,
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),
+        "scope_file": scope,
+        "determinism": determinism,
         "ambient_network_reachable_at_report_time": ambient_network_reachable(),
         "notes": [
             "The suite is run by the same command the CI workflow runs, but the workflow itself has not run on GitHub: nothing is pushed.",
             "The passage store behind search and read_passage is a small synthetic JSONL fixture, not the retrieval index from the earlier stage.",
             "The four irreversible tools are registered and refused; their purge semantics belong to slice 4.1b.",
+            "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
         ],
     }
     (RESULTS / "stage4_1a_summary.json").write_text(

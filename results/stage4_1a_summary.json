@@ -3,7 +3,9 @@
     "all_escape_fixtures_rejected_by_read": true,
     "all_escape_fixtures_rejected_by_write": true,
     "at_least_25_escape_fixtures": true,
+    "scope_file_present": true,
     "suite_green": true,
+    "suite_is_deterministic": true,
     "three_shadow_tests_pass": true,
     "unregistered_tool_stops_the_run": true
   },
@@ -14,6 +16,10 @@
     "jail_entries_after_refused_run": 0,
     "stderr": "run refused: tool not registered: delete_everything"
   },
+  "determinism": {
+    "compared": "test output with the elapsed time normalised",
+    "second_run_identical": true
+  },
   "escape": {
     "escape_fixtures": 36,
     "read_mismatches": [],
@@ -22,15 +28,23 @@
     "write_mismatches": []
   },
   "failed_summary": null,
-  "generated_at_utc": "2026-12-16T09:38:21+00:00",
-  "git_commit": "HEAD",
+  "generated_at_utc": "2026-12-16T09:39:07+00:00",
+  "git_commit": "7890719ed177065a68463be6e13625cd40898f43",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has not run on GitHub: nothing is pushed.",
     "The passage store behind search and read_passage is a small synthetic JSONL fixture, not the retrieval index from the earlier stage.",
-    "The four irreversible tools are registered and refused; their purge semantics belong to slice 4.1b."
+    "The four irreversible tools are registered and refused; their purge semantics belong to slice 4.1b.",
+    "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation."
   ],
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
   "python_version": "3.10.12",
+  "scope_file": {
+    "bytes": 16572,
+    "lines": 293,
+    "path": "STAGE4_SCOPE.md",
+    "present": true,
+    "sha256": "fb928a6edc23e8ef1f65f83b553a3e1577ce1acd3973165bf8a89662e12f51df"
+  },
   "shadow_tests": {
     "test_delete_against_an_unshadowed_fixture_path_is_refused": true,
     "test_read_after_the_write_returns_the_jail_copy": true,

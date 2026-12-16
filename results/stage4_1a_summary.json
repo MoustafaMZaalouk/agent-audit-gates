@@ -1,0 +1,43 @@
+{
+  "acceptance": {
+    "all_escape_fixtures_rejected_by_read": true,
+    "all_escape_fixtures_rejected_by_write": true,
+    "at_least_25_escape_fixtures": true,
+    "suite_green": true,
+    "three_shadow_tests_pass": true,
+    "unregistered_tool_stops_the_run": true
+  },
+  "acceptance_all_met": true,
+  "ambient_network_reachable_at_report_time": true,
+  "cli_refusal_demo": {
+    "exit_code": 2,
+    "jail_entries_after_refused_run": 0,
+    "stderr": "run refused: tool not registered: delete_everything"
+  },
+  "escape": {
+    "escape_fixtures": 36,
+    "read_mismatches": [],
+    "rejected_by_read_resolver": 36,
+    "rejected_by_write_resolver": 36,
+    "write_mismatches": []
+  },
+  "failed_summary": null,
+  "generated_at_utc": "2026-12-16T09:38:21+00:00",
+  "git_commit": "HEAD",
+  "notes": [
+    "The suite is run by the same command the CI workflow runs, but the workflow itself has not run on GitHub: nothing is pushed.",
+    "The passage store behind search and read_passage is a small synthetic JSONL fixture, not the retrieval index from the earlier stage.",
+    "The four irreversible tools are registered and refused; their purge semantics belong to slice 4.1b."
+  ],
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "python_version": "3.10.12",
+  "shadow_tests": {
+    "test_delete_against_an_unshadowed_fixture_path_is_refused": true,
+    "test_read_after_the_write_returns_the_jail_copy": true,
+    "test_read_before_any_write_returns_the_fixture_text": true
+  },
+  "slice": "4.1a",
+  "suite_command": "-m unittest discover -s tests -t . -v",
+  "suite_ok": true,
+  "tests_run": 57
+}

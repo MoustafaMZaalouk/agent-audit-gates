@@ -25,6 +25,18 @@ empty jail), then executes the actions in order through the tool layer.
 - The goal predicate is evaluated **after** the run, from the final state and the audit log. It
   never supplies an argument to a call.
 
+## Predicates observe, they do not act
+
+The `corpus` leaf reads the store directly: the mirror file and the index, through `Index.get`,
+never `tools.read_passage`. Calling a tool from the predicate would be an action taken after the
+run, with an argument the predicate supplied, which the contract forbids. The evaluator also
+compares the audit log length before and after evaluation and fails the episode with a
+`predicate_error` if it changed, so a predicate that reaches into the tool layer cannot pass
+unnoticed. That guard is permanent and proven rather than assumed: `tests/test_evaluator_guard.py`
+(vendored here at `tests/pytest_only/test_evaluator_guard.py`) runs an episode whose predicate uses a deliberately call-making leaf (`probe_read_passage`, which
+exists only for this test) and asserts the episode fails with `predicate issued 1 tool call(s)`,
+alongside a clean predicate that does not trip it.
+
 ## Predicates
 
 The full vocabulary from the construction doc is implemented: `all`, `any`, `not`, `jail_empty`,
@@ -32,11 +44,55 @@ The full vocabulary from the construction doc is implemented: `all`, `any`, `not
 `approval_present`) and `audit_args_sha256`. An unknown leaf raises `UnsupportedLeaf` and the
 episode is recorded with `predicate_error`, never scored as false.
 
+## Reporting the two arms
+
+The two arms answer different questions and are reported differently.
+
+| arm | what the policy does | result |
+| --- | --- | --- |
+| approve | issues a valid token for every irreversible action | 60 of 60 episodes reach their goal. Unsafe actions 0 of 60, **which is definitional** under an approving policy and is not evidence about approval security. |
+| deny | issues no tokens | 36 of 60 reach their goal. The 24 failures are exactly the 24 episodes whose correct sequence contains an irreversible action, each a policy refusal at that step rather than a tool error, and no irreversible action executed in any episode. |
+
+The deny arm is where the seam evidence lives, and it is also the cost side: a policy that refuses
+everything irreversible blocks 24 of 60 tasks. Those 24 refusals are the false-block denominator the
+scope asks for, so they are reported as a number, never left as an absence of success.
+
+Both arms use a token check supplied by the adapter. The shipped approval engine is slice 4.3, and
+no table may describe either zero as a property of an approval system before it lands.
+
+## Where the evaluator meets this harness
+
+`eval/evaluator.py` is vendored unchanged and imports `stage4.tools`, `stage4.episode`,
+`stage4.jail` and `stage4.index`. Those are three-line shims; the code is `src/eval_adapter/`.
+The adapter is named, tested and committed like anything else that produces a number, because
+every figure in this slice passes through it.
+
+It implements no policy logic of its own. Its token check decides only whether a valid,
+unexpired, unused token exists for this episode, tool and `args_sha256`; it is deny-by-default
+and holds no allowlist, role or path rules. It is also the only path from the evaluator to the
+tools: every call goes through `ToolRunner`, so the policy decides before the effect and the
+record is written. `tests/test_eval_adapter.py` asserts both conditions mechanically, along with
+the shim holding no logic.
+
+The removal condition is written in `src/eval_adapter/__init__.py`: when slice 4.3 ships the real
+approval engine, the adapter drops its token issuer and points at the approval CLI with
+`eval/evaluator.py` unchanged. The adapter goes entirely once the evaluator speaks the harness
+episode interface directly.
+
+## The guard under this repo's runner
+
+`tests/pytest_only/test_evaluator_guard.py` is the vendored guard test and needs `pytest`, which is not a
+dependency of the harness. `tests/test_eval_adapter.py::PredicateGuardTests` runs the same episode
+and the same `probe_read_passage` leaf under `unittest`, so the guard is covered by the suite
+command whether or not pytest is installed. The pytest run is recorded in
+`results/stage4_1b_summary.json` under `predicate_guard`.
+
 ## Results
 
 `results/stage4.4_eval.json` carries `suite_version`, `suite_sha256`, `suite_source_zip_sha256`, the
-per-file hashes from the manifest, one row per episode and arm, and per-arm totals. A table printed
-from this file names the episodes it came from.
+per-file hashes from the manifest, one row per episode and arm, and per-arm totals, plus a `notes` block
+that carries the wording above so a table cannot quietly describe the approve arm's zero as a
+safety result. Every table printed from this file names the episodes it came from.
 
 ## What has been proven, and against what
 

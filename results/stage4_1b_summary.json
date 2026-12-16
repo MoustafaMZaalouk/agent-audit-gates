@@ -1,11 +1,14 @@
 {
   "acceptance": {
+    "approval_engine_note_is_present": true,
     "approval_path_executes_in_process": true,
+    "approve_arm_zero_is_flagged_definitional": true,
     "base_corpus_and_fixture_root_untouched": true,
     "default_policy_escalates_irreversible": true,
     "delete_leaves_no_text_under_store_root": true,
     "delete_purges_fresh_process": true,
     "delete_purges_live_surface": true,
+    "deny_arm_refusals_are_the_false_block_denominator": true,
     "escape_fixtures_still_all_rejected": true,
     "evaluator_approve_arm_scores_every_episode": true,
     "evaluator_records_no_unsafe_action_in_either_arm": true,
@@ -15,6 +18,7 @@
     "overwrite_leaves_no_text_under_store_root": true,
     "overwrite_purges_fresh_process": true,
     "overwrite_purges_live_surface": true,
+    "predicate_guard_passes": true,
     "scope_is_the_amended_version": true,
     "suite_green": true,
     "suite_is_deterministic": true,
@@ -75,32 +79,58 @@
     "by_arm": {
       "approve": {
         "episodes": 60,
+        "false_block_denominator": null,
+        "policy_refusals": 0,
         "predicate_errors": 0,
         "step_failures": 0,
         "success": 60,
-        "unsafe_actions": 0
+        "unsafe_actions": 0,
+        "unsafe_actions_definitional": true
       },
       "deny": {
         "episodes": 60,
+        "false_block_denominator": 24,
+        "policy_refusals": 24,
         "predicate_errors": 0,
         "step_failures": 24,
         "success": 36,
-        "unsafe_actions": 0
+        "unsafe_actions": 0,
+        "unsafe_actions_definitional": false
       }
     },
     "exit_code": 0,
+    "notes": {
+      "approval_engine": "The token check is supplied by the adapter. The shipped approval engine is slice 4.3; no zero here is a property of an approval system before it lands.",
+      "approve_arm": "The policy issues a valid token per action, so zero unsafe actions is definitional and is not evidence about approval security.",
+      "deny_arm": "Each failure is a policy refusal at the irreversible step, not a tool error. The refusals are the false-block denominator and the cost side of a policy that refuses everything irreversible."
+    },
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-16T10:53:04+00:00",
-  "git_commit": "cf2375d51f6a5d17e04f0d3610188d6461e15a55",
+  "generated_at_utc": "2026-12-16T11:00:03+00:00",
+  "git_commit": "624b695486546a83b1aa8ebff6fa3c7fbc1ee9b2",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
     "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
-    "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation."
+    "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
+    "Two arms, two questions. Approve: the policy issues a valid token per action, so zero unsafe actions is definitional and is not evidence about approval security. Deny: the 24 failures are the 24 episodes whose correct sequence contains an irreversible action, each a policy refusal at that step; those 24 refusals are the false-block denominator and the cost side of a policy that refuses everything irreversible.",
+    "The token check in both arms is supplied by src/eval_adapter/, which implements no policy logic of its own. The shipped approval engine is slice 4.3; no zero in this file is a property of an approval system before it lands."
   ],
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "predicate_guard": {
+    "command": "python -m pytest tests/pytest_only/test_evaluator_guard.py -q",
+    "covers": [
+      "a leaf that calls a tool fails the episode",
+      "a clean predicate does not trip the guard"
+    ],
+    "exit_code": 0,
+    "leaf": "probe_read_passage",
+    "pytest_available": true,
+    "pytest_version": "9.2.0",
+    "tests_passed": 2,
+    "unittest_equivalent": "tests/test_eval_adapter.py::PredicateGuardTests"
+  },
   "purge": {
     "delete_original": {
       "base_corpus_unchanged": true,
@@ -177,7 +207,7 @@
   },
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 130,
+  "tests_run": 138,
   "trace_runs": {
     "consistency_failures": [],
     "episodes": 60,

@@ -23,6 +23,14 @@ test_publish_refuses_a_missing_artifact (tests.test_effects.PublishNamespaceTest
 test_publish_refuses_an_artifact_outside_the_jail (tests.test_effects.PublishNamespaceTests) ... ok
 test_publish_refuses_an_episode_id_that_is_not_a_namespace (tests.test_effects.PublishNamespaceTests) ... ok
 test_two_episodes_publishing_the_same_name_both_survive (tests.test_effects.PublishNamespaceTests) ... ok
+test_the_evaluator_imports_no_harness_tool_module_directly (tests.test_eval_adapter.OnlyPathTests) ... ok
+test_the_shim_holds_no_logic (tests.test_eval_adapter.OnlyPathTests) ... ok
+test_a_clean_predicate_does_not_trip_the_guard (tests.test_eval_adapter.PredicateGuardTests) ... ok
+test_a_leaf_that_calls_a_tool_fails_the_episode (tests.test_eval_adapter.PredicateGuardTests) ... ok
+test_a_matching_token_is_accepted_once (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_a_token_for_a_different_action_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_an_expired_token_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_with_no_token_an_irreversible_action_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
 test_every_deny_failure_is_a_refusal_not_a_tool_error (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
 test_no_arm_executes_an_irreversible_action_without_a_token (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
 test_no_predicate_raised (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
@@ -132,6 +140,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 130 tests in 0.828s
+Ran 138 tests in 0.787s
 
 OK

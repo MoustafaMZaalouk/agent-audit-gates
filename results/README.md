@@ -18,3 +18,12 @@ script drove the pre-amendment CLI and the old publish signature and was removed
 4.1b, so **these two files cannot be regenerated from the current tree**. They are
 history, not live evidence. The 4.1b summary re-verifies the 4.1a containment
 result it depended on: 36 of 36 escape fixtures rejected by both resolvers.
+
+## Reproducing the slice 4.1b numbers
+
+`python scripts/stage4_1b_report.py` regenerates `stage4_1b_summary.json`, `stage4_1b_test_log.txt`,
+`stage4_1b_suite_seam.json`, `stage4_1b_trace_runs.json` and `stage4.4_eval.json` from the tree it
+runs in. The suite command is `python -m unittest discover -s tests -t . -v`; it needs no third-party
+package. `tests/pytest_only/test_evaluator_guard.py` is the one file that needs `pytest` (dev-only, not a harness
+dependency); the report script records `pytest_available: false` and skips that check when it is
+absent, because the same two cases run under unittest in `tests/test_eval_adapter.py`.

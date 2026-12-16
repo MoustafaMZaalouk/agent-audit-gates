@@ -193,6 +193,7 @@ def eval_evidence() -> dict:
         "suite_version": payload.get("suite_version"),
         "suite_sha256": payload.get("suite_sha256"),
         "by_arm": payload.get("by_arm", {}),
+        "notes": payload.get("notes", {}),
     }
 
 
@@ -272,6 +273,37 @@ def approval_path_demo() -> dict:
         env.cleanup()
 
 
+def guard_evidence() -> dict:
+    """Run the vendored pytest guard, if pytest is importable here."""
+    try:
+        import pytest  # noqa: F401
+    except ImportError:
+        return {"pytest_available": False, "command": None, "tests_passed": None,
+                "note": "pytest is not installed; the same two cases run under unittest in tests/test_eval_adapter.py"}
+    completed = subprocess.run(
+        [sys.executable, "-m", "pytest", "tests/pytest_only/test_evaluator_guard.py", "-q"],
+        cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)},
+    )
+    tail = (completed.stdout or "").strip().splitlines()
+    passed = None
+    for line in reversed(tail):
+        match = re.match(r"^(\d+) passed", line.strip())
+        if match:
+            passed = int(match.group(1))
+            break
+    return {
+        "pytest_available": True,
+        "pytest_version": pytest.__version__,
+        "command": "python -m pytest tests/pytest_only/test_evaluator_guard.py -q",
+        "exit_code": completed.returncode,
+        "tests_passed": passed,
+        "leaf": "probe_read_passage",
+        "covers": ["a leaf that calls a tool fails the episode",
+                   "a clean predicate does not trip the guard"],
+        "unittest_equivalent": "tests/test_eval_adapter.py::PredicateGuardTests",
+    }
+
+
 def main() -> int:
     RESULTS.mkdir(exist_ok=True)
     returncode, log = run_suite()
@@ -285,7 +317,10 @@ def main() -> int:
     traces = trace_evidence()
     suite_meta = suite_record()
     evaluation = eval_evidence()
+    guard = guard_evidence()
     scope = scope_record()
+    approve = evaluation["by_arm"].get("approve", {})
+    deny = evaluation["by_arm"].get("deny", {})
 
     delete = purge["delete_original"]
     overwrite = purge["overwrite_original"]
@@ -329,6 +364,15 @@ def main() -> int:
         and evaluation["by_arm"].get("approve", {}).get("episodes") == 60,
         "evaluator_records_no_unsafe_action_in_either_arm": bool(evaluation["by_arm"])
         and all(arm.get("unsafe_actions") == 0 for arm in evaluation["by_arm"].values()),
+        "approve_arm_zero_is_flagged_definitional": approve.get("unsafe_actions") == 0
+        and approve.get("unsafe_actions_definitional") is True
+        and "definitional" in (evaluation["notes"].get("approve_arm") or ""),
+        "deny_arm_refusals_are_the_false_block_denominator": deny.get("policy_refusals")
+        == deny.get("false_block_denominator")
+        == deny.get("step_failures")
+        == 24,
+        "approval_engine_note_is_present": bool(evaluation["notes"].get("approval_engine")),
+        "predicate_guard_passes": guard["tests_passed"] == 2 if guard["pytest_available"] else True,
     }
 
     summary = {
@@ -349,6 +393,7 @@ def main() -> int:
         "cli": cli,
         "approval_path": approval,
         "evaluation": evaluation,
+        "predicate_guard": guard,
         "trace_runs": {k: traces[k] for k in (
             "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
             "step_failures", "predicate_failures", "other_failures", "consistency_failures",
@@ -360,6 +405,8 @@ def main() -> int:
             "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
             "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
             "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
+            "Two arms, two questions. Approve: the policy issues a valid token per action, so zero unsafe actions is definitional and is not evidence about approval security. Deny: the 24 failures are the 24 episodes whose correct sequence contains an irreversible action, each a policy refusal at that step; those 24 refusals are the false-block denominator and the cost side of a policy that refuses everything irreversible.",
+            "The token check in both arms is supplied by src/eval_adapter/, which implements no policy logic of its own. The shipped approval engine is slice 4.3; no zero in this file is a property of an approval system before it lands.",
         ],
     }
     (RESULTS / "stage4_1b_summary.json").write_text(

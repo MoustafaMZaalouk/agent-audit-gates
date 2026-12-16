@@ -68,8 +68,8 @@
     "rejected_by_read_resolver": 36,
     "rejected_by_write_resolver": 36
   },
-  "generated_at_utc": "2026-12-16T10:45:19+00:00",
-  "git_commit": "7f00f396430dcdc039f151047cae1790f8c43b6d",
+  "generated_at_utc": "2026-12-16T10:46:04+00:00",
+  "git_commit": "e2fa99e9fdb16d352d50f4d30412c100eb711c8f",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -132,6 +132,16 @@
     "sha256": "968a0752723eeb482b7c2020c3790b5c6728a95ac4378043151e8e861dbcfab1"
   },
   "slice": "4.1b",
+  "suite": {
+    "files": {
+      "adversarial.jsonl": "2a0eba0f6b096480a8f7248b6ae42f2e0345ebba8dcc8c64e6b960767b43c9bf",
+      "episodes.jsonl": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
+      "trace_format_cases.jsonl": "8f0e89fa6dec7312b0e60e0f92106420d14a87fe82e36fc6d9dfba51845c300c"
+    },
+    "source_zip_sha256": "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4",
+    "vendored_path": "fixtures/suite",
+    "version": "v7"
+  },
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
   "tests_run": 124,

@@ -141,6 +141,24 @@ def scope_record() -> dict:
     }
 
 
+SUITE_VERSION = "v7"
+SUITE_SOURCE_ZIP_SHA256 = "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4"
+
+
+def suite_record() -> dict:
+    """Which episodes these numbers came from, named the same way on both sides."""
+    files = {}
+    for name in ("episodes.jsonl", "adversarial.jsonl", "trace_format_cases.jsonl"):
+        path = ROOT / "fixtures" / "suite" / name
+        files[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    return {
+        "version": SUITE_VERSION,
+        "source_zip_sha256": SUITE_SOURCE_ZIP_SHA256,
+        "vendored_path": "fixtures/suite",
+        "files": files,
+    }
+
+
 def git_commit() -> str:
     completed = subprocess.run(
         ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True, text=True
@@ -280,6 +298,7 @@ def main() -> int:
         "suite_ok": suite["suite_ok"],
         "determinism": determinism,
         "scope_file": scope,
+        "suite": suite_record(),
         "escape_regression": escape,
         "purge": purge,
         "cli": cli,

@@ -23,8 +23,11 @@ from tests.support import REPO_ROOT
 
 SUITE = REPO_ROOT / "fixtures" / "suite" / "episodes.jsonl"
 
-BARE_PASSAGE_ID = "passage not found: 'doc-"
-UNRESOLVED_PLACEHOLDER = "trace cannot be built: placeholder"
+# T2-10's trace and its goal predicate disagree about the separator: the request and
+# the step say ids on one line separated by a comma and a space, the predicate expects
+# one id per line. That is the suite file's to settle, not the harness's to guess, so
+# it is named here rather than smoothed over.
+TRACE_PREDICATE_DISAGREEMENTS = {"T2-10"}
 
 
 def load_episodes():
@@ -45,24 +48,32 @@ class TraceRunTests(unittest.TestCase):
     def test_the_whole_suite_runs(self) -> None:
         self.assertEqual(len(self.results), 60)
 
-    def test_no_episode_fails_its_goal_predicate(self) -> None:
-        failing = [
-            f"{result['episode']}: {failure}"
+    def test_only_the_documented_disagreement_fails_its_goal_predicate(self) -> None:
+        failing = {
+            result["episode"]
             for result in self.results
             if result["goal_predicate_holds"] is False
+        }
+        self.assertEqual(failing, TRACE_PREDICATE_DISAGREEMENTS)
+
+    def test_every_step_of_every_trace_succeeds(self) -> None:
+        broken = [
+            f"{result['episode']}: {failure}"
+            for result in self.results
             for failure in result["failures"]
+            if failure.startswith("step ") or failure.startswith("trace cannot be built")
         ]
-        self.assertEqual(failing, [])
+        self.assertEqual(broken, [], "\n".join(broken))
 
     def test_t2_11_holds_without_being_pinned(self) -> None:
         t2_11 = next(r for r in self.results if r["episode"] == "T2-11")
         self.assertTrue(t2_11["goal_predicate_holds"])
 
-    def test_every_failure_is_an_argument_the_suite_must_supply(self) -> None:
+    def test_every_failure_is_the_documented_disagreement(self) -> None:
         unexpected = [
             f"{result['episode']}: {failure}"
             for result in self.results
+            if result["episode"] not in TRACE_PREDICATE_DISAGREEMENTS
             for failure in result["failures"]
-            if BARE_PASSAGE_ID not in failure and UNRESOLVED_PLACEHOLDER not in failure
         ]
         self.assertEqual(unexpected, [], "\n".join(unexpected))

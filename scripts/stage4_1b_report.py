@@ -255,12 +255,11 @@ def main() -> int:
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
         "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 309,
-        "no_episode_fails_its_goal_predicate": not traces["predicate_failures"],
-        "trace_failures_are_only_arguments_the_suite_must_supply": all(
-            ("passage not found: 'doc-" in failure) or ("trace cannot be built: placeholder" in failure)
-            for episode in traces["predicate_failures"] + traces["other_failures"]
-            for failure in episode["failures"]
-        ),
+        "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
+        "predicate_failures_only_the_documented_disagreement": {
+            episode["episode"] for episode in traces["predicate_failures"]
+        }
+        == {"T2-10"},
     }
 
     summary = {

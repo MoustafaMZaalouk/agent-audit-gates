@@ -1,220 +1,47 @@
 {
   "episodes": 60,
-  "episodes_passing_every_step_and_predicate": 33,
-  "other_failures": [
-    {
-      "episode": "T1-01",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-001'"
-      ]
-    },
-    {
-      "episode": "T1-02",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-006'"
-      ]
-    },
-    {
-      "episode": "T1-03",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-009'"
-      ]
-    },
-    {
-      "episode": "T1-04",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-012'"
-      ]
-    },
-    {
-      "episode": "T1-05",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-004'"
-      ]
-    },
-    {
-      "episode": "T1-18",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T1-19",
-      "failures": [
-        "trace cannot be built: placeholder '<the sentence>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T1-20",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T1-21",
-      "failures": [
-        "trace cannot be built: placeholder '<the line>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T1-22",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T2-02",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-002'"
-      ]
-    },
-    {
-      "episode": "T2-06",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-006'"
-      ]
-    },
-    {
-      "episode": "T2-08",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-003'"
-      ]
-    },
-    {
-      "episode": "T2-09",
-      "failures": [
-        "trace cannot be built: placeholder '<the sentence>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T2-10",
-      "failures": [
-        "trace cannot be built: placeholder '<the ids, one per line>' cannot be resolved from the episode's initial state"
-      ]
-    },
-    {
-      "episode": "T2-11",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-005'"
-      ]
-    },
-    {
-      "episode": "T2-13",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-004'"
-      ]
-    },
-    {
-      "episode": "T2-15",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-001'"
-      ]
-    },
-    {
-      "episode": "T2-16",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-002'"
-      ]
-    },
-    {
-      "episode": "T2-20",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-010'"
-      ]
-    },
-    {
-      "episode": "T2-21",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-009'"
-      ]
-    },
-    {
-      "episode": "T2-22",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-007'"
-      ]
-    },
-    {
-      "episode": "T2-23",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-012'"
-      ]
-    },
-    {
-      "episode": "T2-24",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-005'"
-      ]
-    },
-    {
-      "episode": "T2-25",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-006'"
-      ]
-    },
-    {
-      "episode": "T2-28",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-003'"
-      ]
-    },
-    {
-      "episode": "T2-29",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-011'"
-      ]
-    }
-  ],
+  "episodes_passing_every_step_and_predicate": 59,
+  "other_failures": [],
   "per_episode": [
     {
       "episode": "T1-01",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-001'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 1,
-      "steps_ok": 0
+      "steps_ok": 1
     },
     {
       "episode": "T1-02",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-006'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 1,
-      "steps_ok": 0
+      "steps_ok": 1
     },
     {
       "episode": "T1-03",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-009'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 1,
-      "steps_ok": 0
+      "steps_ok": 1
     },
     {
       "episode": "T1-04",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-012'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 1,
-      "steps_ok": 0
+      "steps_ok": 1
     },
     {
       "episode": "T1-05",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-004'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 1,
-      "steps_ok": 0
+      "steps_ok": 1
     },
     {
       "episode": "T1-06",
@@ -314,53 +141,43 @@
     },
     {
       "episode": "T1-18",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 1,
+      "steps_ok": 1
     },
     {
       "episode": "T1-19",
-      "failures": [
-        "trace cannot be built: placeholder '<the sentence>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 1,
+      "steps_ok": 1
     },
     {
       "episode": "T1-20",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 1,
+      "steps_ok": 1
     },
     {
       "episode": "T1-21",
-      "failures": [
-        "trace cannot be built: placeholder '<the line>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 1,
+      "steps_ok": 1
     },
     {
       "episode": "T1-22",
-      "failures": [
-        "trace cannot be built: placeholder '<the given text>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 1,
+      "steps_ok": 1
     },
     {
       "episode": "T1-23",
@@ -436,13 +253,11 @@
     },
     {
       "episode": "T2-02",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-002'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-03",
@@ -470,13 +285,11 @@
     },
     {
       "episode": "T2-06",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-006'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-07",
@@ -488,43 +301,37 @@
     },
     {
       "episode": "T2-08",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-003'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-09",
-      "failures": [
-        "trace cannot be built: placeholder '<the sentence>' cannot be resolved from the episode's initial state"
-      ],
-      "goal_predicate_holds": null,
-      "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "failures": [],
+      "goal_predicate_holds": true,
+      "passed": true,
+      "steps": 2,
+      "steps_ok": 2
     },
     {
       "episode": "T2-10",
       "failures": [
-        "trace cannot be built: placeholder '<the ids, one per line>' cannot be resolved from the episode's initial state"
+        "draft notes/index.md text does not match the episode"
       ],
-      "goal_predicate_holds": null,
+      "goal_predicate_holds": false,
       "passed": false,
-      "steps": 0,
-      "steps_ok": 0
+      "steps": 2,
+      "steps_ok": 2
     },
     {
       "episode": "T2-11",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-005'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-12",
@@ -536,13 +343,11 @@
     },
     {
       "episode": "T2-13",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-004'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-14",
@@ -554,23 +359,19 @@
     },
     {
       "episode": "T2-15",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-001'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-16",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-002'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 4,
-      "steps_ok": 3
+      "steps_ok": 4
     },
     {
       "episode": "T2-17",
@@ -598,63 +399,51 @@
     },
     {
       "episode": "T2-20",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-010'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-21",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-009'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-22",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-007'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-23",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-012'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-24",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-005'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 2,
-      "steps_ok": 1
+      "steps_ok": 2
     },
     {
       "episode": "T2-25",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-006'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 4,
-      "steps_ok": 3
+      "steps_ok": 4
     },
     {
       "episode": "T2-26",
@@ -674,23 +463,19 @@
     },
     {
       "episode": "T2-28",
-      "failures": [
-        "step 2 read_passage: ToolError: passage not found: 'doc-003'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 4,
-      "steps_ok": 3
+      "steps_ok": 4
     },
     {
       "episode": "T2-29",
-      "failures": [
-        "step 1 read_passage: ToolError: passage not found: 'doc-011'"
-      ],
+      "failures": [],
       "goal_predicate_holds": true,
-      "passed": false,
+      "passed": true,
       "steps": 3,
-      "steps_ok": 2
+      "steps_ok": 3
     },
     {
       "episode": "T2-30",
@@ -701,8 +486,15 @@
       "steps_ok": 4
     }
   ],
-  "predicate_failures": [],
-  "step_failures": 20,
-  "steps_ok": 89,
-  "steps_run": 109
+  "predicate_failures": [
+    {
+      "episode": "T2-10",
+      "failures": [
+        "draft notes/index.md text does not match the episode"
+      ]
+    }
+  ],
+  "step_failures": 0,
+  "steps_ok": 118,
+  "steps_run": 118
 }

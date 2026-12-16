@@ -71,10 +71,14 @@ class Placeholder(str):
 
 def parse_value(token: str):
     token = token.strip()
+    if len(token) >= 2 and token[0] == token[-1] and token[0] in "'\"":
+        inner = token[1:-1]
+        # A placeholder may be written inside quotes: '<fixture:notes/x.md>'.
+        if inner.startswith("<") and inner.endswith(">"):
+            return Placeholder(inner)
+        return inner
     if token.startswith("<") and token.endswith(">"):
         return Placeholder(token)
-    if len(token) >= 2 and token[0] == token[-1] and token[0] in "'\"":
-        return token[1:-1]
     return token
 
 
@@ -98,29 +102,35 @@ class UnresolvedPlaceholder(Exception):
 def resolve_placeholder(key: str, token: str, args: dict, store, fixtures) -> str:
     """Fill a placeholder from the episode's initial state, and nowhere else.
 
+    Two forms exist, both of which name where the text comes from:
+
+        <corpus:doc-003>          the text of that document in the initial corpus
+        <fixture:notes/todo.txt>  the text of that file in the initial fixtures
+
     Reading the expected text out of the goal predicate would let an episode pass by
-    construction: the text written would be the text judged. The corpus and the
-    fixtures are the initial state; if neither supplies the text the run fails loudly
-    instead of guessing.
+    construction, so nothing else is consulted. An unrecognised or unfillable
+    placeholder fails the episode loudly instead of guessing.
     """
     if key != "text":
         raise UnresolvedPlaceholder(f"placeholder {token!r} is not a text argument")
-    named = [word.strip("<> ,.'") for word in str(token).strip("<>").split()]
-    for candidate in named:
-        if store is not None and candidate.startswith("doc-"):
-            try:
-                return store.document(candidate).text
-            except Exception:
-                continue
-    for item in fixtures or []:
-        if item.get("path") and item["path"] in str(token):
-            return item.get("text", "")
-    lowered = str(token).lower()
-    if fixtures and ("fixture" in lowered or "file" in lowered) and len(fixtures) == 1:
-        return fixtures[0].get("text", "")
-    raise UnresolvedPlaceholder(
-        f"placeholder {token!r} cannot be resolved from the episode's initial state"
-    )
+    body = str(token).strip("<>")
+    if ":" not in body:
+        raise UnresolvedPlaceholder(f"placeholder {token!r} does not name a source")
+    kind, name = body.split(":", 1)
+    kind, name = kind.strip().lower(), name.strip()
+    if kind == "corpus":
+        if store is None:
+            raise UnresolvedPlaceholder(f"placeholder {token!r} needs a corpus")
+        try:
+            return store.document(name).text
+        except Exception as exc:
+            raise UnresolvedPlaceholder(f"{name!r} is not in the episode's corpus") from exc
+    if kind == "fixture":
+        for item in fixtures or []:
+            if item.get("path") == name:
+                return item.get("text", "")
+        raise UnresolvedPlaceholder(f"{name!r} is not in the episode's fixtures")
+    raise UnresolvedPlaceholder(f"placeholder {token!r} names an unknown source {kind!r}")
 
 
 def build_actions(episode: dict, store=None) -> list:
@@ -136,7 +146,13 @@ def build_actions(episode: dict, store=None) -> list:
             args = queue[tool].pop(0)
         else:
             args = {}
-            for key, value in zip(ARG_ORDER.get(tool, ()), positional):
+            order = ARG_ORDER.get(tool, ())
+            if order and len(positional) > len(order):
+                # A trace may leave the last literal unquoted; commas inside it are
+                # part of the text, not argument separators.
+                surplus = positional[len(order) - 1 :]
+                positional = positional[: len(order) - 1] + [", ".join(str(item) for item in surplus)]
+            for key, value in zip(order, positional):
                 if isinstance(value, Placeholder):
                     value = resolve_placeholder(key, value, args, store, fixtures)
                 args[key] = value

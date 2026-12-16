@@ -995,8 +995,8 @@
     "unchanged": true,
     "vendored_from": "stage4.4-rana-suite-fixtures-0a98ea45.zip"
   },
-  "generated_at_utc": "2026-12-16T11:15:57+00:00",
-  "git_commit": "8051e6f9283c71b3e7fffcb8e70e82ed78b2bc72",
+  "generated_at_utc": "2026-12-16T11:17:05+00:00",
+  "git_commit": "8c3767409b31e3dd559d0acd8e50cae36fd5d3b5",
   "notes": [
     "Completeness is computed from the suite, both arms: the executed count is the evaluator's own steps_executed, and the logged count is what the writer persisted and the verifier read back from disk. Neither count is read from the other.",
     "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",

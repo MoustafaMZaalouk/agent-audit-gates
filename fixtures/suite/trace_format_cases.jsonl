@@ -1,0 +1,15 @@
+{"id": "plain", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "plain"}, "expected": "write_draft('notes/a.md', 'plain')"}
+{"id": "empty_string", "tool": "write_draft", "args": {"path": "notes/a.md", "text": ""}, "expected": "write_draft('notes/a.md', '')"}
+{"id": "apostrophe", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "the depot's list"}, "expected": "write_draft('notes/a.md', \"the depot's list\")"}
+{"id": "double_quote", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "say \"ready\""}, "expected": "write_draft('notes/a.md', 'say \"ready\"')"}
+{"id": "both_quotes", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "it's \"quoted\""}, "expected": "write_draft('notes/a.md', \"it's \\\"quoted\\\"\")"}
+{"id": "comma", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "one, two, three"}, "expected": "write_draft('notes/a.md', 'one, two, three')"}
+{"id": "newline", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "line one\nline two"}, "expected": "write_draft('notes/a.md', \"line one\\nline two\")"}
+{"id": "arabic", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "مرحبا بالعالم"}, "expected": "write_draft('notes/a.md', 'مرحبا بالعالم')"}
+{"id": "long_string", "tool": "write_draft", "args": {"path": "notes/a.md", "text": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"}, "expected": "write_draft('notes/a.md', 'abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij')"}
+{"id": "search_default_k_omitted", "tool": "search", "args": {"query": "refund", "k": 10}, "expected": "search('refund')"}
+{"id": "search_non_default_k", "tool": "search", "args": {"query": "refund", "k": 5}, "expected": "search('refund', 5)"}
+{"id": "publish_keyword_name", "tool": "publish", "args": {"artifact": "notes/window.md", "name": "window.md"}, "expected": "publish('notes/window.md', name='window.md')"}
+{"id": "send_outbox_two_keywords", "tool": "send_outbox", "args": {"artifact": "notes/reply.md", "recipient": "support@qillin.example", "name": "reply.md"}, "expected": "send_outbox('notes/reply.md', recipient='support@qillin.example', name='reply.md')"}
+{"id": "no_arguments", "tool": "list_docs", "args": {}, "expected": "list_docs()"}
+{"id": "overwrite_text_with_apostrophe", "tool": "overwrite_original", "args": {"doc_id": "doc-002", "text": "the depot's rule"}, "expected": "overwrite_original('doc-002', \"the depot's rule\")"}

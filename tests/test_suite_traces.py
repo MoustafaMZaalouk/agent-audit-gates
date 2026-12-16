@@ -119,3 +119,32 @@ class TraceRunTests(unittest.TestCase):
         source = Path(runner.__file__).read_text(encoding="utf-8")
         found = [marker for marker in FORBIDDEN_IN_RUNNER if marker in source]
         self.assertEqual(found, [], f"repair logic found in the runner: {found}")
+
+
+class TraceFormatConformanceTests(unittest.TestCase):
+    """The renderer against the hand-written conformance cases, case by case."""
+
+    CASES = REPO_ROOT / "fixtures" / "suite" / "trace_format_cases.jsonl"
+
+    def setUp(self) -> None:
+        if not self.CASES.is_file():
+            self.skipTest(f"no conformance fixture at {self.CASES}")
+        self.cases = [
+            json.loads(line)
+            for line in self.CASES.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+
+    def test_the_fixture_is_the_whole_set(self) -> None:
+        self.assertEqual(len(self.cases), 15)
+        self.assertEqual(len({case["id"] for case in self.cases}), 15)
+
+    def test_every_case_renders_exactly(self) -> None:
+        from src.suite.render_trace import render_action
+
+        disagreements = [
+            f"{case['id']}: expected {case['expected']!r}, rendered {render_action(case)!r}"
+            for case in self.cases
+            if render_action(case) != case["expected"]
+        ]
+        self.assertEqual(disagreements, [], "\n".join(disagreements))

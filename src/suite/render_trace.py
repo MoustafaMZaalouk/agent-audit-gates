@@ -6,14 +6,12 @@ human-readable trace, and it is the only place in this tree allowed to produce o
 consume a trace string. Nothing in the harness parses a trace: the runner executes
 expected_actions and the trace is a view for people and for the index.
 
-Quoting rules, which the byte-for-byte comparison against the vendored suite pins:
-
-* a value with no single quote and no line break is wrapped in single quotes;
-* a value with a single quote, a carriage return or a newline is emitted as JSON
-  with ensure_ascii off, so an apostrophe falls back to double quotes and a newline
-  becomes \\n inside the string;
-* ``k`` is omitted when it equals the tool's default, and ``name`` and ``recipient``
-  are rendered as keywords because the tools take them by name.
+The format is docs/TRACE_FORMAT.md, vendored unchanged from the suite. This module
+implements it and does not restate it: argument order per tool, the ", " separator,
+default elision for search's k, the keyword forms for name and recipient, and the
+quoting rule. Conformance is asserted case by case against
+fixtures/suite/trace_format_cases.jsonl, whose expected strings were written by hand
+from the spec rather than produced here.
 """
 
 from __future__ import annotations

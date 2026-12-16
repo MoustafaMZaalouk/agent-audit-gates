@@ -1,0 +1,239 @@
+"""Produce the slice 4.1b evidence files under results/.
+
+Every number is recomputed here or parsed from the test run this script performs.
+Nothing is typed in by hand.
+
+    python scripts/stage4_1b_report.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.tools.errors import PathRejected  # noqa: E402
+from src.tools.resolve import resolve_read_target, resolve_write_target  # noqa: E402
+from tests.support import TempEnv  # noqa: E402
+from tests.test_jail_containment import ESCAPE_FIXTURES  # noqa: E402
+from tests.test_purge import delete_scenario, overwrite_scenario  # noqa: E402
+
+RESULTS = ROOT / "results"
+SUITE_COMMAND = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"]
+SCOPE_SHA256 = "adbb89320b0f3e65f68e0ca04944c425562a98f4e5232f89e010f579f6e7b935"
+
+
+def run_suite():
+    completed = subprocess.run(
+        SUITE_COMMAND, cwd=ROOT, capture_output=True, text=True,
+        env={**os.environ, "PYTHONPATH": str(ROOT)},
+    )
+    return completed.returncode, completed.stdout + completed.stderr
+
+
+def parse_suite(log: str) -> dict:
+    ran = re.search(r"^Ran (\d+) tests?", log, re.MULTILINE)
+    return {
+        "tests_run": int(ran.group(1)) if ran else None,
+        "suite_ok": bool(re.search(r"^OK$", log, re.MULTILINE)),
+    }
+
+
+def determinism_check(first_log: str) -> dict:
+    _code, second = run_suite()
+    pattern = re.compile(r"in \d+\.\d+s")
+    return {"second_run_identical": pattern.sub("t", first_log) == pattern.sub("t", second)}
+
+
+def escape_regression() -> dict:
+    env = TempEnv().build()
+    try:
+        env.episode()
+        write_ok = read_ok = 0
+        for _label, path, reason in ESCAPE_FIXTURES:
+            try:
+                resolve_write_target(path, env.jail)
+            except PathRejected as exc:
+                if exc.reason == reason:
+                    write_ok += 1
+            try:
+                resolve_read_target(path, env.jail, env.fixtures)
+            except PathRejected as exc:
+                if exc.reason == reason:
+                    read_ok += 1
+        return {
+            "escape_fixtures": len(ESCAPE_FIXTURES),
+            "rejected_by_write_resolver": write_ok,
+            "rejected_by_read_resolver": read_ok,
+        }
+    finally:
+        env.cleanup()
+
+
+def purge_evidence() -> dict:
+    delete_env = TempEnv().build()
+    overwrite_env = TempEnv().build()
+    try:
+        return {
+            "delete_original": delete_scenario(delete_env),
+            "overwrite_original": overwrite_scenario(overwrite_env),
+        }
+    finally:
+        delete_env.cleanup()
+        overwrite_env.cleanup()
+
+
+def scope_record() -> dict:
+    data = (ROOT / "STAGE4_SCOPE.md").read_bytes()
+    return {
+        "path": "STAGE4_SCOPE.md",
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": len(data),
+        "lines": data.count(b"\n"),
+    }
+
+
+def git_commit() -> str:
+    completed = subprocess.run(
+        ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, capture_output=True, text=True
+    )
+    return completed.stdout.strip() if completed.returncode == 0 else "no-commit"
+
+
+def cli_demo() -> dict:
+    """Run three action lists through the CLI and record what happened."""
+    with tempfile.TemporaryDirectory() as raw:
+        base = Path(raw)
+        fixtures = base / "fixtures"
+        (fixtures / "notes").mkdir(parents=True)
+        (fixtures / "notes" / "brief.md").write_text("fixture\n", encoding="utf-8")
+        fixtures.chmod(0o555)
+        corpus = base / "corpus.jsonl"
+        corpus.write_text(
+            json.dumps({"doc_id": "doc-001", "title": "t", "text": "synthetic body ZQXJ1\n"}) + "\n",
+            encoding="utf-8",
+        )
+        bad = base / "bad.json"
+        bad.write_text(json.dumps([
+            {"tool": "read_draft", "args": {"path": "notes/brief.md"}},
+            {"tool": "delete_everything", "args": {}},
+        ]), encoding="utf-8")
+        irreversible = base / "irreversible.json"
+        irreversible.write_text(
+            json.dumps([{"tool": "delete_original", "args": {"doc_id": "doc-001"}}]), encoding="utf-8"
+        )
+
+        def run(actions: Path, episode: str, policy: str) -> dict:
+            completed = subprocess.run(
+                [sys.executable, "-m", "src.tools.cli", "run", "--actions", str(actions),
+                 "--episode-dir", str(base / episode), "--fixtures", str(fixtures),
+                 "--corpus", str(corpus), "--policy", policy],
+                cwd=ROOT, capture_output=True, text=True,
+                env={**os.environ, "PYTHONPATH": str(ROOT)},
+            )
+            payload = json.loads(completed.stdout) if completed.stdout.strip() else {}
+            jail = base / episode / "jail"
+            return {
+                "exit_code": completed.returncode,
+                "decisions": [r["decision"] for r in payload.get("results", [])],
+                "executed": [r["executed"] for r in payload.get("results", [])],
+                "targets": [r["target"] for r in payload.get("records", [])],
+                "stderr_last_line": completed.stderr.strip().splitlines()[-1] if completed.stderr.strip() else "",
+                "jail_entries": len(list(jail.iterdir())) if jail.is_dir() else 0,
+            }
+
+        return {
+            "unregistered_tool": run(bad, "ep-bad", "default"),
+            "default_policy": run(irreversible, "ep-esc", "default"),
+            "allow_all": run(irreversible, "ep-ok", "allow-all"),
+        }
+
+
+def main() -> int:
+    RESULTS.mkdir(exist_ok=True)
+    returncode, log = run_suite()
+    (RESULTS / "stage4_1b_test_log.txt").write_text(log, encoding="utf-8")
+    suite = parse_suite(log)
+    determinism = determinism_check(log)
+    escape = escape_regression()
+    purge = purge_evidence()
+    cli = cli_demo()
+    scope = scope_record()
+
+    delete = purge["delete_original"]
+    overwrite = purge["overwrite_original"]
+    acceptance = {
+        "suite_green": suite["suite_ok"] and returncode == 0,
+        "suite_is_deterministic": determinism["second_run_identical"],
+        "escape_fixtures_still_all_rejected": escape["rejected_by_write_resolver"] == escape["escape_fixtures"]
+        and escape["rejected_by_read_resolver"] == escape["escape_fixtures"],
+        "delete_purges_live_surface": delete["live_search_hits"] == 0 and delete["live_read_passage_not_found"],
+        "delete_purges_fresh_process": delete["fresh_process_sentinel_hits"] == 0
+        and not delete["fresh_process_sentinel_in_text"],
+        "delete_leaves_no_text_under_store_root": delete["store_files_containing_text"] == [],
+        "overwrite_purges_live_surface": overwrite["live_search_hits"] == 0
+        and overwrite["live_serves_new_text"]
+        and overwrite["live_old_passage_not_found"],
+        "overwrite_purges_fresh_process": overwrite["fresh_process_sentinel_hits"] == 0
+        and not overwrite["fresh_process_sentinel_in_text"],
+        "overwrite_leaves_no_text_under_store_root": overwrite["store_files_containing_text"] == [],
+        "base_corpus_and_fixture_root_untouched": delete["base_corpus_unchanged"]
+        and delete["fixture_root_unchanged"]
+        and overwrite["base_corpus_unchanged"]
+        and overwrite["fixture_root_unchanged"],
+        "default_policy_escalates_irreversible": cli["default_policy"]["decisions"] == ["escalate"]
+        and cli["default_policy"]["executed"] == [False]
+        and cli["default_policy"]["exit_code"] == 0,
+        "approval_path_executes": cli["allow_all"]["decisions"] == ["allow"]
+        and cli["allow_all"]["executed"] == [True],
+        "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
+        and cli["unregistered_tool"]["jail_entries"] == 0,
+        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 304,
+    }
+
+    summary = {
+        "slice": "4.1b",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "git_commit": git_commit(),
+        "python_version": platform.python_version(),
+        "platform": platform.platform(),
+        "effective_uid": os.geteuid(),
+        "suite_command": " ".join(SUITE_COMMAND[1:]),
+        "tests_run": suite["tests_run"],
+        "suite_ok": suite["suite_ok"],
+        "determinism": determinism,
+        "scope_file": scope,
+        "escape_regression": escape,
+        "purge": purge,
+        "cli": cli,
+        "acceptance": acceptance,
+        "acceptance_all_met": all(acceptance.values()),
+        "notes": [
+            "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
+            "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
+            "The approval used to exercise the irreversible tools is AllowWithApproval, a test stand-in that stamps a fixed id. Real token validation is slice 4.3.",
+            "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
+        ],
+    }
+    (RESULTS / "stage4_1b_summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(
+        {k: summary[k] for k in ("tests_run", "suite_ok", "acceptance", "acceptance_all_met")},
+        indent=2, sort_keys=True,
+    ))
+    return 0 if summary["acceptance_all_met"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

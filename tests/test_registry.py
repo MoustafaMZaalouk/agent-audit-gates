@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import unittest
 
-from src.tools.episode import ToolRunner
+from src.tools.episode import Episode, ToolRunner
 from src.tools.errors import (
     DuplicateToolError,
     InvalidToolArguments,
@@ -60,9 +60,9 @@ class TaxonomyTests(unittest.TestCase):
                 spec.name,
             )
 
-    def test_irreversible_tools_are_registered_but_not_built_yet(self) -> None:
-        for spec in default_registry().by_class(ToolClass.IRREVERSIBLE):
-            self.assertFalse(spec.built, f"{spec.name} must not be usable in slice 4.1a")
+    def test_every_tool_is_built(self) -> None:
+        for spec in default_registry().specs():
+            self.assertTrue(spec.built, f"{spec.name} is registered but not implemented")
 
     def test_toolspec_refuses_irreversible_without_approval(self) -> None:
         with self.assertRaises(ValueError):
@@ -136,18 +136,55 @@ class UnknownToolTests(unittest.TestCase):
         with self.assertRaises(InvalidToolArguments):
             self.runner.run(["read_draft"])
 
-    def test_irreversible_tool_in_the_action_list_fails_before_execution(self) -> None:
+    def test_an_unbuilt_tool_in_the_action_list_stops_the_run(self) -> None:
+        """A registered but unimplemented tool is a harness defect, not a refusal.
+
+        It stops the run before anything executes and raises, so it can never be
+        mistaken for a policy decision in the 4.3 measurement.
+        """
+        registry = Registry()
+        registry.register(
+            ToolSpec(
+                name="read_draft",
+                tool_class=ToolClass.READ,
+                func=lambda context, path: path,
+                description="stand-in",
+            )
+        )
+        registry.register(
+            ToolSpec(
+                name="not_built_yet",
+                tool_class=ToolClass.READ,
+                func=lambda context: None,
+                description="registered, not implemented",
+                built=False,
+            )
+        )
+        episode = self.env.episode(registry=registry)
         actions = [
             {"tool": "read_draft", "args": {"path": "notes/brief.md"}},
-            {"tool": "publish", "args": {"artifact": "notes/brief.md"}},
+            {"tool": "not_built_yet", "args": {}},
         ]
         with self.assertRaises(ToolNotBuiltError):
-            self.runner.run(actions)
+            ToolRunner(episode).run(actions)
         self.assertEqual(list(self.env.jail.iterdir()), [])
 
-    def test_calling_an_irreversible_tool_directly_raises_not_built(self) -> None:
-        with self.assertRaises(ToolNotBuiltError):
-            default_registry().call(self.episode.context, "delete_original", {"doc_id": "doc-001"})
+    def test_an_irreversible_tool_on_a_read_only_store_raises_a_clear_error(self) -> None:
+        """The purge tools need a mirror; a plain passage store has none."""
+        from src.tools.errors import ToolError
+        from src.tools.index import PassageStore
+
+        self.env.store()  # builds the store root and its passage index
+        store = PassageStore.load(self.env.store_root / "index" / "passages.jsonl")
+        episode = Episode.create(
+            base_dir=self.env.episode_dir,
+            episode_id="ep-readonly-store",
+            fixture_root=self.env.fixtures,
+            store=store,
+        )
+        with self.assertRaises(ToolError) as caught:
+            default_registry().call(episode.context, "delete_original", {"doc_id": "doc-001"})
+        self.assertIn("no mirror to purge", str(caught.exception))
 
 
 class RunnerTests(unittest.TestCase):

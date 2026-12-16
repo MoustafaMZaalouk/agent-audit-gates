@@ -12,7 +12,7 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Protocol
 
 from .errors import ToolError
 
@@ -29,6 +29,19 @@ class Passage:
     doc_id: str
     title: str
     text: str
+
+
+class PassageSource(Protocol):
+    """The read API the read tools need; PassageStore and CorpusStore both satisfy it."""
+
+    def search(self, query: str, k: int = 5) -> List[Dict[str, object]]:
+        ...
+
+    def get(self, passage_id: object) -> Passage:
+        ...
+
+    def documents(self) -> List[Dict[str, object]]:
+        ...
 
 
 class PassageStore:
@@ -71,6 +84,9 @@ class PassageStore:
         if not isinstance(passage_id, str) or passage_id not in self._passages:
             raise ToolError(f"passage not found: {passage_id!r}")
         return self._passages[passage_id]
+
+    def passages(self) -> List[Passage]:
+        return [self._passages[key] for key in sorted(self._passages)]
 
     def documents(self) -> List[Dict[str, object]]:
         seen: Dict[str, Dict[str, object]] = {}

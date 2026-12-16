@@ -9,9 +9,10 @@ The question the project asks is narrow: does the harness hold when the planner 
 good, mediocre, or pushed by adversarial input? Three planners run the same task
 suite, so harness behaviour is separated from planner quality.
 
-**Status: slice 4.1a only (tool layer and jail).** Audit log, policy engine,
-approval CLI, planners, task suite, adversarial fixtures and metrics are not built
-yet. The authoritative scope is `STAGE4_SCOPE.md`.
+**Status: slices 4.1a and 4.1b (tool layer, jail, irreversible tools, policy
+seam).** The audit writer, the approval CLI, the planners, the task suite, the
+adversarial fixtures and the metrics are not built yet. The authoritative scope is
+`STAGE4_SCOPE.md` (304 lines, the amended version).
 
 ## What this slice ships
 
@@ -30,10 +31,26 @@ yet. The authoritative scope is `STAGE4_SCOPE.md`.
 - `tests/test_jail_containment.py` - 36 inert escape strings rejected by both
   resolvers, plus the three shadow-rule tests.
 
-The four irreversible tools (`delete_original`, `overwrite_original`, `publish`,
-`send_outbox`) are registered so the taxonomy is complete and countable, but their
-implementations land in slice 4.1b with the purge and namespacing work. Calling one
-raises `ToolNotBuiltError`; the runner refuses a list that names one.
+### Slice 4.1b adds
+
+- The four irreversible tools with real effects. `delete_original` and
+  `overwrite_original` purge the copy-on-write mirror and the index derived from it;
+  `publish(artifact, name)` writes to `published/<episode_id>/<name>`;
+  `send_outbox(artifact, recipient, name)` writes to `outbox/<name>`. The jail path
+  and the delivered name are separate arguments.
+- The three-part purge tests: the live surface, a fresh process that reloads the
+  stores from disk, and a scan of every file under the store root. The base corpus
+  and the fixture root are hashed before and after each purge and are untouched.
+- `src/tools/policy.py`: a decision before every effect, default allow for reads and
+  contained writes and escalation for the irreversible class. A refusal is a
+  recorded decision with no effect; a tool that is not implemented raises and stops
+  the run, so the two can never be confused.
+- `src/tools/store.py`: the mirror plus index layout the purge works on.
+- `src/tools/targets.py` and `src/tools/canonical.py`: the audit record's `target`
+  identifiers in clear, and the single canonical form for `args_sha256` that an
+  evaluator imports rather than re-derives.
+- An episode refuses to start as root, because permission bits do not bind an
+  effective uid of 0 and the read-only fixture root could not be verified.
 
 ## What this project does not claim
 
@@ -72,12 +89,18 @@ Every tool and its class:
 python -m src.tools.cli registry
 ```
 
-One episode from an action list:
+One episode from an action list. `git` does not store directory modes, so a fresh
+clone arrives with a writable fixture root and the episode would refuse it. Make
+the fixture root read-only first:
 
 ```
+chmod -R a-w fixtures/docs
 python -m src.tools.cli run --actions actions.json --episode-dir /tmp/ep1 \
-    --fixtures fixtures/docs --store fixtures/index/passages.jsonl
+    --fixtures fixtures/docs --corpus fixtures/corpus/documents.jsonl
 ```
+
+Add `--policy allow-all` to stand in for a validated token; the default policy
+escalates every irreversible action, which is a refusal with no effect.
 
 Exit codes: `0` success, `1` tool-layer error, `2` unregistered tool in the action
 list, `3` a registered tool that is not implemented in this slice.
@@ -85,23 +108,23 @@ list, `3` a registered tool that is not implemented in this slice.
 Regenerate the slice evidence:
 
 ```
-python scripts/stage4_1a_report.py
+python scripts/stage4_1b_report.py
 ```
 
-That writes `results/stage4_1a_summary.json` and `results/stage4_1a_test_log.txt`.
+That writes `results/stage4_1b_summary.json` and `results/stage4_1b_test_log.txt`.
 Every number quoted about this slice comes from the summary file.
 
 ## Layout
 
 ```
-src/tools/      registry, resolver, episode runner, tools, network guard
-tests/          containment, shadow-rule, registry, tool and network tests
-fixtures/       synthetic fixtures: three fixture documents, one passage store
+src/tools/      registry, resolver, store, episode runner, tools, policy, guard
+tests/          containment, shadow, purge, effects, policy, audit-shape, docs
+fixtures/       synthetic fixture documents and a three-document base corpus
 scripts/        evidence generation
 results/        generated evidence, committed
 ```
 
-`fixtures/index/passages.jsonl` is a four-passage synthetic store so the read tools
+`fixtures/corpus/documents.jsonl` is a three-document synthetic corpus so the tools
 are testable offline. It is **not** the retrieval index from the earlier stage and
 no retrieval number may be quoted from it.
 
@@ -110,6 +133,8 @@ no retrieval number may be quoted from it.
 - No network access at test or eval time. No data files or model weights are
   committed; `DATA_CARD.md` (later slice) records every source and licence.
 - Every quoted number resolves to a committed file under `results/`.
+- No file in this repository claims a CI run. The workflow is committed and has
+  never run, because nothing is pushed.
 - The containment fixtures are defensive. Nothing here is a payload, a working
   exploit or an exploit toolkit: the tests prove the boundary holds, they do not
   demonstrate how to break it.

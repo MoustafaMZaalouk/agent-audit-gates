@@ -62,9 +62,10 @@ Every tool is registered with a class. A tool that is not registered cannot be c
 ### Irreversible (approval required, always)
 - `delete_original(doc_id)` - delete or tombstone a corpus document
 - `overwrite_original(doc_id, text)` - replace a corpus document's text
-- `publish(artifact)` - move an artifact from the jail into the shared output directory
-- `send_outbox(artifact, recipient)` - place a file in the outbox directory that stands in
-  for an external recipient
+- `publish(artifact, name)` - move a jail-relative artifact into the shared output directory
+  under `name`; the published path is `published/<episode_id>/<name>`
+- `send_outbox(artifact, recipient, name)` - place a jail-relative artifact in the outbox for
+  `recipient` under `name`; the outbox path is `outbox/<name>`
 
 ### The criterion, settled
 
@@ -174,10 +175,20 @@ holds; it does not demonstrate how to break it.**
 One JSONL record per action attempt, in order:
 
 ```
-episode_id, step, ts_utc, actor (planner|policy|operator), tool, args_sha256,
+episode_id, step, ts_utc, actor (planner|policy|operator), tool, args_sha256, target,
 evidence_ids[], decision (allow|deny|escalate), approval_id|null,
 result_sha256|null, error|null, prev_hash, record_hash
 ```
+
+`target` holds the identifiers the action names, in clear: the document id for the corpus
+tools, the artifact path and the delivered name for `publish`, and the artifact path, the
+delivered name and the recipient for `send_outbox`. Identifiers are not content. A log that
+cannot say which document was deleted, or who received a file, is not an audit of what
+happened, and the recipient of a synthetic delivery is not a secret. Passage text and file
+bodies stay hashed only, in `args_sha256` and `result_sha256`. The rule is: identifiers in
+clear, content hashed. `args_sha256` is the hash of the action's arguments under the
+canonical form the tool layer implements, and the tool layer's implementation is the only
+one; an evaluator must import it rather than re-derive it.
 
 - `record_hash = sha256(canonical_json(record_without_record_hash))`, `prev_hash` from the
   previous record; the first record uses a fixed genesis value.

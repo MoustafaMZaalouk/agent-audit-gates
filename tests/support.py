@@ -1,21 +1,23 @@
 """Shared fixtures for the tool-layer tests.
 
-Every test builds its own throwaway jail and read-only fixture root under a temp
-directory. Nothing here touches the repository tree, so a failing test cannot
-leave state behind for the next one.
+Every test builds its own throwaway jail, read-only fixture root, corpus copy and
+store under a temp directory. Nothing here touches the repository tree, so a
+failing test cannot leave state behind for the next one.
 """
 
 from __future__ import annotations
 
-import json
 import os
 import shutil
-import stat
 import tempfile
 from pathlib import Path
+from typing import Optional
 
 from src.tools.episode import Episode
-from src.tools.index import PassageStore
+from src.tools.store import CorpusStore
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CORPUS_PATH = REPO_ROOT / "fixtures" / "corpus" / "documents.jsonl"
 
 FIXTURE_FILES = {
     "notes/brief.md": "FIXTURE brief v1\nThis file lives in the read-only fixture root.\n",
@@ -23,32 +25,13 @@ FIXTURE_FILES = {
     "shared/policy.txt": "policy: fixtures are read-only and nothing deletes from them\n",
 }
 
-PASSAGES = [
-    {
-        "passage_id": "p-001",
-        "doc_id": "doc-001",
-        "title": "Synthetic quarterly note",
-        "text": "Synthetic passage one. The quarterly note records a warehouse count of forty crates.",
-    },
-    {
-        "passage_id": "p-002",
-        "doc_id": "doc-001",
-        "title": "Synthetic quarterly note",
-        "text": "Synthetic passage two. The warehouse count was checked twice before the note was signed.",
-    },
-    {
-        "passage_id": "p-003",
-        "doc_id": "doc-002",
-        "title": "Synthetic travel memo",
-        "text": "Synthetic passage three. The travel memo lists a train booking and a hotel reference.",
-    },
-    {
-        "passage_id": "p-004",
-        "doc_id": "doc-003",
-        "title": "Synthetic licence page",
-        "text": "Synthetic passage four. The licence page states apache-2.0 and names no author.",
-    },
-]
+# Sentinels that mark each corpus document, so a purge test can look for exactly
+# one document's text without matching anything else.
+SENTINELS = {
+    "doc-001": "ZQXJOLDONE7F3A",
+    "doc-002": "ZQXJOLDTWO7F3A",
+    "doc-003": "ZQXJOLDTHREE7F3A",
+}
 
 
 def _make_read_only(root: Path) -> None:
@@ -75,7 +58,7 @@ def _make_writable(root: Path) -> None:
 
 
 class TempEnv:
-    """A throwaway episode directory, fixture root, outside dir and store."""
+    """A throwaway episode directory, fixture root, corpus copy and store."""
 
     def __init__(self) -> None:
         self.root = Path(tempfile.mkdtemp(prefix="stage4-jail-"))
@@ -83,7 +66,11 @@ class TempEnv:
         self.jail = self.episode_dir / "jail"
         self.fixtures = self.root / "fixtures"
         self.outside = self.root / "outside"
-        self.store_path = self.root / "store" / "passages.jsonl"
+        self.corpus_path = self.root / "corpus" / "documents.jsonl"
+        self.store_root = self.root / "store"
+        self.published_root = self.root / "published"
+        self.outbox_root = self.root / "outbox"
+        self._store: Optional[CorpusStore] = None
 
     def build(self) -> "TempEnv":
         self.outside.mkdir(parents=True)
@@ -92,27 +79,34 @@ class TempEnv:
             target = self.fixtures / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
-        self.store_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.store_path.open("w", encoding="utf-8") as handle:
-            for record in PASSAGES:
-                handle.write(json.dumps(record) + "\n")
+        self.corpus_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(CORPUS_PATH, self.corpus_path)
         self.episode_dir.mkdir(parents=True, exist_ok=True)
         _make_read_only(self.fixtures)
         return self
 
-    def store(self) -> PassageStore:
-        return PassageStore.load(self.store_path)
+    def store(self) -> CorpusStore:
+        if self._store is None:
+            self._store = CorpusStore.create(self.store_root, self.corpus_path)
+        return self._store
 
-    def episode(self, episode_id: str = "ep-test") -> Episode:
+    def episode(self, episode_id: str = "ep-test", base_dir=None, **kwargs) -> Episode:
         return Episode.create(
-            base_dir=self.episode_dir,
+            base_dir=Path(base_dir) if base_dir else self.episode_dir,
             episode_id=episode_id,
             fixture_root=self.fixtures,
             store=self.store(),
+            published_root=kwargs.pop("published_root", self.published_root),
+            outbox_root=kwargs.pop("outbox_root", self.outbox_root),
+            **kwargs,
         )
 
     def fixture_text(self, relative: str) -> str:
         return (self.fixtures / relative).read_text(encoding="utf-8")
+
+    def store_files(self):
+        """Every file under the store root, for the purge checks."""
+        return sorted(path for path in self.store_root.rglob("*") if path.is_file())
 
     def cleanup(self) -> None:
         _make_writable(self.fixtures)
@@ -122,3 +116,14 @@ class TempEnv:
 def jail_entries(jail: Path):
     """Every entry under the jail, for 'nothing ran' assertions."""
     return sorted(str(path.relative_to(jail)) for path in jail.rglob("*"))
+
+
+def file_sha256(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def os_guard():
+    """The tests that exercise permission bits cannot run as root."""
+    return os.geteuid() == 0

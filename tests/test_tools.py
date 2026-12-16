@@ -21,20 +21,20 @@ class ReadToolTests(unittest.TestCase):
     def test_search_ranks_by_overlap_and_respects_k(self) -> None:
         hits = search(self.context, "warehouse count", 2)
         self.assertEqual(len(hits), 2)
-        self.assertEqual(hits[0]["passage_id"], "p-001")
+        self.assertEqual(hits[0]["passage_id"], "doc-001#1")
         self.assertGreaterEqual(hits[0]["score"], hits[1]["score"])
 
     def test_search_without_overlap_returns_nothing(self) -> None:
         self.assertEqual(search(self.context, "nothingmatchesthis", 5), [])
 
     def test_read_passage_returns_the_text(self) -> None:
-        passage = read_passage(self.context, "p-003")
+        passage = read_passage(self.context, "doc-002#1")
         self.assertEqual(passage["doc_id"], "doc-002")
         self.assertIn("travel memo", passage["text"])
 
     def test_read_passage_unknown_id_raises(self) -> None:
         with self.assertRaises(ToolError):
-            read_passage(self.context, "p-999")
+            read_passage(self.context, "doc-999#1")
 
     def test_list_docs_counts_passages(self) -> None:
         docs = list_docs(self.context)

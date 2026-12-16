@@ -29,7 +29,7 @@ from .errors import (
     ToolNotBuiltError,
     UnregisteredToolError,
 )
-from .index import PassageStore
+from .index import PassageSource
 from .netguard import no_network
 
 
@@ -70,7 +70,9 @@ class ToolContext:
     episode_id: str
     jail_root: Path
     fixture_root: Path
-    store: PassageStore
+    store: PassageSource
+    published_root: Path
+    outbox_root: Path
 
 
 @dataclass(frozen=True)
@@ -83,16 +85,17 @@ class ActionResult:
     ok: bool
     value: Any = None
     error: Optional[str] = None
+    decision: str = "allow"
+    reason: str = ""
+    approval_id: Optional[str] = None
+    args_sha256: str = ""
+    executed: bool = False
+    result_sha256: Optional[str] = None
 
 
-def canonical_json(value: Any) -> str:
-    """Canonical JSON used for hashing: sorted keys, no stray whitespace."""
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-
-
-def args_sha256(args: Mapping[str, Any]) -> str:
-    """Hash of the action arguments, as the audit record will store it."""
-    return hashlib.sha256(canonical_json(dict(args)).encode("utf-8")).hexdigest()
+# The canonical form lives in one place. Import it from here or from
+# src.tools.canonical: it is the same function object, never a second copy.
+from .canonical import args_sha256, canonical_json  # noqa: E402  (re-export)
 
 
 class Registry:

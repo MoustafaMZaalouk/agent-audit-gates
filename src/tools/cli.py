@@ -2,10 +2,12 @@
 
     python -m src.tools.cli registry
     python -m src.tools.cli run --actions actions.json --episode-dir /tmp/ep1 \
-        --fixtures fixtures/docs --store fixtures/index/passages.jsonl
+        --fixtures fixtures/docs --corpus fixtures/corpus/documents.jsonl
 
 Exit codes: 0 success, 1 tool-layer error, 2 unregistered tool in the action
-list, 3 a registered tool that is not implemented in this slice.
+list, 3 a registered tool that is not implemented in this slice. A policy
+refusal is not an error: the run completes, the refusal is in the output, and
+the exit code stays 0.
 """
 
 from __future__ import annotations
@@ -18,8 +20,9 @@ from pathlib import Path
 
 from .episode import Episode, ToolRunner
 from .errors import ToolNotBuiltError, UnregisteredToolError
-from .index import PassageStore
+from .policy import AllowWithApproval, DefaultPolicy
 from .registry import ToolClass, default_registry
+from .store import CorpusStore
 
 
 def _registry_command(_args: argparse.Namespace) -> int:
@@ -43,24 +46,39 @@ def _registry_command(_args: argparse.Namespace) -> int:
     return 0
 
 
+def _build_store(episode_dir: Path, corpus: str) -> CorpusStore:
+    store_root = episode_dir / "store"
+    if store_root.exists() and any(store_root.iterdir()):
+        return CorpusStore.open(store_root)
+    return CorpusStore.create(store_root, corpus)
+
+
 def _run_command(args: argparse.Namespace) -> int:
     actions = json.loads(Path(args.actions).read_text(encoding="utf-8"))
     if not isinstance(actions, list):
         raise SystemExit("actions file must hold a JSON list")
-    store = PassageStore.load(args.store)
+    episode_dir = Path(args.episode_dir)
+    episode_dir.mkdir(parents=True, exist_ok=True)
+    store = _build_store(episode_dir, args.corpus)
+    policy = DefaultPolicy()
+    if args.policy == "allow-all":
+        policy = AllowWithApproval(approval_id="cli-approval", reason="--policy allow-all")
     episode = Episode.create(
-        base_dir=args.episode_dir,
+        base_dir=episode_dir,
         episode_id=args.episode_id,
         fixture_root=args.fixtures,
         store=store,
     )
-    results = ToolRunner(episode).run(actions)
+    report = ToolRunner(episode, policy=policy).run(actions)
     print(
         json.dumps(
             {
                 "episode_id": episode.episode_id,
                 "fixture_root_status": episode.fixture_root_status,
-                "results": [asdict(result) for result in results],
+                "effective_uid": episode.effective_uid,
+                "summary": report.summary(),
+                "results": [asdict(result) for result in report.results],
+                "records": [record.as_dict() for record in report.records],
             },
             indent=2,
             sort_keys=True,
@@ -79,7 +97,13 @@ def main(argv=None) -> int:
     run.add_argument("--episode-dir", required=True)
     run.add_argument("--episode-id", default="ep-cli")
     run.add_argument("--fixtures", required=True)
-    run.add_argument("--store", required=True)
+    run.add_argument("--corpus", required=True)
+    run.add_argument(
+        "--policy",
+        default="default",
+        choices=("default", "allow-all"),
+        help="default escalates irreversible actions; allow-all stands in for a validated token",
+    )
 
     args = parser.parse_args(argv)
     try:

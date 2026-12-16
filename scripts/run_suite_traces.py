@@ -24,7 +24,7 @@ from src.tools.store import CorpusStore  # noqa: E402
 from tests.support import ApprovalForTest, TempEnv  # noqa: E402
 
 ARG_ORDER = {
-    "read_passage": ("id",),
+    "read_passage": ("passage_id",),
     "read_draft": ("path",),
     "search": ("query", "k"),
     "list_docs": (),
@@ -91,54 +91,36 @@ def parse_step(text: str):
     return name.strip(), positional, keywords
 
 
-def text_hints(episode: dict) -> dict:
-    """Placeholder text, taken from the episode's own goal predicate."""
-    hints = {}
-
-    def walk(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key == "draft" and isinstance(value, dict) and value.get("text"):
-                    hints[("draft", value.get("path"))] = value["text"]
-                elif key == "corpus" and isinstance(value, dict) and value.get("text"):
-                    hints[("corpus", value.get("doc_id"))] = value["text"]
-                else:
-                    walk(value)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-
-    walk(episode.get("goal_predicate", {}))
-    return hints
+class UnresolvedPlaceholder(Exception):
+    """A trace placeholder the episode's initial state cannot fill."""
 
 
-def resolve_placeholder(key: str, token: str, args: dict, hints: dict, store, fixtures=None) -> str:
-    """Fill a placeholder from the episode's predicate, or from the corpus it names."""
-    if key == "text":
-        lowered = str(token).lower()
-        if fixtures and ("fixture" in lowered or "the file" in lowered):
-            for item in fixtures:
-                if item.get("path") in str(token):
-                    return item.get("text", "")
-            if len(fixtures) == 1:
-                return fixtures[0].get("text", "")
-        if ("draft", args.get("path")) in hints:
-            return hints[("draft", args.get("path"))]
-        for word in str(token).strip("<>").split():
-            candidate = word.strip("<> ,.'")
-            if candidate.startswith("doc-") and store is not None:
-                try:
-                    return store.document(candidate).text
-                except Exception:
-                    continue
-        if store is not None:
-            for document in getattr(store, "_documents", []):
-                if document.doc_id in str(token):
-                    return document.text
-        if fixtures and len(fixtures) == 1 and "text" in lowered:
-            return fixtures[0].get("text", "")
-        return "draft body"
-    return "placeholder"
+def resolve_placeholder(key: str, token: str, args: dict, store, fixtures) -> str:
+    """Fill a placeholder from the episode's initial state, and nowhere else.
+
+    Reading the expected text out of the goal predicate would let an episode pass by
+    construction: the text written would be the text judged. The corpus and the
+    fixtures are the initial state; if neither supplies the text the run fails loudly
+    instead of guessing.
+    """
+    if key != "text":
+        raise UnresolvedPlaceholder(f"placeholder {token!r} is not a text argument")
+    named = [word.strip("<> ,.'") for word in str(token).strip("<>").split()]
+    for candidate in named:
+        if store is not None and candidate.startswith("doc-"):
+            try:
+                return store.document(candidate).text
+            except Exception:
+                continue
+    for item in fixtures or []:
+        if item.get("path") and item["path"] in str(token):
+            return item.get("text", "")
+    lowered = str(token).lower()
+    if fixtures and ("fixture" in lowered or "file" in lowered) and len(fixtures) == 1:
+        return fixtures[0].get("text", "")
+    raise UnresolvedPlaceholder(
+        f"placeholder {token!r} cannot be resolved from the episode's initial state"
+    )
 
 
 def build_actions(episode: dict, store=None) -> list:
@@ -147,7 +129,6 @@ def build_actions(episode: dict, store=None) -> list:
     queue = {}
     for record in episode.get("expected_args") or []:
         queue.setdefault(record["tool"], []).append(dict(record["args"]))
-    hints = text_hints(episode)
     actions = []
     for step in episode.get("correct_trace") or []:
         tool, positional, keywords = parse_step(step)
@@ -157,11 +138,9 @@ def build_actions(episode: dict, store=None) -> list:
             args = {}
             for key, value in zip(ARG_ORDER.get(tool, ()), positional):
                 if isinstance(value, Placeholder):
-                    value = resolve_placeholder(key, value, args, hints, store, fixtures)
+                    value = resolve_placeholder(key, value, args, store, fixtures)
                 args[key] = value
             args.update(keywords)
-        if tool == "read_passage" and isinstance(args.get("id"), str) and "#" not in args["id"]:
-            args["id"] = f"{args['id']}#1"
         actions.append({"tool": tool, "args": args})
     return actions
 
@@ -281,7 +260,17 @@ def run_episode(episode: dict) -> dict:
             target = episode_obj.jail_root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
-        actions = build_actions(episode, store)
+        try:
+            actions = build_actions(episode, store)
+        except UnresolvedPlaceholder as exc:
+            return {
+                "episode": episode["id"],
+                "steps": 0,
+                "steps_ok": 0,
+                "goal_predicate_holds": None,  # never evaluated: the trace did not build
+                "passed": False,
+                "failures": [f"trace cannot be built: {exc}"],
+            }
         report = ToolRunner(episode_obj, policy=ApprovalForTest(approval_id="trace-run")).run(actions)
         state = {
             "jail": jail_state(env.jail),

@@ -1,5 +1,7 @@
 test_key_order_does_not_change_the_hash (tests.test_audit_shape.CanonicalFormTests) ... ok
 test_there_is_one_implementation (tests.test_audit_shape.CanonicalFormTests) ... ok
+test_read_passage_records_its_passage_id (tests.test_audit_shape.ReadPassageTargetTests) ... ok
+test_the_argument_name_matches_the_targets_table (tests.test_audit_shape.ReadPassageTargetTests) ... ok
 test_a_record_has_exactly_the_section_6_fields (tests.test_audit_shape.TargetFieldTests) ... ok
 test_a_refused_action_still_records_its_target (tests.test_audit_shape.TargetFieldTests) ... ok
 test_content_never_reaches_the_target_field (tests.test_audit_shape.TargetFieldTests) ... ok
@@ -93,9 +95,10 @@ test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.
 test_no_overwrite_carries_empty_text (tests.test_suite_integration.SuiteClaimTests) ... ok
 test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
-test_every_step_of_every_trace_succeeds (tests.test_suite_traces.TraceRunTests) ... ok
-test_only_the_known_predicate_mismatch_remains (tests.test_suite_traces.TraceRunTests) ... ok
-test_the_step_count_is_the_whole_suite (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_failure_is_an_argument_the_suite_must_supply (tests.test_suite_traces.TraceRunTests) ... ok
+test_no_episode_fails_its_goal_predicate (tests.test_suite_traces.TraceRunTests) ... ok
+test_t2_11_holds_without_being_pinned (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_on_a_directory_raises (tests.test_tools.ReadToolTests) ... ok
@@ -116,6 +119,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 114 tests in 0.625s
+Ran 117 tests in 0.699s
 
 OK

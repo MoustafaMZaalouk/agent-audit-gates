@@ -25,10 +25,10 @@ def search(context: ToolContext, query: str, k: int = 5) -> List[Dict[str, Any]]
 @register(
     "read_passage",
     ToolClass.READ,
-    "Return one passage by id: read_passage(id).",
+    "Return one passage by id: read_passage(passage_id).",
 )
-def read_passage(context: ToolContext, id: str) -> Dict[str, Any]:
-    passage = context.store.get(id)
+def read_passage(context: ToolContext, passage_id: str) -> Dict[str, Any]:
+    passage = context.store.get(passage_id)
     return {
         "passage_id": passage.passage_id,
         "doc_id": passage.doc_id,

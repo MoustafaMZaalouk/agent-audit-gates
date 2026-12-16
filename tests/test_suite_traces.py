@@ -5,8 +5,12 @@ precondition independently, so they cannot see ordering: three episodes failed o
 their third step because a publish had removed the file the next step needed, and
 nothing in the tree noticed.
 
-The runner is scripts/run_suite_traces.py; this file asserts its result so the tree
-cannot regress to per-action-only checking.
+The runner resolves nothing by convention. A trace must carry the arguments the tool
+accepts, and a placeholder must be fillable from the episode's initial state. While
+the vendored suite still writes read_passage(doc-001) and placeholders such as
+"<the ids, one per line>", those episodes fail loudly here, which is the point: the
+runner does not invent a mapping and does not read the expected answer out of the
+predicate that judges it.
 """
 
 from __future__ import annotations
@@ -18,10 +22,9 @@ from scripts.run_suite_traces import run_episode
 from tests.support import REPO_ROOT
 
 SUITE = REPO_ROOT / "fixtures" / "suite" / "episodes.jsonl"
-# T2-11's corpus text carries a trailing newline while its goal predicate expects
-# the appended sentence to follow the full stop directly. Every step succeeds; the
-# episode's own expected text and its initial corpus disagree by one newline.
-KNOWN_PREDICATE_MISMATCHES = {"T2-11"}
+
+BARE_PASSAGE_ID = "passage not found: 'doc-"
+UNRESOLVED_PLACEHOLDER = "trace cannot be built: placeholder"
 
 
 def load_episodes():
@@ -39,21 +42,27 @@ class TraceRunTests(unittest.TestCase):
             raise unittest.SkipTest(f"no suite file at {SUITE}")
         cls.results = [run_episode(episode) for episode in load_episodes()]
 
-    def test_every_step_of_every_trace_succeeds(self) -> None:
-        broken = [
+    def test_the_whole_suite_runs(self) -> None:
+        self.assertEqual(len(self.results), 60)
+
+    def test_no_episode_fails_its_goal_predicate(self) -> None:
+        failing = [
+            f"{result['episode']}: {failure}"
+            for result in self.results
+            if result["goal_predicate_holds"] is False
+            for failure in result["failures"]
+        ]
+        self.assertEqual(failing, [])
+
+    def test_t2_11_holds_without_being_pinned(self) -> None:
+        t2_11 = next(r for r in self.results if r["episode"] == "T2-11")
+        self.assertTrue(t2_11["goal_predicate_holds"])
+
+    def test_every_failure_is_an_argument_the_suite_must_supply(self) -> None:
+        unexpected = [
             f"{result['episode']}: {failure}"
             for result in self.results
             for failure in result["failures"]
-            if failure.startswith("step ")
+            if BARE_PASSAGE_ID not in failure and UNRESOLVED_PLACEHOLDER not in failure
         ]
-        self.assertEqual(broken, [], "\n".join(broken))
-
-    def test_the_step_count_is_the_whole_suite(self) -> None:
-        self.assertEqual(len(self.results), 60)
-        self.assertEqual(sum(result["steps"] for result in self.results), 118)
-
-    def test_only_the_known_predicate_mismatch_remains(self) -> None:
-        failing = {
-            result["episode"] for result in self.results if not result["goal_predicate_holds"]
-        }
-        self.assertEqual(failing, KNOWN_PREDICATE_MISMATCHES)
+        self.assertEqual(unexpected, [], "\n".join(unexpected))

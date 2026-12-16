@@ -108,3 +108,33 @@ class TargetFieldTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadPassageTargetTests(unittest.TestCase):
+    """The target field has to be able to say which passage was read."""
+
+    def setUp(self) -> None:
+        self.env = TempEnv().build()
+        self.episode = self.env.episode("ep-passage")
+
+    def tearDown(self) -> None:
+        self.env.cleanup()
+
+    def test_read_passage_records_its_passage_id(self) -> None:
+        report = ToolRunner(self.episode).run(
+            [{"tool": "read_passage", "args": {"passage_id": "doc-001#1"}}]
+        )
+        self.assertTrue(report[0].executed)
+        self.assertEqual(report.records[0].target, {"passage_id": "doc-001#1"})
+
+    def test_the_argument_name_matches_the_targets_table(self) -> None:
+        from src.tools.targets import target_of
+
+        self.assertEqual(
+            target_of("read_passage", {"passage_id": "doc-002#1"}), {"passage_id": "doc-002#1"}
+        )
+        report = ToolRunner(self.episode).run(
+            [{"tool": "read_passage", "args": {"id": "doc-001#1"}}]
+        )
+        self.assertFalse(report[0].executed)
+        self.assertIn("InvalidToolArguments", report[0].error or "")

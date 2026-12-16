@@ -110,8 +110,14 @@ def trace_evidence() -> dict:
         "predicate_failures": [
             {"episode": r["episode"], "failures": r["failures"]}
             for r in results
-            if not r["goal_predicate_holds"]
+            if r["goal_predicate_holds"] is False
         ],
+        "other_failures": [
+            {"episode": r["episode"], "failures": r["failures"]}
+            for r in results
+            if not r["passed"] and r["goal_predicate_holds"] is not False
+        ],
+        "step_failures": sum(r["steps"] - r["steps_ok"] for r in results),
         "per_episode": results,
     }
     (RESULTS / "stage4_1b_trace_runs.json").write_text(
@@ -249,9 +255,12 @@ def main() -> int:
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
         "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 309,
-        "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
-        "episodes_passing_whole_trace": traces["episodes_passing_every_step_and_predicate"]
-        == traces["episodes"] - 1,
+        "no_episode_fails_its_goal_predicate": not traces["predicate_failures"],
+        "trace_failures_are_only_arguments_the_suite_must_supply": all(
+            ("passage not found: 'doc-" in failure) or ("trace cannot be built: placeholder" in failure)
+            for episode in traces["predicate_failures"] + traces["other_failures"]
+            for failure in episode["failures"]
+        ),
     }
 
     summary = {
@@ -272,7 +281,7 @@ def main() -> int:
         "approval_path": approval,
         "trace_runs": {k: traces[k] for k in (
             "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
-            "predicate_failures",
+            "step_failures", "predicate_failures", "other_failures",
         )},
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),

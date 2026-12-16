@@ -51,5 +51,17 @@ class RepositoryTextTests(unittest.TestCase):
         self.assertEqual(scope.read_bytes().count(b"\n"), 318)
 
 
+class AuditDocumentTests(unittest.TestCase):
+    def test_the_audit_field_block_is_the_scopes_block(self) -> None:
+        """The document a reader checks a log against must quote the scope, not paraphrase it."""
+        import re
+
+        def block(path):
+            text = (REPO_ROOT / path).read_text(encoding="utf-8")
+            return re.search(r"```\n(episode_id, step.*?)\n```", text, re.S).group(1)
+
+        self.assertEqual(block("docs/AUDIT.md"), block("STAGE4_SCOPE.md"))
+
+
 if __name__ == "__main__":
     unittest.main()

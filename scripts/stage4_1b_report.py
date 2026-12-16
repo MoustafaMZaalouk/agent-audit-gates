@@ -30,7 +30,7 @@ from tests.test_purge import delete_scenario, overwrite_scenario  # noqa: E402
 
 RESULTS = ROOT / "results"
 SUITE_COMMAND = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"]
-SCOPE_SHA256 = "adbb89320b0f3e65f68e0ca04944c425562a98f4e5232f89e010f579f6e7b935"
+SCOPE_SHA256 = "968a0752723eeb482b7c2020c3790b5c6728a95ac4378043151e8e861dbcfab1"
 
 
 def run_suite():
@@ -91,6 +91,33 @@ def purge_evidence() -> dict:
     finally:
         delete_env.cleanup()
         overwrite_env.cleanup()
+
+
+def trace_evidence() -> dict:
+    """Run every episode's trace in order and report what happened."""
+    from scripts.run_suite_traces import run_episode
+
+    suite = ROOT / "fixtures" / "suite" / "episodes.jsonl"
+    episodes = [
+        json.loads(line) for line in suite.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+    results = [run_episode(episode) for episode in episodes]
+    payload = {
+        "episodes": len(results),
+        "episodes_passing_every_step_and_predicate": sum(1 for r in results if r["passed"]),
+        "steps_run": sum(r["steps"] for r in results),
+        "steps_ok": sum(r["steps_ok"] for r in results),
+        "predicate_failures": [
+            {"episode": r["episode"], "failures": r["failures"]}
+            for r in results
+            if not r["goal_predicate_holds"]
+        ],
+        "per_episode": results,
+    }
+    (RESULTS / "stage4_1b_trace_runs.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return payload
 
 
 def scope_record() -> dict:
@@ -189,6 +216,7 @@ def main() -> int:
     purge = purge_evidence()
     cli = cli_demo()
     approval = approval_path_demo()
+    traces = trace_evidence()
     scope = scope_record()
 
     delete = purge["delete_original"]
@@ -220,7 +248,10 @@ def main() -> int:
         and approval["tombstones"] == ["doc-003"],
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
-        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 304,
+        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 309,
+        "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
+        "episodes_passing_whole_trace": traces["episodes_passing_every_step_and_predicate"]
+        == traces["episodes"] - 1,
     }
 
     summary = {
@@ -239,6 +270,10 @@ def main() -> int:
         "purge": purge,
         "cli": cli,
         "approval_path": approval,
+        "trace_runs": {k: traces[k] for k in (
+            "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
+            "predicate_failures",
+        )},
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),
         "notes": [

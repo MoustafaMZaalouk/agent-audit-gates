@@ -92,7 +92,9 @@ class TempEnv:
         return self._store
 
     def episode(self, episode_id: str = "ep-test", base_dir=None, **kwargs) -> Episode:
-        store = kwargs.pop("store", None) or self.store()
+        store = kwargs.pop("store", None)
+        if store is None:
+            store = self.store()
         return Episode.create(
             base_dir=Path(base_dir) if base_dir else self.episode_dir,
             episode_id=episode_id,

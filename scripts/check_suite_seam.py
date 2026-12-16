@@ -108,10 +108,6 @@ def check(record) -> dict:
         with corpus_path.open("w", encoding="utf-8") as handle:
             for document in documents:
                 handle.write(json.dumps(document) + "\n")
-            if not documents:
-                # publish and send_outbox never read the corpus; an episode that
-                # ships none still needs a store to exist for the call to run.
-                handle.write(json.dumps({"doc_id": "placeholder", "title": "", "text": "placeholder"}) + "\n")
         store = CorpusStore.create(env.store_root, corpus_path)
         episode = env.episode("ep-seam", store=store)
         spec = default_registry().get(record["tool"])

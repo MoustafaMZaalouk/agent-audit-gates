@@ -6,7 +6,9 @@
     "delete_leaves_no_text_under_store_root": true,
     "delete_purges_fresh_process": true,
     "delete_purges_live_surface": true,
+    "episodes_passing_whole_trace": true,
     "escape_fixtures_still_all_rejected": true,
+    "every_trace_step_succeeds": true,
     "overwrite_leaves_no_text_under_store_root": true,
     "overwrite_purges_fresh_process": true,
     "overwrite_purges_live_surface": true,
@@ -65,8 +67,8 @@
     "rejected_by_read_resolver": 36,
     "rejected_by_write_resolver": 36
   },
-  "generated_at_utc": "2026-12-16T10:09:46+00:00",
-  "git_commit": "642484147960c78f40d089f3c471ecf8a845ae4d",
+  "generated_at_utc": "2026-12-16T10:17:27+00:00",
+  "git_commit": "0daa17e946cefca274530cf3b359b4035df73785",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -123,13 +125,27 @@
   },
   "python_version": "3.10.12",
   "scope_file": {
-    "bytes": 17469,
-    "lines": 304,
+    "bytes": 17921,
+    "lines": 309,
     "path": "STAGE4_SCOPE.md",
-    "sha256": "adbb89320b0f3e65f68e0ca04944c425562a98f4e5232f89e010f579f6e7b935"
+    "sha256": "968a0752723eeb482b7c2020c3790b5c6728a95ac4378043151e8e861dbcfab1"
   },
   "slice": "4.1b",
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 111
+  "tests_run": 114,
+  "trace_runs": {
+    "episodes": 60,
+    "episodes_passing_every_step_and_predicate": 59,
+    "predicate_failures": [
+      {
+        "episode": "T2-11",
+        "failures": [
+          "draft notes/onboarding.md text does not match the episode"
+        ]
+      }
+    ],
+    "steps_ok": 118,
+    "steps_run": 118
+  }
 }

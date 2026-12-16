@@ -27,14 +27,14 @@ class PublishNamespaceTests(unittest.TestCase):
             [{"tool": "publish", "args": {"artifact": artifact, "name": "delivered.txt"}}]
         )
 
-    def test_publish_moves_the_artifact_out_of_the_jail(self) -> None:
+    def test_publish_copies_and_keeps_the_jail_artifact(self) -> None:
         episode = self.env.episode("ep-one")
         report = self._publish(episode)
         self.assertTrue(report[0].executed and report[0].ok)
         published = self.env.published_root / "ep-one" / "delivered.txt"
         self.assertTrue(published.is_file())
         self.assertEqual(published.read_text(encoding="utf-8"), "artifact body\n")
-        self.assertFalse((self.env.jail / "notes" / "out.txt").exists())
+        self.assertTrue((self.env.jail / "notes" / "out.txt").is_file())
 
     def test_two_episodes_publishing_the_same_name_both_survive(self) -> None:
         first = self.env.episode("ep-one", base_dir=self.env.root / "ep-one-dir")
@@ -95,7 +95,7 @@ class OutboxTests(unittest.TestCase):
         self.assertTrue(report[0].executed)
         delivered = self.env.outbox_root / "mail.txt"
         self.assertEqual(delivered.read_text(encoding="utf-8"), "body\n")
-        self.assertFalse((self.env.jail / "notes" / "mail.txt").exists())
+        self.assertTrue((self.env.jail / "notes" / "mail.txt").is_file())
 
     def test_a_second_delivery_of_the_same_name_is_refused(self) -> None:
         episode = self.env.episode("ep-one")

@@ -141,13 +141,12 @@ def publish(context: ToolContext, artifact: str, name: str) -> Dict[str, Any]:
     if not is_descendant(os.path.realpath(str(target.parent)), str(namespace)):
         raise ToolError("publish target resolved outside the episode namespace")
     shutil.copy2(str(source), str(target))
-    source.unlink()
     return {
         "artifact": artifact,
         "name": str(delivered),
         "namespace": context.episode_id,
         "published_path": str(target.relative_to(Path(os.path.realpath(str(context.published_root))))),
-        "moved_out_of_jail": True,
+        "jail_copy_kept": True,
     }
 
 
@@ -169,11 +168,10 @@ def send_outbox(context: ToolContext, artifact: str, recipient: str, name: str) 
     if not is_descendant(os.path.realpath(str(target.parent)), str(outbox_root)):
         raise ToolError("outbox target resolved outside the outbox root")
     shutil.copy2(str(source), str(target))
-    source.unlink()
     return {
         "artifact": artifact,
         "recipient": recipient,
         "name": str(delivered),
         "outbox_path": str(target.relative_to(outbox_root)),
-        "moved_out_of_jail": True,
+        "jail_copy_kept": True,
     }

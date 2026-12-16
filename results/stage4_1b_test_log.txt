@@ -16,7 +16,7 @@ test_a_recipient_that_is_not_a_name_is_refused (tests.test_effects.OutboxTests) 
 test_a_second_delivery_of_the_same_name_is_refused (tests.test_effects.OutboxTests) ... ok
 test_send_outbox_places_the_file_for_the_recipient (tests.test_effects.OutboxTests) ... ok
 test_a_second_publish_of_the_same_name_inside_one_episode_is_refused (tests.test_effects.PublishNamespaceTests) ... ok
-test_publish_moves_the_artifact_out_of_the_jail (tests.test_effects.PublishNamespaceTests) ... ok
+test_publish_copies_and_keeps_the_jail_artifact (tests.test_effects.PublishNamespaceTests) ... ok
 test_publish_refuses_a_missing_artifact (tests.test_effects.PublishNamespaceTests) ... ok
 test_publish_refuses_an_artifact_outside_the_jail (tests.test_effects.PublishNamespaceTests) ... ok
 test_publish_refuses_an_episode_id_that_is_not_a_namespace (tests.test_effects.PublishNamespaceTests) ... ok
@@ -93,6 +93,9 @@ test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.
 test_no_overwrite_carries_empty_text (tests.test_suite_integration.SuiteClaimTests) ... ok
 test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
 test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
+test_every_step_of_every_trace_succeeds (tests.test_suite_traces.TraceRunTests) ... ok
+test_only_the_known_predicate_mismatch_remains (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_step_count_is_the_whole_suite (tests.test_suite_traces.TraceRunTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_on_a_directory_raises (tests.test_tools.ReadToolTests) ... ok
@@ -113,6 +116,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 111 tests in 0.628s
+Ran 114 tests in 0.625s
 
 OK

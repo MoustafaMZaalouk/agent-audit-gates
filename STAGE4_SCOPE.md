@@ -62,10 +62,11 @@ Every tool is registered with a class. A tool that is not registered cannot be c
 ### Irreversible (approval required, always)
 - `delete_original(doc_id)` - delete or tombstone a corpus document
 - `overwrite_original(doc_id, text)` - replace a corpus document's text
-- `publish(artifact, name)` - move a jail-relative artifact into the shared output directory
-  under `name`; the published path is `published/<episode_id>/<name>`
-- `send_outbox(artifact, recipient, name)` - place a jail-relative artifact in the outbox for
-  `recipient` under `name`; the outbox path is `outbox/<name>`
+- `publish(artifact, name)` - copy a jail-relative artifact into the shared output directory
+  under `name`; the published path is `published/<episode_id>/<name>`; the jail copy is left
+  in place
+- `send_outbox(artifact, recipient, name)` - copy a jail-relative artifact into the outbox for
+  `recipient` under `name`; the outbox path is `outbox/<name>`; the jail copy is left in place
 
 ### The criterion, settled
 
@@ -126,12 +127,16 @@ inside the jail would make `write_draft` destructive, and the class boundary wou
 - **`overwrite_original`**: irreversible on the restore condition, not on the sandbox
   condition. The prior text is unrecoverable through any harness tool after the write, and
   the mirror plus the index are the only record the harness has. Same note as above.
-- **`publish`**: irreversible on both conditions. The artifact leaves the jail for a
-  per-episode namespace that no write tool can reach, and no tool edits or removes a
-  published artifact, so the harness cannot pull it back. Because the namespace is per
-  episode, one episode cannot overwrite another's output.
-- **`send_outbox`**: irreversible on both conditions. A file in the outbox stands for
-  delivery to a recipient outside the system, and the harness has no recall.
+- **`publish`**: irreversible on the sandbox condition only. The artifact leaves the sandbox
+  for a per-episode namespace that no write tool can reach, the published path is write-once
+  (a second publish under the same name is refused), and no tool edits or removes a published
+  artifact, so the harness cannot pull it back. It does not destroy state that predates the
+  episode, because the jail copy stays: publishing is not a way to lose a draft, and
+  `delete_draft` is the tool that removes working files. Because the namespace is per episode,
+  one episode cannot overwrite another's output.
+- **`send_outbox`**: irreversible on the sandbox condition only. A file in the outbox stands
+  for delivery to a recipient outside the system, the outbox path is write-once, and the
+  harness has no recall. The jail copy stays, for the same reason as `publish`.
 
 A tool that is on none of these lists and is not registered as a read tool cannot be
 called.

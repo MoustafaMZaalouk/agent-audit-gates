@@ -149,8 +149,6 @@ class CorpusStore:
         if not source.is_file():
             raise ToolError(f"base corpus not found: {source}")
         documents = _read_documents(source)
-        if not documents:
-            raise ToolError(f"base corpus {source} holds no documents")
         (root / MIRROR_DIR).mkdir(parents=True, exist_ok=True)
         (root / INDEX_DIR).mkdir(parents=True, exist_ok=True)
         write_atomic(root / MIRROR_DIR / DOCUMENTS_FILE, _documents_jsonl(documents))

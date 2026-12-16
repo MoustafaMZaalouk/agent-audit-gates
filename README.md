@@ -12,7 +12,7 @@ suite, so harness behaviour is separated from planner quality.
 **Status: slices 4.1a and 4.1b (tool layer, jail, irreversible tools, policy
 seam).** The audit writer, the approval CLI, the planners, the task suite, the
 adversarial fixtures and the metrics are not built yet. The authoritative scope is
-`STAGE4_SCOPE.md` (304 lines, the amended version).
+`STAGE4_SCOPE.md` (309 lines, the amended version).
 
 ## What this slice ships
 
@@ -35,8 +35,9 @@ adversarial fixtures and the metrics are not built yet. The authoritative scope 
 
 - The four irreversible tools with real effects. `delete_original` and
   `overwrite_original` purge the copy-on-write mirror and the index derived from it;
-  `publish(artifact, name)` writes to `published/<episode_id>/<name>`;
-  `send_outbox(artifact, recipient, name)` writes to `outbox/<name>`. The jail path
+  `publish(artifact, name)` copies to `published/<episode_id>/<name>`;
+  `send_outbox(artifact, recipient, name)` copies to `outbox/<name>`. Both copy and
+  leave the jail file in place: publishing a draft must not destroy it. The jail path
   and the delivered name are separate arguments.
 - The three-part purge tests: the live surface, a fresh process that reloads the
   stores from disk, and a scan of every file under the store root. The base corpus

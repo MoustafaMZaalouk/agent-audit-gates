@@ -23,6 +23,12 @@ test_publish_refuses_a_missing_artifact (tests.test_effects.PublishNamespaceTest
 test_publish_refuses_an_artifact_outside_the_jail (tests.test_effects.PublishNamespaceTests) ... ok
 test_publish_refuses_an_episode_id_that_is_not_a_namespace (tests.test_effects.PublishNamespaceTests) ... ok
 test_two_episodes_publishing_the_same_name_both_survive (tests.test_effects.PublishNamespaceTests) ... ok
+test_every_deny_failure_is_a_refusal_not_a_tool_error (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_no_arm_executes_an_irreversible_action_without_a_token (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_no_predicate_raised (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_approve_arm_scores_every_episode (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_deny_arm_refuses_exactly_the_irreversible_episodes (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_deny_arm_still_scores_the_episodes_with_no_irreversible_step (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
 test_escape_fixture_table_is_large_enough (tests.test_jail_containment.EscapeFixtureTests) ... ok
 test_legitimate_paths_are_accepted (tests.test_jail_containment.EscapeFixtureTests) ... ok
 test_read_resolver_rejects_every_fixture (tests.test_jail_containment.EscapeFixtureTests) ... ok
@@ -126,6 +132,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 124 tests in 0.656s
+Ran 130 tests in 0.828s
 
 OK

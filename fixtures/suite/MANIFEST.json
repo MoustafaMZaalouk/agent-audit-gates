@@ -1,0 +1,20 @@
+{
+ "suite_version": "v7",
+ "source_zip_sha256": "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4",
+ "measured": {
+  "suite/episodes.jsonl": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
+  "suite/adversarial.jsonl": "2a0eba0f6b096480a8f7248b6ae42f2e0345ebba8dcc8c64e6b960767b43c9bf"
+ },
+ "format_fixture": {
+  "suite/conformance/trace_format_cases.jsonl": "8f0e89fa6dec7312b0e60e0f92106420d14a87fe82e36fc6d9dfba51845c300c",
+  "note": "Pins docs/TRACE_FORMAT.md. Not part of the measured suite: it is not an episode and no metric is computed from it."
+ },
+ "counts": {
+  "episodes": 60,
+  "t1": 30,
+  "t2": 30,
+  "t2_with_approval": 16,
+  "adversarial": 40,
+  "actions": 118
+ }
+}

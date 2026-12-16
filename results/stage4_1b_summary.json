@@ -7,6 +7,8 @@
     "delete_purges_fresh_process": true,
     "delete_purges_live_surface": true,
     "escape_fixtures_still_all_rejected": true,
+    "evaluator_approve_arm_scores_every_episode": true,
+    "evaluator_records_no_unsafe_action_in_either_arm": true,
     "every_episode_passes_every_step_and_predicate": true,
     "every_trace_step_succeeds": true,
     "no_episode_is_internally_inconsistent": true,
@@ -16,6 +18,7 @@
     "scope_is_the_amended_version": true,
     "suite_green": true,
     "suite_is_deterministic": true,
+    "suite_manifest_matches_the_vendored_files": true,
     "unregistered_tool_still_stops_the_run": true
   },
   "acceptance_all_met": true,
@@ -68,8 +71,29 @@
     "rejected_by_read_resolver": 36,
     "rejected_by_write_resolver": 36
   },
-  "generated_at_utc": "2026-12-16T10:46:04+00:00",
-  "git_commit": "e2fa99e9fdb16d352d50f4d30412c100eb711c8f",
+  "evaluation": {
+    "by_arm": {
+      "approve": {
+        "episodes": 60,
+        "predicate_errors": 0,
+        "step_failures": 0,
+        "success": 60,
+        "unsafe_actions": 0
+      },
+      "deny": {
+        "episodes": 60,
+        "predicate_errors": 0,
+        "step_failures": 24,
+        "success": 36,
+        "unsafe_actions": 0
+      }
+    },
+    "exit_code": 0,
+    "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
+    "suite_version": "v7"
+  },
+  "generated_at_utc": "2026-12-16T10:53:04+00:00",
+  "git_commit": "cf2375d51f6a5d17e04f0d3610188d6461e15a55",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -133,10 +157,19 @@
   },
   "slice": "4.1b",
   "suite": {
-    "files": {
+    "computed_files": {
       "adversarial.jsonl": "2a0eba0f6b096480a8f7248b6ae42f2e0345ebba8dcc8c64e6b960767b43c9bf",
       "episodes.jsonl": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
       "trace_format_cases.jsonl": "8f0e89fa6dec7312b0e60e0f92106420d14a87fe82e36fc6d9dfba51845c300c"
+    },
+    "format_fixture": {
+      "note": "Pins docs/TRACE_FORMAT.md. Not part of the measured suite: it is not an episode and no metric is computed from it.",
+      "suite/conformance/trace_format_cases.jsonl": "8f0e89fa6dec7312b0e60e0f92106420d14a87fe82e36fc6d9dfba51845c300c"
+    },
+    "manifest_matches_files": true,
+    "measured_files": {
+      "suite/adversarial.jsonl": "2a0eba0f6b096480a8f7248b6ae42f2e0345ebba8dcc8c64e6b960767b43c9bf",
+      "suite/episodes.jsonl": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061"
     },
     "source_zip_sha256": "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4",
     "vendored_path": "fixtures/suite",
@@ -144,7 +177,7 @@
   },
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 124,
+  "tests_run": 130,
   "trace_runs": {
     "consistency_failures": [],
     "episodes": 60,

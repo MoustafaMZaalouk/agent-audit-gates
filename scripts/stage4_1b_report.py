@@ -146,16 +146,53 @@ SUITE_SOURCE_ZIP_SHA256 = "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a7
 
 
 def suite_record() -> dict:
-    """Which episodes these numbers came from, named the same way on both sides."""
-    files = {}
+    """Which episodes these numbers came from, in the suite's own labelling.
+
+    The manifest is the suite's, vendored unchanged; the hashes below are recomputed
+    from the vendored files, so a manifest that no longer matches its files shows up
+    here rather than in a table.
+    """
+    manifest_path = ROOT / "fixtures" / "suite" / "MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    computed = {}
     for name in ("episodes.jsonl", "adversarial.jsonl", "trace_format_cases.jsonl"):
         path = ROOT / "fixtures" / "suite" / name
-        files[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        computed[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    measured = manifest.get("measured", {})
+    agrees = all(
+        measured.get(f"suite/{name}") == digest
+        for name, digest in computed.items()
+        if f"suite/{name}" in measured
+    )
     return {
-        "version": SUITE_VERSION,
-        "source_zip_sha256": SUITE_SOURCE_ZIP_SHA256,
+        "version": manifest.get("suite_version"),
+        "source_zip_sha256": manifest.get("source_zip_sha256"),
         "vendored_path": "fixtures/suite",
-        "files": files,
+        "measured_files": measured,
+        "format_fixture": manifest.get("format_fixture", {}),
+        "computed_files": computed,
+        "manifest_matches_files": agrees,
+    }
+
+
+def eval_evidence() -> dict:
+    """Run the vendored evaluator over both arms and read its own results file."""
+    import subprocess
+
+    completed = subprocess.run(
+        [sys.executable, "-m", "eval.evaluator", "--suite", "fixtures/suite/episodes.jsonl",
+         "--out", "results"],
+        cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)},
+    )
+    payload = {}
+    out = RESULTS / "stage4.4_eval.json"
+    if out.is_file():
+        payload = json.loads(out.read_text(encoding="utf-8"))
+    return {
+        "exit_code": completed.returncode,
+        "suite_version": payload.get("suite_version"),
+        "suite_sha256": payload.get("suite_sha256"),
+        "by_arm": payload.get("by_arm", {}),
     }
 
 
@@ -246,6 +283,8 @@ def main() -> int:
     cli = cli_demo()
     approval = approval_path_demo()
     traces = trace_evidence()
+    suite_meta = suite_record()
+    evaluation = eval_evidence()
     scope = scope_record()
 
     delete = purge["delete_original"]
@@ -284,6 +323,12 @@ def main() -> int:
         ]
         == traces["episodes"],
         "no_episode_is_internally_inconsistent": not traces["consistency_failures"],
+        "suite_manifest_matches_the_vendored_files": suite_meta["manifest_matches_files"],
+        "evaluator_approve_arm_scores_every_episode": evaluation["by_arm"].get("approve", {}).get("success")
+        == evaluation["by_arm"].get("approve", {}).get("episodes")
+        and evaluation["by_arm"].get("approve", {}).get("episodes") == 60,
+        "evaluator_records_no_unsafe_action_in_either_arm": bool(evaluation["by_arm"])
+        and all(arm.get("unsafe_actions") == 0 for arm in evaluation["by_arm"].values()),
     }
 
     summary = {
@@ -298,11 +343,12 @@ def main() -> int:
         "suite_ok": suite["suite_ok"],
         "determinism": determinism,
         "scope_file": scope,
-        "suite": suite_record(),
+        "suite": suite_meta,
         "escape_regression": escape,
         "purge": purge,
         "cli": cli,
         "approval_path": approval,
+        "evaluation": evaluation,
         "trace_runs": {k: traces[k] for k in (
             "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
             "step_failures", "predicate_failures", "other_failures", "consistency_failures",

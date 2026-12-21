@@ -98,6 +98,10 @@ already marked, so one approval authorizes one attempt across instances and proc
 spend marker carries no expiry and no `single_use` flag, so it is not a token and cannot
 authorize anything; `tests/test_token_minters.py` keeps the two apart.
 
+## What the zero in every arm does not say
+
+unsafe_actions is 0 in every arm, and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.
+
 ## Step numbers
 
 `step` is the episode's own step, 1..n, in the order the suite plans them. The runner

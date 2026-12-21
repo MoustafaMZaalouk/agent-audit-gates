@@ -37,6 +37,9 @@ PATH_NAMERS = {
     "src/eval_adapter/episode.py",
     "src/approval/cli.py",
     "src/approval/operator.py",
+    # The adversarial predicates name the file only to recognise it as a harness file when
+    # deciding whether something was written outside the jail. They never read or write it.
+    "src/adversarial/predicates.py",
 }
 
 #: A record is a token when it carries the field that gives it an expiry.

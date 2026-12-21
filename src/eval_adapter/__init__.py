@@ -11,9 +11,10 @@ versioned and reviewed like any other file that produces a number.
 
 What it may not do:
 
-* it implements no policy logic. The token check it installs decides only whether a
-  valid token exists for this episode, tool and args_sha256; it has no allowlist, no
-  role rules, no path rules, and it is deny-by-default. Slice 4.3 replaces it.
+* it implements no policy logic. The policy that decides is the shipped one from slice
+  4.3: this module subclasses it and installs it, and adds no allowlist, no role rules,
+  no path rules and no default of its own. What it supplies is the wiring - the episode,
+  tool and args_sha256 the policy is asked about - never the answer.
 * it must be the only path from the evaluator to the tools. Every call goes through
   `ToolRunner`, so the policy decides before the effect and the record is written;
   a test asserts that mechanically.

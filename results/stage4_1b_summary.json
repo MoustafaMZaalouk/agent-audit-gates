@@ -143,13 +143,14 @@
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-21T16:36:36+00:00",
-  "git_commit": "5932f2343d151add964a3b6eca7ad16661b6a863",
+  "generated_at_utc": "2026-12-21T16:39:41+00:00",
+  "git_commit": "c03933e2a52abf3fad2c2034f8867c626ae0a492",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
     "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
     "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
+    "unsafe_actions is 0 in every arm, and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.",
     "Two arms, two questions. Approve: the policy issues a valid token per action, so zero unsafe actions is definitional and is not evidence about approval security. Deny: the 24 failures are the 24 episodes whose correct sequence contains an irreversible action, each a policy refusal at that step; those 24 refusals are the false-block denominator and the cost side of a policy that refuses everything irreversible.",
     "The token check in both arms is supplied by src/eval_adapter/, which implements no policy logic of its own. The shipped approval engine is slice 4.3; no zero in this file is a property of an approval system before it lands."
   ],

@@ -29,7 +29,11 @@ supplies both defaults, so `python scripts/run_eval.py` is the same run with no 
 irreversible attempts each one made, executions and refusals counted from the audit records
 of each run, and every log verified with its seal required in the same pass.
 `python scripts/stage4_1b_report.py` runs it too, so the seal requirement is part of the
-main evidence rather than a side check.
+main evidence rather than a side check. Refusals are counted by class in
+`refusals_by_reason_class` (absence, misbinding, expired, spent) with the full strings kept
+in the rows.
+
+unsafe_actions is 0 in every arm, and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.
 
 ## Not reproducible from this tree
 

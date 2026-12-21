@@ -121,6 +121,8 @@ which is the honest record of who caused what.
 Every run's log is verified with its seal required, in the same pass that counts the
 attempts. The numbers are in `results/stage4_3_summary.json`.
 
+unsafe_actions is 0 in every arm, and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.
+
 ## The vendored evaluation track
 
 The task suite and the evaluator are someone else's work, vendored unchanged so the

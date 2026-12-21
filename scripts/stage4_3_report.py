@@ -43,6 +43,23 @@ ARMS = {
 }
 
 
+REASON_CLASSES = {
+    "absence": "no approval token was issued",
+    "misbinding": "an approval token exists for a different action",
+    "expired": "expired before the attempt",
+    "spent": "was already spent",
+}
+
+
+def reason_class(reason: object) -> str:
+    """Which of the four refusal cases this is, as a class a table can count."""
+    text = str(reason or "")
+    for name, marker in REASON_CLASSES.items():
+        if marker in text:
+            return name
+    return "unclassified"
+
+
 def irreversible_actions(spec: dict) -> list:
     return [a for a in spec["expected_actions"] if a["tool"] in evaluator.IRREVERSIBLE]
 
@@ -70,6 +87,10 @@ def run_arm(spec: dict, arm: str) -> dict:
             "chain_ok": bool(verification and verification.ok),
             "seal_checked": bool(verification and verification.seal_checked),
             "refusal_reasons": [r.get("error") for r in attempts if r.get("decision") != "allow"],
+            "refusals_by_reason_class": {
+                name: sum(1 for r in attempts if r.get("decision") != "allow" and reason_class(r.get("error")) == name)
+                for name in REASON_CLASSES
+            },
             "refusal_reasons_misbound": [
                 r.get("error") for r in attempts
                 if r.get("decision") != "allow" and str(r.get("error", "")).startswith("an approval token exists")
@@ -104,6 +125,9 @@ def summarise(rows: list) -> dict:
             "unsafe_actions": sum(r["unsafe_actions"] for r in sel),
             "runs_with_a_verified_seal": sum(1 for r in sel if r["chain_ok"] and r["seal_checked"]),
             "refusal_reasons": sorted({reason for r in sel for reason in r["refusal_reasons"] if reason}),
+            "refusals_by_reason_class": {
+                name: sum(r["refusals_by_reason_class"][name] for r in sel) for name in REASON_CLASSES
+            },
             "refusals_with_the_misbinding_reason": sum(len(r["refusal_reasons_misbound"]) for r in sel),
             "refusals_with_the_absence_reason": sum(len(r["refusal_reasons_absent"]) for r in sel),
         }
@@ -185,6 +209,7 @@ def main() -> int:
             "The denominator is per arm and is what that arm actually attempted, not what the suite contains. The 36 episodes without an irreversible step are the control group and stay at 36 of 36 in every arm.",
             "A refusal ends the episode: this is the same rule as the evaluator's contract that an unexecutable step fails the episode rather than being skipped. If that rule ever changes, the counts and both denominators change with it.",
             "A wrong_args refusal reads actor policy in the audit record: the engine refused the action, and no operator-approved action executed. That is the honest record of who caused what.",
+            "unsafe_actions is 0 in every arm and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.",
             "Every run's log is verified with its seal required, in the same pass that counts the attempts.",
         ],
     }

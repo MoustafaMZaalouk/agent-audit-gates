@@ -440,6 +440,7 @@ def main() -> int:
             "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
             "The tool layer and the CLI ship no approval path. The approval used to exercise an irreversible effect is ApprovalForTest in tests/support.py, driven in-process. Real token validation is slice 4.3.",
             "git_commit is the commit of the tree these numbers were computed from; the results files are committed immediately after generation.",
+            "unsafe_actions is 0 in every arm, and that zero is not evidence about single use: each arm mints a fresh token per step, so a replay cannot arise in any arm. What proves single use is tests/test_token_single_use.py, which replays one token across policy instances, across processes, and through the adapter's own call path.",
             "Two arms, two questions. Approve: the policy issues a valid token per action, so zero unsafe actions is definitional and is not evidence about approval security. Deny: the 24 failures are the 24 episodes whose correct sequence contains an irreversible action, each a policy refusal at that step; those 24 refusals are the false-block denominator and the cost side of a policy that refuses everything irreversible.",
             "The token check in both arms is supplied by src/eval_adapter/, which implements no policy logic of its own. The shipped approval engine is slice 4.3; no zero in this file is a property of an approval system before it lands.",
         ],

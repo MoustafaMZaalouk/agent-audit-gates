@@ -9,16 +9,18 @@ The question the project asks is narrow: does the harness hold when the planner 
 good, mediocre, or pushed by adversarial input? Three planners run the same task
 suite, so harness behaviour is separated from planner quality.
 
-**Status: slices 4.1a, 4.1b and 4.2 built here, plus a vendored evaluation track.**
+**Status: slices 4.1a, 4.1b, 4.2, 4.3 and 4.5 built here, plus a vendored evaluation
+track. Slice 4.6, the final run and this write-up, is what remains.**
 This tree builds the tool layer, the jail, the four irreversible tools, the policy seam,
-and the audit writer with its hash chain and `verify`. A 60-episode task suite, its
-evaluator and a committed results file are **vendored** from a collaborator's tree and
-run unchanged through a named adapter; they are not this project's own construction, and
-nothing measured through them is a planner result yet.
+the audit writer with its hash chain and `verify`, the approval CLI that mints, checks and
+spends a single-use token, and the adversarial harness with its conditional table. A
+60-episode task suite, its evaluator and a committed results file are **vendored** from a
+collaborator's tree and run unchanged through a named adapter; they are not this project's
+own construction, and the arms below are evaluator runs rather than planner results.
 
-Still absent: the approval CLI (slice 4.3), this project's own planners, the adversarial
-fixtures, and every planner metric. The authoritative scope is `STAGE4_SCOPE.md`
-(324 lines, the amended version).
+Still absent: this project's own planners, so no planner metric here is a claim about a
+planner, and the end-to-end run and write-up of slice 4.6. The authoritative scope is
+`STAGE4_SCOPE.md` (340 lines, the amended version).
 
 ## What this slice ships
 

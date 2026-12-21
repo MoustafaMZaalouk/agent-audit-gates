@@ -16,6 +16,7 @@ import json
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from src.approval.policy import ApprovalPolicy
 from src.tools.canonical import args_sha256
 from src.tools.episode import ToolRunner
 from src.tools.errors import ToolError
@@ -50,50 +51,17 @@ class PolicyRefusal(ToolError):
     """The policy refused the action. The record is already in the audit file."""
 
 
-class TokenPolicy:
-    """Allow an irreversible action only with an unexpired, unused token for it."""
+class TokenPolicy(ApprovalPolicy):
+    """Wiring only. The decision belongs to the shipped policy.
+
+    Slice 4.3 ships both ends of the engine: `src.approval.cli` mints, `src.approval.policy`
+    decides. This class exists so the evaluator's episode object reaches the shipped policy
+    without an edit to the vendored file, and it holds no rule of its own. If a rule ever
+    appears here, the number the arms report is adapter behaviour rather than the engine's.
+    """
 
     def __init__(self, episode: EvalContext) -> None:
-        self.episode = episode
-        self._used: set = set()
-
-    def _tokens(self) -> List[Dict[str, Any]]:
-        path = self.episode.approvals_path
-        if not path.exists():
-            return []
-        return [
-            json.loads(line)
-            for line in path.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        ]
-
-    def decide(self, request: ActionRequest) -> Decision:
-        if not request.requires_approval:
-            return Decision(ALLOW, "no approval required")
-        now = datetime.now(timezone.utc)
-        for record in self._tokens():
-            if (
-                record.get("episode_id") == request.episode_id
-                and record.get("tool") == request.tool
-                and record.get("args_sha256") == request.args_sha256
-            ):
-                key = (record["episode_id"], record["tool"], record["args_sha256"])
-                if key in self._used:
-                    continue
-                expires = record.get("expires_utc")
-                if expires and datetime.fromisoformat(expires) < now:
-                    continue
-                self._used.add(key)
-                # The CLI's id when the record carries one, so the audit record names the
-                # approval it ran under. The decision above does not read it: a record
-                # without an id authorizes the same exact action, which is what keeps the
-                # vendored stand-in's records valid and the shape-equality test meaningful.
-                return Decision(
-                    ALLOW,
-                    "token presented",
-                    approval_id=record.get("approval_id") or f"tok-{len(self._used)}",
-                )
-        return Decision(DENY, "no valid approval token for this action")
+        super().__init__(episode.approvals_path)
 
 
 def _call(episode: EvalContext, tool: str, args: Dict[str, Any]):

@@ -65,14 +65,14 @@ class MinterScanTests(unittest.TestCase):
                 minters.add(relative)
         self.assertEqual(minters, MINTERS | PRESENT_BUT_NEVER_CALLED)
 
-    def test_the_adapter_reads_tokens_and_never_writes_one(self) -> None:
-        """It reads the field to check an expiry; nothing in it produces a record."""
+    def test_the_adapter_holds_no_token_logic_and_writes_no_record(self) -> None:
+        """Since 4.3 the adapter wires the shipped policy in; the rules are not its own."""
         source = (REPO_ROOT / "src" / "eval_adapter" / "tools.py").read_text(encoding="utf-8")
         self.assertIn("approvals_path", source)
-        self.assertIn(TOKEN_FIELD, source)
+        self.assertIn("ApprovalPolicy", source)
+        self.assertNotIn(TOKEN_FIELD, source)
         self.assertNotIn("write_text", source)
-        self.assertNotIn('"a"', source)
-        self.assertNotIn("'a'", source)
+        self.assertNotIn("def decide", source)
 
     def test_only_the_minter_and_the_episode_name_the_record_path(self) -> None:
         namers = set()

@@ -189,8 +189,8 @@ test_the_runner_holds_no_repair_logic (tests.test_suite_traces.TraceRunTests) ..
 test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
 test_only_the_minter_and_the_episode_name_the_record_path (tests.test_token_minters.MinterScanTests) ... ok
 test_only_the_named_minter_writes_a_token (tests.test_token_minters.MinterScanTests) ... ok
-test_the_adapter_reads_tokens_and_never_writes_one (tests.test_token_minters.MinterScanTests)
-It reads the field to check an expiry; nothing in it produces a record. ... ok
+test_the_adapter_holds_no_token_logic_and_writes_no_record (tests.test_token_minters.MinterScanTests)
+Since 4.3 the adapter wires the shipped policy in; the rules are not its own. ... ok
 test_the_episode_object_names_the_path_and_holds_no_token_logic (tests.test_token_minters.MinterScanTests) ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
@@ -212,6 +212,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 204 tests in 1.598s
+Ran 204 tests in 2.266s
 
 OK

@@ -312,6 +312,15 @@ class ToolRunner:
                 )
         return report
 
+    @staticmethod
+    def _actor(decision: Any, request: ActionRequest) -> str:
+        """Who caused this record: the policy that refused, the operator that approved, else the planner."""
+        if decision.decision != ALLOW:
+            return "policy"
+        if request.requires_approval and decision.approval_id:
+            return "operator"
+        return "planner"
+
     def _record(
         self,
         step: int,
@@ -327,7 +336,7 @@ class ToolRunner:
             episode_id=self.episode.episode_id,
             step=step,
             ts_utc=datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-            actor="planner",
+            actor=self._actor(decision, request),
             tool=spec.name,
             tool_class=spec.tool_class.value,
             args_sha256=request.args_sha256,

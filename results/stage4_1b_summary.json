@@ -144,8 +144,8 @@
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-21T17:43:09+00:00",
-  "git_commit": "dfc1e9dca8e4764ceae659758892c05069b7cadb",
+  "generated_at_utc": "2026-12-21T17:43:34+00:00",
+  "git_commit": "dd7fb1e4cdd67ec539e687dc6a3e539275dcfb66",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",

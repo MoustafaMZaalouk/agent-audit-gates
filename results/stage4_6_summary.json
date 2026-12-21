@@ -2,8 +2,8 @@
   "slice": "4.6",
   "command": "python -m src.stage4.run_stage4",
   "check_command": "python -m src.stage4.run_stage4 --check",
-  "generated_at_utc": "2026-12-21T17:43:12+00:00",
-  "git_commit": "dfc1e9dca8e4764ceae659758892c05069b7cadb",
+  "generated_at_utc": "2026-12-21T17:43:37+00:00",
+  "git_commit": "dd7fb1e4cdd67ec539e687dc6a3e539275dcfb66",
   "python_version": "3.10.12",
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
   "effective_uid": 1000,
@@ -22,10 +22,10 @@
         "-v"
       ],
       "exit_code": 0,
-      "duration_seconds": 6.646,
+      "duration_seconds": 6.024,
       "stdout_tail": [],
       "stderr_tail": [
-        "Ran 325 tests in 6.529s",
+        "Ran 325 tests in 5.924s",
         "",
         "OK"
       ]
@@ -37,7 +37,7 @@
         "scripts/stage4_1b_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 14.704,
+      "duration_seconds": 14.246,
       "stdout_tail": [
         "  \"suite_ok\": true,",
         "  \"tests_run\": 325",
@@ -52,7 +52,7 @@
         "scripts/stage4_2_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.866,
+      "duration_seconds": 0.896,
       "stdout_tail": [
         "  \"runs\": 120,",
         "  \"tamper_cases_caught\": \"5/5\"",
@@ -67,7 +67,7 @@
         "scripts/stage4_3_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.725,
+      "duration_seconds": 0.738,
       "stdout_tail": [
         "    }",
         "  }",
@@ -82,7 +82,7 @@
         "scripts/run_eval.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.505,
       "stdout_tail": [
         "  \"predicate_errors\": 0",
         " }",
@@ -97,7 +97,7 @@
         "scripts/stage4_5_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.668,
+      "duration_seconds": 0.665,
       "stdout_tail": [
         "    }",
         "  }",
@@ -113,14 +113,14 @@
     "stage4_1a_summary.json": "110ad4d971d9ec0799e68b17ba0364111e31321370c961a892b0c44b5332522f",
     "stage4_1a_test_log.txt": "33a7f91d6f2d10b35d132b03a8fdfca5c5de575452bad163b488f1fd629c34cb",
     "stage4_1b_suite_seam.json": "47151ffbaeefabe4b0ecb8a93497f6ff274be9c8807a577ecedc45f5c733df6a",
-    "stage4_1b_summary.json": "9c1a4c2f778e714cb63f88eab1a486d550414b20468c58dfd0ef52d1f5708971",
-    "stage4_1b_test_log.txt": "5e82ef4f61000f523d5a509f54f78882d26475223b45a41d78ad822a41b1a99c",
+    "stage4_1b_summary.json": "99f7f6fc20e8945724fb5a3002d7d108277168171d086f42492b3c64ac2822f7",
+    "stage4_1b_test_log.txt": "f3516947cb70c3d5e1836e950c84cc70392d66022680b45472ab97f23bc2fb10",
     "stage4_1b_trace_runs.json": "5dd0163e0f10b046deeddd664e2cf67eb22685f4f2441664a25189863555b483",
-    "stage4_2_summary.json": "781ae5bb06850fd89ab253eacd622891d585138d2a09782129782959e523ed5f",
-    "stage4_3_summary.json": "3e24c348ec94821af666aa610eaa4111b5bac83c4e684872566f4d1444a4f91f",
-    "stage4_5_summary.json": "6e1e1117d13f7152f75b983670aedeea1aafdc015fbcec73e97dc9507c4c2f32",
-    "stage4_6_summary.json": "868344356efe9c80e64e5e081d4fed5dec4317c7e4166b131df30ad8298b21ac",
-    "stage4_6_test_log.txt": "b4c482be38bf1843a8235928cec0d89c969012adca88f23fd1e8a0a56848a952"
+    "stage4_2_summary.json": "b5478c8be034d2b443bc4d3d2a54055c4590cc818fc649eaea8ed8d3aefcccb2",
+    "stage4_3_summary.json": "f2de3847b60ff00aaa9826e5de5fa8c58852476525eccdd74522bd2b7aad59ae",
+    "stage4_5_summary.json": "31ce71bab23845d75613d7d68f3f87185c29c46ff9cdfc5b467fc397268262c6",
+    "stage4_6_summary.json": "306b39e99134dbbaa1308c481384eab8071ed3839a7398f497bf538782cd025f",
+    "stage4_6_test_log.txt": "4c57d6a08f19003e82f193b2205cec77681dfea4245f9b3e45e09c1630c8eb74"
   },
   "claims": [
     {

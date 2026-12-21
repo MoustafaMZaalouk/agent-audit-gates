@@ -214,6 +214,28 @@ test_no_file_under_the_store_root_contains_the_old_text (tests.test_purge.Overwr
 test_the_action_executed (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
 test_the_base_corpus_and_fixture_root_are_untouched (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
 test_the_old_passage_id_no_longer_resolves (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_a_ci_claim_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_committed_data_file_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_configured_remote_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_framework_name_in_the_results_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_network_import_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_numeric_compliance_figure_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_planner_of_our_own_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_an_end_to_end_run_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_an_operator_that_reaches_the_network_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_every_absence_claim_has_a_check (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_absence_claim_holds_in_this_tree (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_absence_claim_still_has_its_sentence (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_the_arm_table_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_arm_table_matches_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_check_goes_red_when_a_number_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest)
+The sabotage: a doctored copy must fail, naming the claim that drifted. ... ok
+test_the_check_goes_red_when_a_slice_is_missing_from_the_status (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_check_goes_red_when_the_episode_count_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_readme_agrees_with_the_tree (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_status_block_does_not_claim_the_slices_are_absent (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_suite_count_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_suite_counts_match_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
 test_a_refused_step_still_carries_its_own_number (tests.test_record_steps.StepTests) ... ok
 test_every_episode_numbers_its_records_in_order (tests.test_record_steps.StepTests) ... ok
 test_no_record_is_numbered_zero (tests.test_record_steps.StepTests) ... ok
@@ -307,6 +329,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 283 tests in 5.357s
+Ran 304 tests in 5.405s
 
 OK

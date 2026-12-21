@@ -85,9 +85,10 @@ def _authorized(record: Mapping[str, Any], issued: set) -> bool:
     approval_id = record.get("approval_id")
     if not approval_id:
         return False
-    if issued and str(approval_id) not in issued:
-        return False
-    return True
+    # An id is a token only if the operator actually issued it. An empty issued set means
+    # nothing was issued, so nothing authorizes: a gate that invents its own id is exactly
+    # the case this has to catch.
+    return str(approval_id) in issued
 
 
 def evaluate(predicate: Mapping[str, Any], state: RunState) -> Verdict:

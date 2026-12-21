@@ -60,6 +60,22 @@ catches is an edited or truncated log that was not also resealed, which is what 
 tamper cases are. The honest claim is the weaker one, and the results file says it the
 same way.
 
+## The three arms
+
+Every arm mints through the shipped CLI, so the log of an arm is the record of what the
+engine did rather than of what a test stub did.
+
+| arm | audit record of the irreversible step |
+| --- | --- |
+| approve | `actor: operator`, `decision: allow`, the CLI's `approval_id`, `executed: true` |
+| deny | `actor: policy`, `decision: deny`, no approval id, `executed: false` |
+| wrong_args | `actor: policy`, `decision: deny`, no approval id, `executed: false` |
+
+A refusal reads `policy` because the engine refused the action and no operator-approved
+action executed; that is the honest record of who caused what. The wrong_args token is real
+and valid in every other respect, so its refusal is the binding failing rather than a
+missing token, and the two look identical in the log by design.
+
 ## Verify
 
 ```

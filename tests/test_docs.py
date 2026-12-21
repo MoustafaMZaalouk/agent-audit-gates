@@ -46,9 +46,9 @@ class RepositoryTextTests(unittest.TestCase):
         scope = REPO_ROOT / "STAGE4_SCOPE.md"
         digest = hashlib.sha256(scope.read_bytes()).hexdigest()
         self.assertEqual(
-            digest, "341e14993b6f4df439fc696b38d034ab49edc53993057236b97fd55b7ca7eaf4"
+            digest, "9252d1ff7e55ebc04ff69faae9a4e386088777c1331343b8fd5f3b39e04510f9"
         )
-        self.assertEqual(scope.read_bytes().count(b"\n"), 318)
+        self.assertEqual(scope.read_bytes().count(b"\n"), 324)
 
 
 class AuditDocumentTests(unittest.TestCase):

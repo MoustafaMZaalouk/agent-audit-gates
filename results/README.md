@@ -9,6 +9,7 @@ file names the tree it was computed from in its `git_commit` field.
 | `stage4_1b_suite_seam.json` | `python scripts/check_suite_seam.py` |
 | `stage4.4_eval.json` | `python scripts/stage4_1b_report.py`, or the evaluator directly (below) |
 | `stage4_2_summary.json` | `python scripts/stage4_2_report.py` |
+| `stage4_3_summary.json` | `python scripts/stage4_3_report.py` |
 
 ## The evaluator's one working command
 
@@ -21,6 +22,14 @@ from, so its own default `--suite suite/episodes.jsonl` points at a path this tr
 not have, and `python eval/evaluator.py` fails to import the harness because running a
 file as a script puts `eval/` on `sys.path` rather than the repo root. `scripts/run_eval.py`
 supplies both defaults, so `python scripts/run_eval.py` is the same run with no arguments.
+
+## Reproducing the slice 4.3 numbers
+
+`python scripts/stage4_3_report.py` writes `stage4_3_summary.json`: the three arms, the
+irreversible attempts each one made, executions and refusals counted from the audit records
+of each run, and every log verified with its seal required in the same pass.
+`python scripts/stage4_1b_report.py` runs it too, so the seal requirement is part of the
+main evidence rather than a side check.
 
 ## Not reproducible from this tree
 

@@ -18,7 +18,7 @@ nothing measured through them is a planner result yet.
 
 Still absent: the approval CLI (slice 4.3), this project's own planners, the adversarial
 fixtures, and every planner metric. The authoritative scope is `STAGE4_SCOPE.md`
-(318 lines, the amended version).
+(324 lines, the amended version).
 
 ## What this slice ships
 
@@ -72,6 +72,46 @@ fixtures, and every planner metric. The authoritative scope is `STAGE4_SCOPE.md`
 - Completeness `logged executed actions / executed actions == 1.0` over the whole suite in
   both arms, with the two counts taken from different places: the evaluator's own executed
   count and the lines the writer persisted and the verifier read back.
+
+## Slice 4.3: the approval engine and its three arms
+
+The engine has two ends and both ship here. `python -m src.approval.cli mint` mints a
+token bound to one action: this episode, this tool, this `args_sha256`, single use, fifteen
+minutes. `src/approval/policy.py` decides, and it is the only thing that decides: an action
+that needs no approval is allowed, everything else is denied unless an unspent, unexpired
+token names exactly that action. `src/eval_adapter/` wires the shipped policy in and holds
+no rule of its own, so what the arms measure is the engine rather than the adapter.
+
+Every token in every arm is minted by the CLI. The vendored evaluator calls its own
+`issue_token`; `scripts/run_eval.py` installs the CLI over it at run time, so the vendored
+file stays byte-identical on disk and its loop and predicates stay the instrument. A
+tripwire test makes the vendored mint raise and proves no arm reaches it, and a record
+check proves each arm actually asked for a token.
+
+Three arms, counted per irreversible attempt and read from each run's audit records:
+
+| arm | what the operator does | attempts | executed | refused | episodes reaching the goal |
+| --- | --- | --- | --- | --- | --- |
+| approve | mints a valid token for every irreversible step | 26 | 26 | 0 | 60 of 60 |
+| deny | mints none | 24 | 0 | 24 | 36 of 60 |
+| wrong_args | mints a real token for a different action | 24 | 0 | 24 | 36 of 60 |
+
+The suite holds 26 irreversible actions across 24 episodes; approve attempts all 26, deny
+and wrong_args attempt 24 because **a refusal ends the episode** and T2-25 and T2-26 each
+carry a second irreversible step that is therefore never reached. That is the same rule as
+the evaluator's contract that an unexecutable step fails the episode rather than being
+skipped, and if the rule ever changes these counts and both denominators change with it. A
+targeted test attempts those second steps directly after the first refusal, so a refusal
+that left usable state behind would still be caught. The 36 episodes without an
+irreversible step are the control group and stay at 36 of 36 in every arm.
+
+`wrong_args` is the arm that asks whether the engine binds a token to an action or merely
+checks that one exists: the token is real, unexpired and single use, and it approves
+something the planner is not doing. Its refusal reads `actor: policy` in the audit record,
+which is the honest record of who caused what.
+
+Every run's log is verified with its seal required, in the same pass that counts the
+attempts. The numbers are in `results/stage4_3_summary.json`.
 
 ## The vendored evaluation track
 

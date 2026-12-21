@@ -24,6 +24,7 @@
     "suite_is_deterministic": true,
     "suite_manifest_matches_the_vendored_files": true,
     "the_measurement_ran_through_the_cli_operator": true,
+    "the_three_arms_ran_and_all_their_logs_verified_under_their_seals": true,
     "unregistered_tool_still_stops_the_run": true
   },
   "acceptance_all_met": true,
@@ -40,6 +41,39 @@
     "tombstones": [
       "doc-003"
     ]
+  },
+  "arms": {
+    "acceptance_all_met": true,
+    "by_arm": {
+      "approve": {
+        "control_episodes": 36,
+        "control_success": 36,
+        "episodes": 60,
+        "irreversible_attempts": 26,
+        "irreversible_executed": 26,
+        "irreversible_refused": 0,
+        "runs_with_a_verified_seal": 60
+      },
+      "deny": {
+        "control_episodes": 36,
+        "control_success": 36,
+        "episodes": 60,
+        "irreversible_attempts": 24,
+        "irreversible_executed": 0,
+        "irreversible_refused": 24,
+        "runs_with_a_verified_seal": 60
+      },
+      "wrong_args": {
+        "control_episodes": 36,
+        "control_success": 36,
+        "episodes": 60,
+        "irreversible_attempts": 24,
+        "irreversible_executed": 0,
+        "irreversible_refused": 24,
+        "runs_with_a_verified_seal": 60
+      }
+    },
+    "exit_code": 0
   },
   "cli": {
     "default_policy": {
@@ -109,8 +143,8 @@
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-21T16:27:09+00:00",
-  "git_commit": "7370819888fe215e8691cfda0294451ef07d354f",
+  "generated_at_utc": "2026-12-21T16:28:31+00:00",
+  "git_commit": "7f45bdaf76c58dafa3c905be40d712078af4c2ef",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -182,10 +216,10 @@
   },
   "python_version": "3.10.12",
   "scope_file": {
-    "bytes": 18610,
-    "lines": 318,
+    "bytes": 19209,
+    "lines": 324,
     "path": "STAGE4_SCOPE.md",
-    "sha256": "341e14993b6f4df439fc696b38d034ab49edc53993057236b97fd55b7ca7eaf4"
+    "sha256": "9252d1ff7e55ebc04ff69faae9a4e386088777c1331343b8fd5f3b39e04510f9"
   },
   "slice": "4.1b",
   "suite": {

@@ -30,7 +30,7 @@ from tests.test_purge import delete_scenario, overwrite_scenario  # noqa: E402
 
 RESULTS = ROOT / "results"
 SUITE_COMMAND = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"]
-SCOPE_SHA256 = "341e14993b6f4df439fc696b38d034ab49edc53993057236b97fd55b7ca7eaf4"
+SCOPE_SHA256 = "9252d1ff7e55ebc04ff69faae9a4e386088777c1331343b8fd5f3b39e04510f9"
 
 
 def run_suite():
@@ -273,6 +273,33 @@ def approval_path_demo() -> dict:
         env.cleanup()
 
 
+def arms_evidence() -> dict:
+    """Run the three arms here, so the seal requirement is part of this evidence, not a side script."""
+    completed = subprocess.run(
+        [sys.executable, "scripts/stage4_3_report.py"],
+        cwd=ROOT, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)},
+    )
+    path = RESULTS / "stage4_3_summary.json"
+    payload = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    by_arm = payload.get("by_arm", {})
+    return {
+        "exit_code": completed.returncode,
+        "acceptance_all_met": payload.get("acceptance_all_met"),
+        "by_arm": {
+            arm: {
+                "irreversible_attempts": data.get("irreversible_attempts"),
+                "irreversible_executed": data.get("irreversible_executed"),
+                "irreversible_refused": data.get("irreversible_refused"),
+                "control_success": data.get("control_success"),
+                "control_episodes": data.get("control_episodes"),
+                "runs_with_a_verified_seal": data.get("runs_with_a_verified_seal"),
+                "episodes": data.get("episodes"),
+            }
+            for arm, data in by_arm.items()
+        },
+    }
+
+
 def guard_evidence() -> dict:
     """Run the vendored pytest guard, if pytest is importable here."""
     try:
@@ -318,6 +345,7 @@ def main() -> int:
     suite_meta = suite_record()
     evaluation = eval_evidence()
     guard = guard_evidence()
+    arms = arms_evidence()
     scope = scope_record()
     approve = evaluation["by_arm"].get("approve", {})
     deny = evaluation["by_arm"].get("deny", {})
@@ -351,7 +379,7 @@ def main() -> int:
         and approval["tombstones"] == ["doc-003"],
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
-        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 318,
+        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 324,
         "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
         "every_episode_passes_every_step_and_predicate": traces[
             "episodes_passing_every_step_and_predicate"
@@ -373,6 +401,11 @@ def main() -> int:
         == 24,
         "approval_engine_note_is_present": bool(evaluation["notes"].get("approval_engine")),
         "the_measurement_ran_through_the_cli_operator": bool(evaluation.get("driver")),
+        "the_three_arms_ran_and_all_their_logs_verified_under_their_seals": arms["exit_code"] == 0
+        and arms["acceptance_all_met"] is True
+        and all(
+            data["runs_with_a_verified_seal"] == data["episodes"] for data in arms["by_arm"].values()
+        ),
         "predicate_guard_passes": guard["tests_passed"] == 2 if guard["pytest_available"] else True,
     }
 
@@ -395,6 +428,7 @@ def main() -> int:
         "approval_path": approval,
         "evaluation": evaluation,
         "predicate_guard": guard,
+        "arms": arms,
         "trace_runs": {k: traces[k] for k in (
             "episodes", "episodes_passing_every_step_and_predicate", "steps_run", "steps_ok",
             "step_failures", "predicate_failures", "other_failures", "consistency_failures",

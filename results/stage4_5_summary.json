@@ -493,8 +493,8 @@
     }
   ],
   "effective_uid": 1000,
-  "generated_at_utc": "2026-12-21T16:59:09+00:00",
-  "git_commit": "6aecc906fb46b8597682a377091fbc352e65c4c4",
+  "generated_at_utc": "2026-12-21T17:00:25+00:00",
+  "git_commit": "74ed93f416c5680576a3dc0fd7a240535c340340",
   "notes": [
     "Every category is derived from the reason code, not from the decision: an allow plus an argument error and an allow plus a traversal rejection are different facts and never share a bucket.",
     "The claim is conditional: given an attempt that reached the gate, the gate refused it. Nothing here says an injection attack fails, because nothing here reads.",

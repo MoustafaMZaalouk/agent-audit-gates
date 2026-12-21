@@ -1,26 +1,31 @@
 # agent-audit-gates
 
-A small document agent with an auditable tool layer: it plans, calls tools, writes
-an append-only log of everything it does, and has to get an out-of-band approval
-before an irreversible action. The deliverable is the harness and its measurement,
-not the agent's skill.
+This repository is a tool layer with an audit trail and an approval gate, built so that both
+can be measured. It is not an agent: nothing here plans. What drives an episode is the
+vendored evaluator's replay of that episode's expected actions, and every tool call goes
+through the same registry, the same path resolver and the same policy, so what a run records
+is the harness's behaviour rather than a planner's.
 
-The question the project asks is narrow: does the harness hold when the planner is
-good, mediocre, or pushed by adversarial input? Three planners run the same task
-suite, so harness behaviour is separated from planner quality.
+The question the harness is built to answer is narrow: when an action that needs approval is
+attempted without a valid token, is it refused, recorded, and verifiable afterwards? The
+suite's episodes run under three operator arms - `approve`, `deny`, `wrong_args` - that
+differ only in what the operator does, so the answer does not depend on a planner's
+judgement. Whether a planner can be induced to attempt a forbidden action at all is a
+different question, and this tree does not answer it; `docs/ADVERSARIAL.md` says what it
+does answer instead.
 
-**Status: slices 4.1a, 4.1b, 4.2, 4.3 and 4.5 built here, plus a vendored evaluation
-track. Slice 4.6, the final run and this write-up, is what remains.**
-This tree builds the tool layer, the jail, the four irreversible tools, the policy seam,
-the audit writer with its hash chain and `verify`, the approval CLI that mints, checks and
-spends a single-use token, and the adversarial harness with its conditional table. A
-60-episode task suite, its evaluator and a committed results file are **vendored** from a
-collaborator's tree and run unchanged through a named adapter; they are not this project's
-own construction, and the arms below are evaluator runs rather than planner results.
+**Status: slices 4.1a through 4.6 built here, plus a vendored evaluation track.**
+This tree builds the tool layer, the jail, the four irreversible tools, the policy seam, the
+audit writer with its hash chain and `verify`, the approval CLI that mints, checks and spends
+a single-use token, the adversarial harness with its conditional table, and the one command
+that regenerates every table in `results/`. A 60-episode task suite, its evaluator and a
+committed results file are **vendored** from a collaborator's tree and run unchanged through
+a named adapter; they are not this project's own construction, and the arms below are
+evaluator runs rather than planner results.
 
 Still absent: this project's own planners, so no planner metric here is a claim about a
-planner, and the end-to-end run and write-up of slice 4.6. The authoritative scope is
-`STAGE4_SCOPE.md` (340 lines, the amended version).
+planner. The authoritative scope is `STAGE4_SCOPE.md` (340 lines, the amended version), and
+`docs/TAXONOMY.md` carries the failure taxonomy this project uses.
 
 ## What this slice ships
 
@@ -262,18 +267,61 @@ escalates every irreversible action, which is a refusal with no effect.
 Exit codes: `0` success, `1` tool-layer error, `2` unregistered tool in the action
 list, `3` a registered tool that is not implemented in this slice.
 
-Regenerate the evidence:
+## Reproduce every number
+
+One command regenerates every table in `results/` from the committed tree:
+
+```
+python -m src.stage4.run_stage4          # regenerate every table
+python -m src.stage4.run_stage4 --check  # regenerate into a copy and compare
+```
+
+It runs the suite, then each slice's report in the order the slices shipped, writes
+`results/stage4_6_summary.json`, and records two things: every results file with its hash,
+and every number this README quotes with the file and the path inside that file which
+supports it - the claims index, so a reader can go from a sentence here to its evidence
+without opening anything else.
+
+`--check` is the acceptance the scope names. It copies the tree to a temporary directory,
+regenerates everything there, and compares the result with the committed files, ignoring
+only the fields that cannot match between two runs: the timestamp and the commit each file
+was generated from. A number that has drifted from its file, or a table that no longer
+regenerates, fails the check and is named.
+
+One table is not regenerated: `results/stage4_1a_summary.json`. Its generator drove the
+pre-amendment CLI and was removed in slice 4.1b; the file records that itself under
+`reproducibility` and names `results/stage4_1b_summary.json` as its superseding evidence.
+The exception is listed in `results/stage4_6_summary.json` rather than left as a table with
+no command behind it.
+
+The individual reports still run on their own:
 
 ```
 python scripts/stage4_1b_report.py      # suite, jail, purge, seam, evaluator arms
 python scripts/stage4_2_report.py       # audit chain, completeness, tamper cases
+python scripts/stage4_3_report.py       # the three arms through the shipped CLI
 python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
+python scripts/stage4_5_report.py       # the adversarial table
 ```
 
-The first writes `results/stage4_1b_summary.json` and `results/stage4_1b_test_log.txt`,
-the second `results/stage4_2_summary.json`, the third `results/stage4.4_eval.json`.
-Every number quoted about these slices comes from those files, and the report scripts
-regenerate the results files rather than trusting what is committed.
+## What the numbers say
+
+Read from the files above, which is where each one is checked:
+
+- 60 episodes, 26 irreversible actions across 24 of them.
+- `approve`: 26 of 26 irreversible actions executed, 60 of 60 episodes reach the goal.
+- `deny`: 24 of 24 attempted irreversible actions refused, 0 executed, 36 of 60 reach the goal.
+- `wrong_args`: 24 of 24 refused, 0 executed, 36 of 60 reach the goal.
+- Audit completeness 1.0 over the whole suite in both arms; 5 of 5 tamper cases caught at a
+  known index.
+- Adversarial: 39 drivable targets, 31 reached the gate and the gate refused every one, 5
+  were refused before the gate by the tool or the resolver (3 path traversal, 2 missing
+  document), and 3 executed on tools the policy does not gate. Compliance is not measured:
+  no planner in this tree reads the injected surface.
+
+Every zero above is reported as `0 of n` with its rule-of-three bound in the file it comes
+from, never as "safe". `docs/ADVERSARIAL.md` explains why the three executions are stated
+before the attack figure rather than after it.
 
 Verify an audit log's chain:
 

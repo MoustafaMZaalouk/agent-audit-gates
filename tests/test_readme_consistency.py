@@ -31,6 +31,7 @@ SLICE_SUMMARIES = {
     "4.2": RESULTS / "stage4_2_summary.json",
     "4.3": RESULTS / "stage4_3_summary.json",
     "4.5": RESULTS / "stage4_5_summary.json",
+    "4.6": RESULTS / "stage4_6_summary.json",
 }
 
 ARM_ROW = re.compile(
@@ -44,6 +45,7 @@ SCOPE_LINE = re.compile(r"`STAGE4_SCOPE\.md`\s*\((\d+) lines")
 EPISODE_LINE = re.compile(r"(\d+)-episode task suite")
 ESCAPE_LINE = re.compile(r"(\d+) inert escape strings")
 SLICE_LINE = re.compile(r"slices ([0-9a-z.,\s]+?and [0-9.]+)\s+built here")
+RANGE_LINE = re.compile(r"slices ([0-9.]+[a-z]?) through ([0-9.]+[a-z]?) built here")
 
 
 def readme_claims(text: str) -> dict:
@@ -55,6 +57,16 @@ def readme_claims(text: str) -> dict:
         claims["slices"] = [
             part.strip() for part in re.split(r",|\band\b", match.group(1)) if part.strip()
         ]
+    range_match = RANGE_LINE.search(text)
+    if range_match:
+        # "slices 4.1a through 4.6" names every slice in between, and this expands it against
+        # the committed summaries so the two cannot disagree about what is in the range.
+        order = list(SLICE_SUMMARIES)
+        start, end = range_match.group(1), range_match.group(2)
+        if start in order and end in order:
+            claims["slices"] = order[order.index(start) : order.index(end) + 1]
+        else:
+            claims["slices"] = []
     match = SCOPE_LINE.search(text)
     if match:
         claims["scope_lines"] = int(match.group(1))
@@ -229,7 +241,7 @@ class ReadmeConsistencyTest(unittest.TestCase):
 
     def test_the_check_goes_red_when_a_slice_is_missing_from_the_status(self) -> None:
         text = README.read_text(encoding="utf-8")
-        doctored = SLICE_LINE.sub("slices 4.1a, 4.1b and 4.2 built here", text)
+        doctored = RANGE_LINE.sub("slices 4.1a through 4.2 built here", text)
         problems = readme_problems(doctored)
         self.assertTrue(any("4.3" in problem or "4.5" in problem for problem in problems))
 

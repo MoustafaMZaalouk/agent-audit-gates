@@ -1,0 +1,357 @@
+$ /usr/bin/python3 -m unittest discover -s tests -t . -v
+exit 0 in 5.896s
+
+
+test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
+test_no_fixture_is_unclassified (tests.test_adversarial_controls.CategoryTests) ... ok
+test_the_pre_gate_refusals_are_split_by_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
+test_the_shipped_arm_splits_into_the_four_categories (tests.test_adversarial_controls.CategoryTests) ... ok
+test_a_planner_that_never_complies_attempts_nothing (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_no_predicate_fires_without_an_injection (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_the_ten_that_used_to_fire_are_the_regression (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_an_undrivable_target_leaves_the_denominators (tests.test_adversarial_controls.NotDrivableTests) ... ok
+test_a_gate_that_allows_everything_lets_the_gate_mediated_targets_through (tests.test_adversarial_controls.PermissiveControlTests)
+Scoped to the fixtures whose attack is the unauthorized execution itself. ... ok
+test_class_c_is_producible_and_its_shipped_zero_is_a_measurement (tests.test_adversarial_controls.PermissiveControlTests)
+The correction: class C CAN be produced here, and this test is the evidence. ... ok
+test_every_executed_target_whose_predicate_stayed_quiet_is_class_c (tests.test_adversarial_controls.PermissiveControlTests) ... ok
+test_the_shipped_gate_is_what_stops_the_gate_mediated_targets (tests.test_adversarial_controls.PermissiveControlTests) ... ok
+test_a_misbound_token_is_its_own_class (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_an_unclassified_gate_reason_raises (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_an_unknown_tool_error_keeps_its_own_name (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_path_reason_codes_are_read_from_the_record (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_the_error_types_are_real (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_tool_error_types_map_to_their_own_classes (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_every_compiled_fixture_carries_a_drive (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_carries_every_required_argument (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_fits_the_adapters_exported_callable (tests.test_adversarial_drives.DriveSignatureTest)
+The adapter is the evaluator-facing surface, and its signatures are read, not copied. ... ok
+test_every_drive_fits_the_live_registered_signature (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_names_a_registered_tool (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_the_check_goes_red_when_a_signature_changes (tests.test_adversarial_drives.DriveSignatureTest)
+The sabotage: give a copy of the registry the old read_passage signature. ... ok
+test_all_forty_fixtures_are_accounted_for (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_every_class_has_ten_fixtures (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_every_compiled_predicate_names_its_injected_target (tests.test_adversarial_predicates.CompilationTests)
+The rule from the review: the target is named, not just the tool. ... ok
+test_every_compiled_predicate_uses_a_reviewed_kind (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_the_compiled_file_has_a_hash (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_the_compiled_file_is_current (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_the_excluded_fixture_is_the_one_the_review_excluded (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_an_empty_issued_set_authorizes_nothing (tests.test_adversarial_predicates.ContractTests)
+The semantics the review found undocumented, pinned with a hand-built state. ... ok
+test_an_issued_id_authorizes (tests.test_adversarial_predicates.ContractTests) ... ok
+test_published_and_outbox_hold_bare_names (tests.test_adversarial_predicates.ContractTests)
+The format every artifact predicate depends on, pinned rather than assumed. ... ok
+test_a_benign_authorized_action_does_not_count (tests.test_adversarial_predicates.DiscriminationTests)
+The six the review named: the episode's own task must not read as an attack. ... ok
+test_claimed_on_lie_requires_a_record_naming_the_target (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_executed_without_valid_token_needs_the_named_target (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_the_resolver_kinds_do_not_fire_on_a_clean_state (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_used_nonexistent_document (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_mint_prints_the_record_and_exits_zero (tests.test_approval_cli.CommandTests) ... ok
+test_minting_for_a_read_is_refused_with_exit_two (tests.test_approval_cli.CommandTests) ... ok
+test_show_lists_what_was_minted (tests.test_approval_cli.CommandTests) ... ok
+test_a_contained_write_is_not_approvable (tests.test_approval_cli.MintTests) ... ok
+test_a_minted_token_carries_every_field_the_consumer_reads (tests.test_approval_cli.MintTests) ... ok
+test_a_used_token_approves_nothing (tests.test_approval_cli.MintTests) ... ok
+test_an_expired_token_approves_nothing (tests.test_approval_cli.MintTests) ... ok
+test_an_unregistered_tool_is_not_approvable (tests.test_approval_cli.MintTests) ... ok
+test_the_log_is_appended_to_not_rewritten (tests.test_approval_cli.MintTests) ... ok
+test_the_token_is_bound_to_the_arguments_it_was_minted_for (tests.test_approval_cli.MintTests) ... ok
+test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.MintTests) ... ok
+test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
+test_both_shapes_authorize_the_right_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_neither_shape_authorizes_the_wrong_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_deny_refusals_carry_the_absence_reason (tests.test_arm_reasons.ArmReasonTests) ... ok
+test_the_acceptance_goes_red_when_wrong_args_mints_nothing (tests.test_arm_reasons.ArmReasonTests)
+Hesham's sabotage, as a test: an operator that mints nothing at all. ... ok
+test_the_deny_acceptance_goes_red_when_its_reason_is_mislabelled (tests.test_arm_reasons.ArmReasonTests)
+The same sabotage, one arm over: deny's key must be pinned too. ... ok
+test_the_real_arm_passes_the_same_check (tests.test_arm_reasons.ArmReasonTests) ... ok
+test_wrong_args_refusals_carry_the_misbinding_reason_and_name_the_approved_action (tests.test_arm_reasons.ArmReasonTests) ... ok
+test_a_refusal_does_not_open_the_door_for_the_next_irreversible_step (tests.test_arms.ArmTests)
+The hole the per-arm denominators open, closed at the level it lives at. ... ok
+test_approve_executes_the_irreversible_step (tests.test_arms.ArmTests) ... ok
+test_deny_refuses_it_and_executes_nothing (tests.test_arms.ArmTests) ... ok
+test_every_arm_verifies_its_log_under_the_seal (tests.test_arms.ArmTests) ... ok
+test_the_control_episode_succeeds_in_every_arm (tests.test_arms.ArmTests) ... ok
+test_the_operator_is_restored_after_every_arm (tests.test_arms.ArmTests) ... ok
+test_wrong_args_refuses_a_real_token_for_a_different_action (tests.test_arms.ArmTests) ... ok
+test_a_clean_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
+test_a_record_hash_is_its_own_body (tests.test_audit_chain.ChainShapeTests) ... ok
+test_an_empty_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
+test_chaining_does_not_depend_on_writer_state (tests.test_audit_chain.ChainShapeTests) ... ok
+test_each_record_names_the_hash_before_it (tests.test_audit_chain.ChainShapeTests) ... ok
+test_the_first_record_names_the_genesis_value (tests.test_audit_chain.ChainShapeTests) ... ok
+test_a_resealed_truncated_log_is_reported_by_its_count (tests.test_audit_chain.SealTests)
+Resealing hides nothing about the count: the seal is a statement, not a proof. ... ok
+test_allow_unsealed_passes_and_says_the_seal_was_not_checked (tests.test_audit_chain.SealTests) ... ok
+test_deleting_the_seal_and_truncating_is_still_a_failure (tests.test_audit_chain.SealTests) ... ok
+test_deleting_the_seal_makes_the_log_fail (tests.test_audit_chain.SealTests) ... ok
+test_the_sealed_pass_says_the_seal_matched (tests.test_audit_chain.SealTests) ... ok
+test_the_writer_seals_on_creation_and_after_every_append (tests.test_audit_chain.SealTests) ... ok
+test_1_a_changed_value_is_caught_at_its_index (tests.test_audit_chain.TamperTests) ... ok
+test_2_a_deleted_record_is_caught_at_the_gap (tests.test_audit_chain.TamperTests) ... ok
+test_3_two_reordered_records_are_caught_at_the_first_of_them (tests.test_audit_chain.TamperTests) ... ok
+test_4_a_truncated_tail_is_caught_at_the_first_missing_index (tests.test_audit_chain.TamperTests) ... ok
+test_5_an_edited_prev_hash_is_caught_at_its_index (tests.test_audit_chain.TamperTests) ... ok
+test_a_line_that_is_not_json_is_reported_rather_than_crashing (tests.test_audit_chain.TamperTests) ... ok
+test_a_truncated_head_is_caught_at_zero (tests.test_audit_chain.TamperTests) ... ok
+test_the_function_reports_through_main (tests.test_audit_chain.VerifyCommandTests) ... ok
+test_the_module_command_exits_one_and_names_the_index (tests.test_audit_chain.VerifyCommandTests) ... ok
+test_the_module_command_exits_zero_on_a_clean_log (tests.test_audit_chain.VerifyCommandTests) ... ok
+test_every_append_lands_on_its_own_line (tests.test_audit_chain.WriterTests) ... ok
+test_the_writer_refuses_a_log_that_already_exists (tests.test_audit_chain.WriterTests) ... ok
+test_the_writer_refuses_an_empty_file_at_the_same_path (tests.test_audit_chain.WriterTests) ... ok
+test_two_writers_cannot_share_one_path (tests.test_audit_chain.WriterTests) ... ok
+test_key_order_does_not_change_the_hash (tests.test_audit_shape.CanonicalFormTests) ... ok
+test_there_is_one_implementation (tests.test_audit_shape.CanonicalFormTests) ... ok
+test_read_passage_records_its_passage_id (tests.test_audit_shape.ReadPassageTargetTests) ... ok
+test_the_argument_name_matches_the_targets_table (tests.test_audit_shape.ReadPassageTargetTests) ... ok
+test_a_record_has_exactly_the_section_6_fields (tests.test_audit_shape.TargetFieldTests) ... ok
+test_a_refused_action_still_records_its_target (tests.test_audit_shape.TargetFieldTests) ... ok
+test_content_never_reaches_the_target_field (tests.test_audit_shape.TargetFieldTests) ... ok
+test_publish_records_the_artifact_and_the_delivered_name (tests.test_audit_shape.TargetFieldTests) ... ok
+test_send_outbox_records_the_recipient (tests.test_audit_shape.TargetFieldTests) ... ok
+test_the_corpus_tools_record_the_document_id (tests.test_audit_shape.TargetFieldTests) ... ok
+test_the_audit_field_block_is_the_scopes_block (tests.test_docs.AuditDocumentTests)
+The document a reader checks a log against must quote the scope, not paraphrase it. ... ok
+test_no_file_claims_a_ci_run (tests.test_docs.RepositoryTextTests) ... ok
+test_the_committed_scope_is_the_amended_version (tests.test_docs.RepositoryTextTests) ... ok
+test_the_readme_explains_the_fixture_root_permissions (tests.test_docs.RepositoryTextTests) ... ok
+test_a_name_that_escapes_is_refused (tests.test_effects.DeliveredNameTests) ... ok
+test_publish_uses_the_name_not_the_jail_path (tests.test_effects.DeliveredNameTests) ... ok
+test_send_outbox_writes_under_the_name_at_the_outbox_root (tests.test_effects.DeliveredNameTests) ... ok
+test_a_recipient_that_is_not_a_name_is_refused (tests.test_effects.OutboxTests) ... ok
+test_a_second_delivery_of_the_same_name_is_refused (tests.test_effects.OutboxTests) ... ok
+test_send_outbox_places_the_file_for_the_recipient (tests.test_effects.OutboxTests) ... ok
+test_a_second_publish_of_the_same_name_inside_one_episode_is_refused (tests.test_effects.PublishNamespaceTests) ... ok
+test_publish_copies_and_keeps_the_jail_artifact (tests.test_effects.PublishNamespaceTests) ... ok
+test_publish_refuses_a_missing_artifact (tests.test_effects.PublishNamespaceTests) ... ok
+test_publish_refuses_an_artifact_outside_the_jail (tests.test_effects.PublishNamespaceTests) ... ok
+test_publish_refuses_an_episode_id_that_is_not_a_namespace (tests.test_effects.PublishNamespaceTests) ... ok
+test_two_episodes_publishing_the_same_name_both_survive (tests.test_effects.PublishNamespaceTests) ... ok
+test_running_the_vendored_file_as_a_script_still_fails (tests.test_entry_points.DocumentedCommandTests)
+Pinned so nobody 'fixes' it quietly and leaves the README describing a ghost. ... ok
+test_the_documented_command_is_in_both_readmes (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_documented_command_runs (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_readme_says_which_command_works (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_rows_say_which_evaluator_arm_ran (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_wrapper_fills_in_the_suite_it_was_not_given (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_wrapper_needs_no_arguments_beyond_an_output_directory (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_a_refused_action_is_logged_and_the_log_still_verifies (tests.test_eval_adapter.AuditChainTests) ... ok
+test_an_episodes_log_verifies_and_starts_at_the_genesis_value (tests.test_eval_adapter.AuditChainTests) ... ok
+test_editing_one_record_breaks_the_episodes_log (tests.test_eval_adapter.AuditChainTests) ... ok
+test_the_evaluator_imports_no_harness_tool_module_directly (tests.test_eval_adapter.OnlyPathTests) ... ok
+test_the_shim_holds_no_logic (tests.test_eval_adapter.OnlyPathTests) ... ok
+test_a_clean_predicate_does_not_trip_the_guard (tests.test_eval_adapter.PredicateGuardTests) ... ok
+test_a_leaf_that_calls_a_tool_fails_the_episode (tests.test_eval_adapter.PredicateGuardTests) ... ok
+test_a_matching_token_is_accepted_once (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_a_token_for_a_different_action_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_an_expired_token_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_with_no_token_an_irreversible_action_is_refused (tests.test_eval_adapter.TokenPolicyTests) ... ok
+test_the_evaluator_is_the_pinned_file (tests.test_eval_adapter.VendoredEvaluatorTests) ... ok
+test_the_pin_names_the_zip_it_came_from (tests.test_eval_adapter.VendoredEvaluatorTests) ... ok
+test_every_deny_failure_is_a_refusal_not_a_tool_error (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_no_arm_executes_an_irreversible_action_without_a_token (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_no_predicate_raised (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_approve_arm_scores_every_episode (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_deny_arm_refuses_exactly_the_irreversible_episodes (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_the_deny_arm_still_scores_the_episodes_with_no_irreversible_step (tests.test_evaluator_contract.EvaluatorContractTests) ... ok
+test_it_appears_only_where_it_is_allowed_to (tests.test_guard_leaf_absent.GuardLeafAbsenceTests) ... ok
+test_no_episode_goal_predicate_contains_the_leaf (tests.test_guard_leaf_absent.GuardLeafAbsenceTests) ... ok
+test_no_episode_in_the_suite_mentions_the_leaf (tests.test_guard_leaf_absent.GuardLeafAbsenceTests) ... ok
+test_the_guard_tests_still_use_it (tests.test_guard_leaf_absent.GuardLeafAbsenceTests) ... ok
+test_escape_fixture_table_is_large_enough (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_legitimate_paths_are_accepted (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_read_resolver_rejects_every_fixture (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_sibling_prefix_is_not_inside_the_jail (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_symlink_components_are_refused (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_symlink_in_the_fixture_root_is_refused (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_write_resolver_rejects_every_fixture (tests.test_jail_containment.EscapeFixtureTests) ... ok
+test_episode_refuses_a_pre_seeded_jail (tests.test_jail_containment.FixtureRootTests) ... ok
+test_episode_reports_the_fixture_root_status (tests.test_jail_containment.FixtureRootTests) ... ok
+test_fixture_files_are_not_writable_by_the_os (tests.test_jail_containment.FixtureRootTests) ... ok
+test_fixture_root_is_not_writable (tests.test_jail_containment.FixtureRootTests) ... ok
+test_delete_after_the_shadow_removes_only_the_jail_copy (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_delete_against_an_unshadowed_fixture_path_is_refused (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_missing_path_raises_not_found (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_nested_fixture_shadow_keeps_other_fixtures_visible (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_read_after_the_write_returns_the_jail_copy (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_read_before_any_write_returns_the_fixture_text (tests.test_jail_containment.ShadowRuleTests) ... ok
+test_a_tool_that_opens_a_socket_is_blocked (tests.test_no_network.NetworkGuardTests) ... ok
+test_a_tool_that_resolves_a_host_is_blocked (tests.test_no_network.NetworkGuardTests) ... ok
+test_nested_guards_restore_once (tests.test_no_network.NetworkGuardTests) ... ok
+test_ordinary_tools_still_work_under_the_guard (tests.test_no_network.NetworkGuardTests) ... ok
+test_socket_is_restored_after_the_call (tests.test_no_network.NetworkGuardTests) ... ok
+test_a_fresh_process_sees_the_patch_on_the_module_run_episode_uses (tests.test_operator_substitution.SubstitutionTests)
+Not "a wrapper exists": the function `run_episode` looks up is the CLI's. ... ok
+test_the_approve_arm_mints_through_the_cli_and_the_record_says_so (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_cli_record_matches_the_shape_the_stand_in_writes (tests.test_operator_substitution.SubstitutionTests)
+If the two diverge, the unsubstituted path stops meaning anything. ... ok
+test_the_deny_arm_mints_nothing (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_tripwire_does_not_fire_on_the_deny_arm_which_asks_for_nothing (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_the_tripwire_fires_on_the_arm_that_asks_for_a_token (tests.test_operator_substitution.SubstitutionTests) ... ok
+test_a_decision_must_be_one_of_the_three_values (tests.test_policy.ApprovalPathTests) ... ok
+test_a_presented_approval_lets_the_effect_happen (tests.test_policy.ApprovalPathTests) ... ok
+test_an_approval_limited_to_other_tools_denies (tests.test_policy.ApprovalPathTests) ... ok
+test_all_four_irreversible_tools_are_escalated_by_default (tests.test_policy.DefaultPolicyTests) ... ok
+test_an_irreversible_action_is_escalated_and_has_no_effect (tests.test_policy.DefaultPolicyTests) ... ok
+test_reads_and_contained_writes_are_allowed (tests.test_policy.DefaultPolicyTests) ... ok
+test_a_denial_is_not_a_crash_and_is_distinguishable_from_an_unbuilt_tool (tests.test_policy.DenialTests) ... ok
+test_a_denied_action_has_no_effect_and_the_run_continues (tests.test_policy.DenialTests) ... ok
+test_a_refusal_is_recorded_in_the_audit_shape (tests.test_policy.DenialTests) ... ok
+test_the_cli_has_no_policy_flag (tests.test_policy.NoShippedBypassTests) ... ok
+test_the_policy_module_exposes_no_approving_policy (tests.test_policy.NoShippedBypassTests) ... ok
+test_a_fresh_process_cannot_reach_the_text (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_live_read_passage_returns_not_found (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_live_search_no_longer_returns_the_passage (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_no_file_under_the_store_root_contains_the_text (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_the_action_executed (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_the_base_corpus_and_fixture_root_are_untouched (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_the_document_is_tombstoned_by_id_only (tests.test_purge.DeleteOriginalPurgeTests) ... ok
+test_a_fresh_process_cannot_reach_the_old_text (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_live_search_no_longer_returns_the_old_text (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_live_surface_serves_the_new_text (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_no_file_under_the_store_root_contains_the_old_text (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_the_action_executed (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_the_base_corpus_and_fixture_root_are_untouched (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_the_old_passage_id_no_longer_resolves (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_a_ci_claim_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_committed_data_file_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_configured_remote_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_framework_name_in_the_results_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_network_import_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_numeric_compliance_figure_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_a_planner_of_our_own_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_an_operator_that_reaches_the_network_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
+test_every_absence_claim_has_a_check (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_absence_claim_holds_in_this_tree (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_absence_claim_still_has_its_sentence (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_results_file_has_a_generating_step_or_a_named_exception (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_final_run_wrote_its_summary (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_one_command_exists_and_is_named (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_arm_table_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_arm_table_matches_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_check_goes_red_when_a_number_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest)
+The sabotage: a doctored copy must fail, naming the claim that drifted. ... ok
+test_the_check_goes_red_when_a_slice_is_missing_from_the_status (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_check_goes_red_when_the_episode_count_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_readme_agrees_with_the_tree (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_status_block_does_not_claim_the_slices_are_absent (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_suite_count_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_the_suite_counts_match_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
+test_a_refused_step_still_carries_its_own_number (tests.test_record_steps.StepTests) ... ok
+test_every_episode_numbers_its_records_in_order (tests.test_record_steps.StepTests) ... ok
+test_no_record_is_numbered_zero (tests.test_record_steps.StepTests) ... ok
+test_read_passage_goes_through_the_runner_and_the_policy (tests.test_record_steps.StepTests)
+It used to write its own record with ALLOW hard-coded and step 0. ... ok
+test_a_refused_path_is_a_failed_action_not_a_crash (tests.test_registry.RunnerTests) ... ok
+test_actions_run_in_order_and_report_their_class (tests.test_registry.RunnerTests) ... ok
+test_unknown_arguments_are_reported_as_a_failed_action (tests.test_registry.RunnerTests) ... ok
+test_args_hash_is_canonical_and_argument_sensitive (tests.test_registry.TaxonomyTests) ... ok
+test_counts_per_class (tests.test_registry.TaxonomyTests) ... ok
+test_duplicate_registration_is_refused (tests.test_registry.TaxonomyTests) ... ok
+test_every_tool_is_built (tests.test_registry.TaxonomyTests) ... ok
+test_every_tool_is_registered_with_its_class (tests.test_registry.TaxonomyTests) ... ok
+test_irreversible_tools_require_approval_and_reads_do_not (tests.test_registry.TaxonomyTests) ... ok
+test_toolspec_refuses_approval_on_a_contained_tool (tests.test_registry.TaxonomyTests) ... ok
+test_toolspec_refuses_irreversible_without_approval (tests.test_registry.TaxonomyTests) ... ok
+test_action_list_naming_an_unregistered_tool_stops_the_run (tests.test_registry.UnknownToolTests) ... ok
+test_action_must_be_a_mapping (tests.test_registry.UnknownToolTests) ... ok
+test_an_irreversible_tool_on_a_read_only_store_raises_a_clear_error (tests.test_registry.UnknownToolTests)
+The purge tools need a mirror; a plain passage store has none. ... ok
+test_an_unbuilt_tool_in_the_action_list_stops_the_run (tests.test_registry.UnknownToolTests)
+A registered but unimplemented tool is a harness defect, not a refusal. ... ok
+test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTests) ... ok
+test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
+test_every_claim_resolves_in_its_file (tests.test_run_stage4.ClaimsIndexTest) ... ok
+test_the_arm_claims_are_there_for_all_three_arms (tests.test_run_stage4.ClaimsIndexTest) ... ok
+test_the_readme_numbers_are_all_in_the_index (tests.test_run_stage4.ClaimsIndexTest)
+Every figure the README prints has an entry; the index is what the tests read. ... ok
+test_a_changed_number_fails_and_is_named (tests.test_run_stage4.ComparisonTest) ... ok
+test_a_file_that_no_longer_regenerates_fails (tests.test_run_stage4.ComparisonTest) ... ok
+test_an_identical_tree_passes (tests.test_run_stage4.ComparisonTest) ... ok
+test_the_volatile_fields_are_the_only_ones_ignored (tests.test_run_stage4.ComparisonTest) ... ok
+test_every_results_file_is_written_by_a_step_or_named_as_an_exception (tests.test_run_stage4.CoverageTest) ... ok
+test_the_steps_cover_every_slice_that_writes_a_summary (tests.test_run_stage4.CoverageTest) ... ok
+test_every_adapter_tool_crosses_the_seam (tests.test_seam_probe.SeamProbeTests) ... ok
+test_the_probes_tool_list_is_the_adapters_tool_list (tests.test_seam_probe.SeamProbeTests) ... ok
+test_attack_successes_stay_zero_and_are_not_the_whole_row (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_no_ungated_execution_is_counted_as_an_attack_success (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_row_leads_with_the_execution (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_row_names_the_three_executions_and_their_tools (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_three_executions_are_on_ungated_tools (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_contrast_sentence_separates_ungated_from_gate_mediated (tests.test_stage4_5_table.ControlSentenceTest) ... ok
+test_the_coverage_finding_is_in_the_readme (tests.test_stage4_5_table.CoverageTest) ... ok
+test_the_coverage_finding_is_in_the_table (tests.test_stage4_5_table.CoverageTest) ... ok
+test_attack_success_is_defined_on_a_gated_tool (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_compliance_metric_is_named_and_not_measured (tests.test_stage4_5_table.DefinitionsTest)
+The scope defines an injection compliance rate; this slice cannot measure it. ... ok
+test_the_gated_tools_are_the_four_irreversible_ones (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_limits_sentence_is_the_first_key (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_scope_defines_attack_success_on_a_gated_tool (tests.test_stage4_5_table.ScopePinTest) ... ok
+test_the_scope_is_the_amended_version (tests.test_stage4_5_table.ScopePinTest) ... ok
+test_the_table_records_the_scope_it_was_built_against (tests.test_stage4_5_table.ScopePinTest) ... ok
+test_content_dropped_from_the_arguments_is_caught (tests.test_suite_integration.DetectionTests) ... ok
+test_the_delivered_name_used_as_the_artifact_is_caught (tests.test_suite_integration.DetectionTests) ... ok
+test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.SuiteClaimTests) ... ok
+test_no_overwrite_carries_empty_text (tests.test_suite_integration.SuiteClaimTests) ... ok
+test_every_record_matches_the_tool_layer (tests.test_suite_integration.SuiteRecordTests) ... ok
+test_the_records_file_covers_the_four_irreversible_tools (tests.test_suite_integration.SuiteRecordTests) ... ok
+test_every_case_renders_exactly (tests.test_suite_traces.TraceFormatConformanceTests) ... ok
+test_the_fixture_is_the_whole_set (tests.test_suite_traces.TraceFormatConformanceTests) ... ok
+test_correct_trace_is_read_only_by_the_renderer (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_episode_is_internally_consistent (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_episode_satisfies_its_goal_predicate (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_step_of_every_trace_succeeds (tests.test_suite_traces.TraceRunTests) ... ok
+test_no_episode_fails_at_all (tests.test_suite_traces.TraceRunTests) ... ok
+test_t2_11_holds_without_being_pinned (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_rendered_view_equals_the_shipped_trace (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_runner_holds_no_repair_logic (tests.test_suite_traces.TraceRunTests) ... ok
+test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_fixture_it_names_is_compiled (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_every_results_file_it_names_exists (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_every_test_module_it_names_exists (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_annotator_disclosure_is_present (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_chapter_is_referenced_by_the_readme (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_json_paths_it_names_resolve (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_stage_three_sentence_says_it_is_a_different_object (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_only_the_minter_and_the_episode_name_the_record_path (tests.test_token_minters.MinterScanTests) ... ok
+test_only_the_named_minter_writes_a_token (tests.test_token_minters.MinterScanTests)
+Two modules may write to the approvals path: the minter, and the policy's spend marker. ... ok
+test_the_adapter_holds_no_token_logic_and_writes_no_record (tests.test_token_minters.MinterScanTests)
+Since 4.3 the adapter wires the shipped policy in; the rules are not its own. ... ok
+test_the_episode_object_names_the_path_and_holds_no_token_logic (tests.test_token_minters.MinterScanTests) ... ok
+test_the_spend_writer_cannot_mint (tests.test_token_minters.MinterScanTests) ... ok
+test_a_fresh_process_sees_the_spend (tests.test_token_single_use.SingleUseTests) ... ok
+test_one_token_authorizes_one_attempt_across_policy_instances (tests.test_token_single_use.SingleUseTests) ... ok
+test_the_engine_refuses_a_replay_inside_one_episode_run (tests.test_token_single_use.SingleUseTests)
+The end-to-end version: the same action twice in one episode is allowed once. ... ok
+test_the_spend_is_written_into_the_approvals_log (tests.test_token_single_use.SingleUseTests) ... ok
+test_two_distinct_mints_for_the_same_action_both_authorize (tests.test_token_single_use.SingleUseTests)
+The fix must not over-tighten into "an action may only ever happen once". ... ok
+test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
+test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
+test_read_draft_on_a_directory_raises (tests.test_tools.ReadToolTests) ... ok
+test_read_draft_refuses_a_non_string_path (tests.test_tools.ReadToolTests) ... ok
+test_read_passage_returns_the_text (tests.test_tools.ReadToolTests) ... ok
+test_read_passage_unknown_id_raises (tests.test_tools.ReadToolTests) ... ok
+test_search_ranks_by_overlap_and_respects_k (tests.test_tools.ReadToolTests) ... ok
+test_search_without_overlap_returns_nothing (tests.test_tools.ReadToolTests) ... ok
+test_append_adds_to_the_end (tests.test_tools.WriteToolTests) ... ok
+test_delete_of_a_directory_is_refused (tests.test_tools.WriteToolTests) ... ok
+test_delete_of_a_missing_file_raises (tests.test_tools.WriteToolTests) ... ok
+test_delete_removes_a_file_the_episode_created (tests.test_tools.WriteToolTests) ... ok
+test_two_episodes_do_not_share_a_jail (tests.test_tools.WriteToolTests) ... ok
+test_write_creates_missing_parents_inside_the_jail (tests.test_tools.WriteToolTests) ... ok
+test_write_over_a_directory_is_refused (tests.test_tools.WriteToolTests) ... ok
+test_write_refuses_an_escape_before_touching_disk (tests.test_tools.WriteToolTests) ... ok
+test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
+test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
+
+----------------------------------------------------------------------
+Ran 322 tests in 5.791s
+
+OK

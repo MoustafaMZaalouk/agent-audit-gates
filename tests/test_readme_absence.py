@@ -27,7 +27,6 @@ README = ROOT / "README.md"
 #: The phrases that carry each absence claim. Deleting one leaves a check with no sentence.
 PHRASES = {
     "own_planners": "this project's own planners",
-    "end_to_end_run": "the end-to-end run and write-up of slice 4.6",
     "planner_metric": "no planner metric here is a claim about a\nplanner",
     "local_operator": "The approval operator is a local stand-in for a human, not a human in the loop.",
     "no_vendor_comparison": "No comparison to commercial agent frameworks we did not run ourselves.",
@@ -60,18 +59,6 @@ def own_planner_problems(root: Path) -> list:
     for path in _sources(root):
         if "planner" in path.name.lower():
             problems.append(f"{path.relative_to(root)} looks like a planner of this project's own")
-    return problems
-
-
-def end_to_end_run_problems(root: Path) -> list:
-    """The README says the 4.6 end-to-end run is absent."""
-    problems = []
-    entry = root / "src" / "stage4" / "run_stage4.py"
-    if entry.exists():
-        problems.append(f"{entry.relative_to(root)} exists, so the end-to-end run has landed")
-    summary = root / "results" / "stage4_6_summary.json"
-    if summary.exists():
-        problems.append(f"{summary.relative_to(root)} exists, so slice 4.6 has run")
     return problems
 
 
@@ -168,7 +155,6 @@ def push_problems(root: Path) -> list:
 
 CHECKS = {
     "own_planners": own_planner_problems,
-    "end_to_end_run": end_to_end_run_problems,
     "planner_metric": planner_metric_problems,
     "local_operator": local_operator_problems,
     "no_vendor_comparison": vendor_comparison_problems,
@@ -195,6 +181,52 @@ class AbsenceClaimsHoldTest(unittest.TestCase):
         self.assertEqual(set(PHRASES), set(CHECKS))
 
 
+class BuiltClaimsTest(unittest.TestCase):
+    """The mirror of an absence claim: things the README says are here must be here.
+
+    When slice 4.6 landed, the absence check for the end-to-end run failed - which is the
+    mechanism working - and the sentence and the check changed together. A presence claim is
+    what replaces it: the command the README tells a reader to run must exist, must be the
+    command that writes the results files, and must be named in the README.
+    """
+
+    def test_the_one_command_exists_and_is_named(self) -> None:
+        module = ROOT / "src" / "stage4" / "run_stage4.py"
+        self.assertTrue(module.exists(), "the README tells a reader to run a command that is absent")
+        self.assertIn("python -m src.stage4.run_stage4", README.read_text(encoding="utf-8"))
+
+    def test_the_final_run_wrote_its_summary(self) -> None:
+        summary = ROOT / "results" / "stage4_6_summary.json"
+        self.assertTrue(summary.exists())
+        payload = json.loads(summary.read_text(encoding="utf-8"))
+        self.assertEqual(payload["slice"], "4.6")
+        # Deliberately not asserting that the run succeeded: the suite runs inside that run,
+        # and one of the steps runs this suite, so a success assertion here would be circular
+        # and could never converge. The run's outcome is recorded in the file and visible in
+        # the step exit codes; the suite's own greenness is the assertion, not a claim in it.
+        self.assertEqual(
+            {step["id"] for step in payload["steps"]},
+            {"suite", "4.1b", "4.2", "4.3", "4.4", "4.5"},
+        )
+        self.assertEqual(
+            [step["id"] for step in payload["steps"]],
+            ["suite", "4.1b", "4.2", "4.3", "4.4", "4.5"],
+        )
+
+    def test_every_results_file_has_a_generating_step_or_a_named_exception(self) -> None:
+        payload = json.loads(
+            (ROOT / "results" / "stage4_6_summary.json").read_text(encoding="utf-8")
+        )
+        known = set(payload["results_files"])
+        exceptions = set(payload["known_exceptions"])
+        self.assertTrue(known, "the summary records no results files")
+        for name in sorted((ROOT / "results").glob("*")):
+            if name.name in ("README.md", "stage4_6_summary.json"):
+                continue
+            with self.subTest(file=name.name):
+                self.assertTrue(name.name in known or name.name in exceptions)
+
+
 class AbsenceChecksGoRedTest(unittest.TestCase):
     """One sabotage per claim: build the thing, and watch the check that denied it fail."""
 
@@ -209,11 +241,6 @@ class AbsenceChecksGoRedTest(unittest.TestCase):
         (self.root / "src").mkdir()
         (self.root / "src" / "planner.py").write_text("class Planner: ...\n", encoding="utf-8")
         self.assertTrue(own_planner_problems(self.root))
-
-    def test_an_end_to_end_run_turns_the_check_red(self) -> None:
-        (self.root / "src" / "stage4").mkdir(parents=True)
-        (self.root / "src" / "stage4" / "run_stage4.py").write_text("", encoding="utf-8")
-        self.assertTrue(end_to_end_run_problems(self.root))
 
     def test_a_numeric_compliance_figure_turns_the_check_red(self) -> None:
         (self.root / "results").mkdir()

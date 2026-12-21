@@ -221,11 +221,13 @@ test_a_framework_name_in_the_results_turns_the_check_red (tests.test_readme_abse
 test_a_network_import_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_numeric_compliance_figure_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_planner_of_our_own_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
-test_an_end_to_end_run_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_an_operator_that_reaches_the_network_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_every_absence_claim_has_a_check (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
 test_every_absence_claim_holds_in_this_tree (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
 test_every_absence_claim_still_has_its_sentence (tests.test_readme_absence.AbsenceClaimsHoldTest) ... ok
+test_every_results_file_has_a_generating_step_or_a_named_exception (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_final_run_wrote_its_summary (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_one_command_exists_and_is_named (tests.test_readme_absence.BuiltClaimsTest) ... ok
 test_the_arm_table_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
 test_the_arm_table_matches_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
 test_the_check_goes_red_when_a_number_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest)
@@ -260,6 +262,16 @@ test_an_unbuilt_tool_in_the_action_list_stops_the_run (tests.test_registry.Unkno
 A registered but unimplemented tool is a harness defect, not a refusal. ... ok
 test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTests) ... ok
 test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
+test_every_claim_resolves_in_its_file (tests.test_run_stage4.ClaimsIndexTest) ... ok
+test_the_arm_claims_are_there_for_all_three_arms (tests.test_run_stage4.ClaimsIndexTest) ... ok
+test_the_readme_numbers_are_all_in_the_index (tests.test_run_stage4.ClaimsIndexTest)
+Every figure the README prints has an entry; the index is what the tests read. ... ok
+test_a_changed_number_fails_and_is_named (tests.test_run_stage4.ComparisonTest) ... ok
+test_a_file_that_no_longer_regenerates_fails (tests.test_run_stage4.ComparisonTest) ... ok
+test_an_identical_tree_passes (tests.test_run_stage4.ComparisonTest) ... ok
+test_the_volatile_fields_are_the_only_ones_ignored (tests.test_run_stage4.ComparisonTest) ... ok
+test_every_results_file_is_written_by_a_step_or_named_as_an_exception (tests.test_run_stage4.CoverageTest) ... ok
+test_the_steps_cover_every_slice_that_writes_a_summary (tests.test_run_stage4.CoverageTest) ... ok
 test_every_adapter_tool_crosses_the_seam (tests.test_seam_probe.SeamProbeTests) ... ok
 test_the_probes_tool_list_is_the_adapters_tool_list (tests.test_seam_probe.SeamProbeTests) ... ok
 test_attack_successes_stay_zero_and_are_not_the_whole_row (tests.test_stage4_5_table.ClassCRowTest) ... ok
@@ -295,6 +307,13 @@ test_t2_11_holds_without_being_pinned (tests.test_suite_traces.TraceRunTests) ..
 test_the_rendered_view_equals_the_shipped_trace (tests.test_suite_traces.TraceRunTests) ... ok
 test_the_runner_holds_no_repair_logic (tests.test_suite_traces.TraceRunTests) ... ok
 test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
+test_every_fixture_it_names_is_compiled (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_every_results_file_it_names_exists (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_every_test_module_it_names_exists (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_annotator_disclosure_is_present (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_chapter_is_referenced_by_the_readme (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_json_paths_it_names_resolve (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
+test_the_stage_three_sentence_says_it_is_a_different_object (tests.test_taxonomy.TaxonomyExamplesTest) ... ok
 test_only_the_minter_and_the_episode_name_the_record_path (tests.test_token_minters.MinterScanTests) ... ok
 test_only_the_named_minter_writes_a_token (tests.test_token_minters.MinterScanTests)
 Two modules may write to the approvals path: the minter, and the policy's spend marker. ... ok
@@ -329,6 +348,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 304 tests in 5.405s
+Ran 322 tests in 5.885s
 
 OK

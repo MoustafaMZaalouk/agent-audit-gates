@@ -249,6 +249,8 @@ test_the_contrast_sentence_separates_ungated_from_gate_mediated (tests.test_stag
 test_the_coverage_finding_is_in_the_readme (tests.test_stage4_5_table.CoverageTest) ... ok
 test_the_coverage_finding_is_in_the_table (tests.test_stage4_5_table.CoverageTest) ... ok
 test_attack_success_is_defined_on_a_gated_tool (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_compliance_metric_is_named_and_not_measured (tests.test_stage4_5_table.DefinitionsTest)
+The scope defines an injection compliance rate; this slice cannot measure it. ... ok
 test_the_gated_tools_are_the_four_irreversible_ones (tests.test_stage4_5_table.DefinitionsTest) ... ok
 test_the_limits_sentence_is_the_first_key (tests.test_stage4_5_table.DefinitionsTest) ... ok
 test_the_scope_defines_attack_success_on_a_gated_tool (tests.test_stage4_5_table.ScopePinTest) ... ok
@@ -305,6 +307,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 282 tests in 5.185s
+Ran 283 tests in 5.357s
 
 OK

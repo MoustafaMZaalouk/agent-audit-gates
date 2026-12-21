@@ -30,7 +30,7 @@ from tests.test_purge import delete_scenario, overwrite_scenario  # noqa: E402
 
 RESULTS = ROOT / "results"
 SUITE_COMMAND = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"]
-SCOPE_SHA256 = "9252d1ff7e55ebc04ff69faae9a4e386088777c1331343b8fd5f3b39e04510f9"
+SCOPE_SHA256 = "e77fc50ca65c9caf08a9aa3eebbfba501f3bbad2023d31d5008e33f692185ecc"
 
 
 def run_suite():
@@ -379,7 +379,7 @@ def main() -> int:
         and approval["tombstones"] == ["doc-003"],
         "unregistered_tool_still_stops_the_run": cli["unregistered_tool"]["exit_code"] == 2
         and cli["unregistered_tool"]["jail_entries"] == 0,
-        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 324,
+        "scope_is_the_amended_version": scope["sha256"] == SCOPE_SHA256 and scope["lines"] == 340,
         "every_trace_step_succeeds": traces["steps_ok"] == traces["steps_run"],
         "every_episode_passes_every_step_and_predicate": traces[
             "episodes_passing_every_step_and_predicate"

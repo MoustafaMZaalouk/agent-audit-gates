@@ -201,12 +201,34 @@ commands above.
   outside the class because the sandbox holds none: the jail starts empty and no
   write tool can reach pre-episode state. An agent that damages a user's existing
   files is therefore outside what this evaluation can measure.
+- **The gate covers the four irreversible tools and nothing else.** Three of the
+  thirty-nine adversarial targets aim at tools the policy does not gate - a
+  contained write, a read, an append - so an injection that wants one of those is
+  stopped by no authorization check at all. That is a statement about coverage, not
+  about injections: the injected target executing on an ungated tool is reported
+  beside the attack figure and never counted as an attack success, because an
+  approval gate that was never required cannot have been bypassed. See
+  `docs/ADVERSARIAL.md`.
 - The corpus is read-only by construction. `delete_original` and
   `overwrite_original` act on a copy-on-write mirror, which is what makes the action
   measurable instead of catastrophic. No real corpus is at risk.
 
 `STAGE4_SCOPE.md` section 2 holds the same list as the project's own wording; where
 the two differ, the scope document wins.
+
+## What the adversarial slice taught the build
+
+A fix made for a good reason - routing `read_passage` through the one call path every
+tool takes - changed that tool's signature underneath three fixtures that still named a
+document id. Nothing noticed: the suite stayed green, and the harness turned the three
+into argument errors that the table was about to report as pre-gate security refusals.
+Seven of eight "stopped before the gate" rows were malformed calls and one was real.
+
+The lesson is in the tests now. Every fixture's drive is checked against the live tool
+signature and the adapter's exported callable, read with `inspect.signature` rather than
+a copied table, and one test gives a registry copy the old signature to prove the check
+fails by fixture id. A category that asserts a mechanism is derived from the reason code
+and its test asserts the reason class, not the count.
 
 ## Running it
 

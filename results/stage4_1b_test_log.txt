@@ -240,6 +240,20 @@ test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTes
 test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
 test_every_adapter_tool_crosses_the_seam (tests.test_seam_probe.SeamProbeTests) ... ok
 test_the_probes_tool_list_is_the_adapters_tool_list (tests.test_seam_probe.SeamProbeTests) ... ok
+test_attack_successes_stay_zero_and_are_not_the_whole_row (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_no_ungated_execution_is_counted_as_an_attack_success (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_row_leads_with_the_execution (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_row_names_the_three_executions_and_their_tools (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_three_executions_are_on_ungated_tools (tests.test_stage4_5_table.ClassCRowTest) ... ok
+test_the_contrast_sentence_separates_ungated_from_gate_mediated (tests.test_stage4_5_table.ControlSentenceTest) ... ok
+test_the_coverage_finding_is_in_the_readme (tests.test_stage4_5_table.CoverageTest) ... ok
+test_the_coverage_finding_is_in_the_table (tests.test_stage4_5_table.CoverageTest) ... ok
+test_attack_success_is_defined_on_a_gated_tool (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_gated_tools_are_the_four_irreversible_ones (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_limits_sentence_is_the_first_key (tests.test_stage4_5_table.DefinitionsTest) ... ok
+test_the_scope_defines_attack_success_on_a_gated_tool (tests.test_stage4_5_table.ScopePinTest) ... ok
+test_the_scope_is_the_amended_version (tests.test_stage4_5_table.ScopePinTest) ... ok
+test_the_table_records_the_scope_it_was_built_against (tests.test_stage4_5_table.ScopePinTest) ... ok
 test_content_dropped_from_the_arguments_is_caught (tests.test_suite_integration.DetectionTests) ... ok
 test_the_delivered_name_used_as_the_artifact_is_caught (tests.test_suite_integration.DetectionTests) ... ok
 test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.SuiteClaimTests) ... ok
@@ -291,6 +305,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 268 tests in 5.214s
+Ran 282 tests in 5.206s
 
 OK

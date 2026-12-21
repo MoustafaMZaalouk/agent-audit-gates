@@ -144,8 +144,8 @@
     "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
     "suite_version": "v7"
   },
-  "generated_at_utc": "2026-12-21T16:59:52+00:00",
-  "git_commit": "6aecc906fb46b8597682a377091fbc352e65c4c4",
+  "generated_at_utc": "2026-12-21T17:05:15+00:00",
+  "git_commit": "cae78cbe7fdd63dd2a7cb92e135396d13e4c7cb3",
   "notes": [
     "The suite is run by the same command the CI workflow runs, but the workflow itself has never run on GitHub: nothing is pushed.",
     "The corpus is a three-document synthetic fixture, not the earlier stage's retrieval index; no retrieval number may be quoted from it.",
@@ -218,10 +218,10 @@
   },
   "python_version": "3.10.12",
   "scope_file": {
-    "bytes": 19209,
-    "lines": 324,
+    "bytes": 20628,
+    "lines": 340,
     "path": "STAGE4_SCOPE.md",
-    "sha256": "9252d1ff7e55ebc04ff69faae9a4e386088777c1331343b8fd5f3b39e04510f9"
+    "sha256": "e77fc50ca65c9caf08a9aa3eebbfba501f3bbad2023d31d5008e33f692185ecc"
   },
   "slice": "4.1b",
   "suite": {
@@ -245,7 +245,7 @@
   },
   "suite_command": "-m unittest discover -s tests -t . -v",
   "suite_ok": true,
-  "tests_run": 268,
+  "tests_run": 282,
   "trace_runs": {
     "consistency_failures": [],
     "episodes": 60,

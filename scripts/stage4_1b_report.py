@@ -401,8 +401,11 @@ def main() -> int:
         == 24,
         "approval_engine_note_is_present": bool(evaluation["notes"].get("approval_engine")),
         "the_measurement_ran_through_the_cli_operator": bool(evaluation.get("driver")),
-        "the_three_arms_ran_and_all_their_logs_verified_under_their_seals": arms["exit_code"] == 0
-        and arms["acceptance_all_met"] is True
+        # Two keys, because one key saying both is how a broken seal gets reported as a
+        # broken arm and a broken arm as a broken seal.
+        "the_three_arms_acceptance_passed": arms["exit_code"] == 0
+        and arms["acceptance_all_met"] is True,
+        "every_arm_run_verified_under_its_seal": bool(arms["by_arm"])
         and all(
             data["runs_with_a_verified_seal"] == data["episodes"] for data in arms["by_arm"].values()
         ),

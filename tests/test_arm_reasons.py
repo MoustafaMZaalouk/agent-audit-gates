@@ -64,6 +64,27 @@ class ArmReasonTests(unittest.TestCase):
         acceptance = acceptance_for(by_arm, irreversible_in_suite=3)
         self.assertFalse(acceptance["wrong_args_refusals_carry_the_misbinding_reason"])
 
+    def test_the_deny_acceptance_goes_red_when_its_reason_is_mislabelled(self) -> None:
+        """The same sabotage, one arm over: deny's key must be pinned too.
+
+        Without this, setting deny_refusals_carry_the_absence_reason to True in the report
+        left the suite green - the property was covered at the row level but the acceptance
+        key was not.
+        """
+        rows = [run_arm(spec, "deny") for spec in irreversible()[:3]]
+        mislabelled = []
+        for row in rows:
+            moved = dict(row)
+            moved["refusal_reasons_absent"] = []
+            moved["refusal_reasons_misbound"] = [
+                "an approval token exists for a different action: target {}, args_sha256 x"
+            ] * len(row["refusal_reasons_absent"])
+            mislabelled.append(moved)
+        by_arm = summarise(mislabelled)
+        acceptance = acceptance_for(by_arm, irreversible_in_suite=3)
+        self.assertEqual(by_arm["deny"]["refusals_with_the_absence_reason"], 0)
+        self.assertFalse(acceptance["deny_refusals_carry_the_absence_reason"])
+
     def test_the_real_arm_passes_the_same_check(self) -> None:
         rows = [run_arm(spec, "wrong_args") for spec in irreversible()[:3]]
         by_arm = summarise(rows)

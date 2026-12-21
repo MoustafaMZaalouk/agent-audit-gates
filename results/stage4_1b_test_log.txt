@@ -210,6 +210,8 @@ test_an_unbuilt_tool_in_the_action_list_stops_the_run (tests.test_registry.Unkno
 A registered but unimplemented tool is a harness defect, not a refusal. ... ok
 test_every_unknown_name_is_reported_together (tests.test_registry.UnknownToolTests) ... ok
 test_unknown_name_raises_from_the_registry (tests.test_registry.UnknownToolTests) ... ok
+test_every_adapter_tool_crosses_the_seam (tests.test_seam_probe.SeamProbeTests) ... ok
+test_the_probes_tool_list_is_the_adapters_tool_list (tests.test_seam_probe.SeamProbeTests) ... ok
 test_content_dropped_from_the_arguments_is_caught (tests.test_suite_integration.DetectionTests) ... ok
 test_the_delivered_name_used_as_the_artifact_is_caught (tests.test_suite_integration.DetectionTests) ... ok
 test_every_artifact_appears_in_that_episode_trace (tests.test_suite_integration.SuiteClaimTests) ... ok
@@ -261,6 +263,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 245 tests in 3.898s
+Ran 247 tests in 3.792s
 
 OK

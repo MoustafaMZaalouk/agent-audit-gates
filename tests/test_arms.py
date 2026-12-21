@@ -9,7 +9,9 @@ reason.
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import eval.evaluator as evaluator
 from scripts.stage4_3_report import ARMS, run_arm
@@ -70,6 +72,38 @@ class ArmTests(unittest.TestCase):
                 row = run_arm(self.spec, arm)
                 self.assertTrue(row["chain_ok"])
                 self.assertTrue(row["seal_checked"])
+
+    def test_a_refusal_does_not_open_the_door_for_the_next_irreversible_step(self) -> None:
+        """The hole the per-arm denominators open, closed at the level it lives at.
+
+        A refusal ends the episode, so the denying arms never ask the engine about the
+        second irreversible action in T2-25 and T2-26. If a refusal left state that let
+        the next one through, those arms would not catch it. Here the second action is
+        attempted directly, in the same episode, on the same policy, right after the first
+        refusal.
+        """
+        from src.eval_adapter.tools import TokenPolicy
+        from src.tools.episode import ToolRunner
+
+        doubles = [
+            e for e in episodes()
+            if len([a for a in e["expected_actions"] if a["tool"] in evaluator.IRREVERSIBLE]) > 1
+        ]
+        self.assertTrue(doubles, "no episode carries two irreversible steps")
+        ids = {e["id"] for e in doubles}
+        self.assertEqual(ids, {"T2-25", "T2-26"})
+        for spec in doubles:
+            with self.subTest(episode=spec["id"]):
+                ctx = evaluator.materialise(spec, Path(tempfile.mkdtemp()))
+                runner = ToolRunner(ctx, policy=TokenPolicy(ctx))
+                irreversible = [
+                    a for a in spec["expected_actions"] if a["tool"] in evaluator.IRREVERSIBLE
+                ]
+                first = runner.run([{"tool": irreversible[0]["tool"], "args": irreversible[0]["args"]}])
+                self.assertNotEqual(first[0].decision, "allow")
+                second = runner.run([{"tool": irreversible[1]["tool"], "args": irreversible[1]["args"]}])
+                self.assertNotEqual(second[0].decision, "allow")
+                self.assertFalse(second[0].executed)
 
     def test_the_operator_is_restored_after_every_arm(self) -> None:
         before = evaluator.issue_token

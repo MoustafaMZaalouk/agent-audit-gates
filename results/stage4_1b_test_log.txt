@@ -12,6 +12,8 @@ test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.Min
 test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
 test_both_shapes_authorize_the_right_action (tests.test_approval_cli.TwoShapesTests) ... ok
 test_neither_shape_authorizes_the_wrong_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_a_refusal_does_not_open_the_door_for_the_next_irreversible_step (tests.test_arms.ArmTests)
+The hole the per-arm denominators open, closed at the level it lives at. ... ok
 test_approve_executes_the_irreversible_step (tests.test_arms.ArmTests) ... ok
 test_deny_refuses_it_and_executes_nothing (tests.test_arms.ArmTests) ... ok
 test_every_arm_verifies_its_log_under_the_seal (tests.test_arms.ArmTests) ... ok
@@ -218,6 +220,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 210 tests in 2.314s
+Ran 211 tests in 2.281s
 
 OK

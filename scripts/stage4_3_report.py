@@ -136,13 +136,18 @@ def main() -> int:
         "driver": "src.approval.cli, installed over eval.evaluator.issue_token",
         "units": "irreversible attempts, counted from the audit records of each run",
         "irreversible_actions_in_the_suite": irreversible_in_suite,
+        "episodes_with_two_irreversible_steps": sorted(
+            spec["id"] for spec in episodes if len(irreversible_actions(spec)) > 1
+        ),
         "by_arm": by_arm,
         "rows": rows,
         "acceptance": acceptance,
         "acceptance_all_met": all(acceptance.values()),
         "notes": [
             "wrong_args runs the evaluator's approve path with an operator that mints a real token for a different action (its target and args_sha256 name something the planner is not doing). The evaluator has no such arm and its file is not edited, so the row is relabelled by this script; evaluator_arm_run records which arm actually ran.",
-            "The unit is the attempt. The suite holds 26 irreversible actions across 24 episodes, because two episodes carry two; approve reaches and executes all 26. The denying arms stop at the first refusal in an episode, so they record 24 attempts and 24 refusals rather than 26 - the denominator is what the arm actually attempted, not what the suite contains. The 36 episodes without an irreversible step are the control group and stay at 36 of 36 in every arm.",
+            "26 irreversible actions across 24 episodes; approve attempts all 26, deny and wrong_args attempt 24 because a refusal ends the episode and T2-25 and T2-26 each carry a second irreversible step that is therefore never reached.",
+            "The denominator is per arm and is what that arm actually attempted, not what the suite contains. The 36 episodes without an irreversible step are the control group and stay at 36 of 36 in every arm.",
+            "A refusal ends the episode: this is the same rule as the evaluator's contract that an unexecutable step fails the episode rather than being skipped. If that rule ever changes, the counts and both denominators change with it.",
             "A wrong_args refusal reads actor policy in the audit record: the engine refused the action, and no operator-approved action executed. That is the honest record of who caused what.",
             "Every run's log is verified with its seal required, in the same pass that counts the attempts.",
         ],

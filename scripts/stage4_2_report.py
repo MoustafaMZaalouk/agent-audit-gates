@@ -148,7 +148,8 @@ def vendored_evaluator() -> dict:
     actual = hashlib.sha256((ROOT / "eval" / "evaluator.py").read_bytes()).hexdigest()
     return {
         "vendored_from": record["vendored_from"],
-        "source_zip_sha256": record["source_zip_sha256"],
+        "evaluator_source_zip_sha256": record["evaluator_source_zip_sha256"],
+        "evaluator_source_zip": record["evaluator_source_zip"],
         "recorded_sha256": record["sha256"],
         "actual_sha256": actual,
         "unchanged": actual == record["sha256"],

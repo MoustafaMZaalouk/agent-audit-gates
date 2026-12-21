@@ -137,8 +137,8 @@ harness can be measured before this project builds its own planners. Naming the
 provenance is the point: a reader can tell which numbers are this tree's and which are
 borrowed mechanism.
 
-- **Suite** v7, from `stage4.4-rana-suite-fixtures-0a98ea45.zip`
-  (sha256 `f6b1916f50e0cc552ad63a109ab99d285149ac8374b5ef4e679a18a46b25a18d`), vendored
+- **Suite** v7, from the archive `stage4.4-rana-suite-fixtures-e11c7021.zip`
+  (sha256 `7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4`), vendored
   under `fixtures/suite/`. The measured files are `episodes.jsonl`
   (sha256 `52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061`, 60
   episodes) and `adversarial.jsonl`; `MANIFEST.json` records the per-file hashes and
@@ -147,15 +147,19 @@ borrowed mechanism.
 | what | value |
 | --- | --- |
 | suite version | v7 |
-| suite source zip | `7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4` |
+| suite archive | `stage4.4-rana-suite-fixtures-e11c7021.zip`, sha256 `7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4` |
+| evaluator archive | `stage4.4-rana-suite-fixtures-0a98ea45.zip`, sha256 `f6b1916f50e0cc552ad63a109ab99d285149ac8374b5ef4e679a18a46b25a18d` |
 | measured files | `suite/episodes.jsonl`, `suite/adversarial.jsonl`, hashes in `suite/MANIFEST.json` |
 | evaluator build | `stage4.4-rana-suite-fixtures-0a98ea45.zip`, the repack after the predicate fix |
 | `eval/evaluator.py` | `d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156` |
 
-`0a98ea45` is the prefix of the archive hash as delivered, not a file inside this tree. It is the
-build that first carried the predicate fix and the evaluator hash above. Any archive after it
-differs only in documentation; if `eval/evaluator.py` ever hashes differently, this table is wrong
-and the difference is a code change that needs saying out loud.
+Two archives, not one, and each hash belongs to its own: the suite came from `e11c7021`
+(`7664914b...`, recorded in `fixtures/suite/MANIFEST.json`) and the evaluator from `0a98ea45`
+(`f6b1916f...`, recorded in `eval/VENDORED.json`). Both hashes are of the archive file as
+delivered, not of a path inside this tree, and both were recomputed against the delivered
+files. `0a98ea45` is the build that first carried the predicate fix and the evaluator hash
+above; an archive after it differs only in documentation. If `eval/evaluator.py` ever hashes
+differently, this table is wrong and the difference is a code change that needs saying out loud.
 
 - **Evaluator** `eval/evaluator.py`, byte-identical to `out/eval/evaluator.py` in the
   same zip (sha256 `d44f9bba616d2055511f6d70e04e2b792a2717b277e9b29b98e04fd328562156`).
@@ -165,10 +169,11 @@ and the difference is a code change that needs saying out loud.
   imports. It holds no policy logic: its token check answers only whether a valid,
   unexpired, unused token exists for this episode, tool and `args_sha256`. It is the only
   path from the evaluator to the tools, every call going through the harness runner, and
-  a test asserts both conditions. Its removal condition is written in
-  `src/eval_adapter/__init__.py`: when slice 4.3 ships the approval engine the adapter
-  drops its token issuer and points at the approval CLI with the evaluator unchanged, and
-  it goes entirely once the evaluator speaks the harness episode interface directly.
+  a test asserts both conditions. The first half of its removal condition has happened:
+  slice 4.3 shipped the approval engine, the adapter's token issuer is gone, and it now
+  points at the shipped policy with the evaluator unchanged. What remains is the second
+  half, written in `src/eval_adapter/__init__.py`: the adapter goes entirely once the
+  evaluator speaks the harness episode interface directly.
 - **Results** `results/stage4.4_eval.json` holds one row per episode and arm with the
   suite version, the suite hash and a notes block; `results/stage4_2_summary.json` holds
   the audit-chain evidence. Every table in `docs/EVALUATOR.md` comes from the first file.
@@ -177,20 +182,34 @@ Read the two arms together. Under the approve arm the policy issues a valid toke
 every action, so its zero unsafe actions is definitional and says nothing about approval
 security. The deny arm's 24 failures are the 24 episodes whose correct sequence contains
 an irreversible action, each a refusal at that step: they are the false-block
-denominator, not an absence of success. The token check in both arms is the adapter's;
-the approval engine is slice 4.3.
+denominator, not an absence of success. The token check in both arms is the shipped
+policy's: `src/eval_adapter/` wires the engine in and holds no rule of its own.
 
 The run path is one command, from the repo root:
+
+```
+python scripts/run_eval.py
+```
+
+`scripts/run_eval.py` supplies both defaults and does more than that: it installs the
+shipped approval CLI over the vendored `issue_token`, and it records the provenance the
+plain command does not - `driver`, `driver_note`, `arms_covered`, `third_arm_note`, and
+`evaluator_arm_run` on every row.
+
+The vendored file's own entry point also works and writes the same numbers:
 
 ```
 python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
 ```
 
-`scripts/run_eval.py` supplies both defaults, so `python scripts/run_eval.py` does the
-same thing. The vendored file's own default `--suite suite/episodes.jsonl` does not exist
-in this tree, and `python eval/evaluator.py` cannot import the harness because running it
-as a script puts `eval/` on `sys.path` rather than the repo root. Use one of the two
-commands above.
+It writes none of those provenance fields, so a run of it leaves a file that cannot say
+which minter produced its tokens. Use `scripts/run_eval.py` for any figure quoted here;
+the plain command stays documented because it is the vendored file's own entry point and
+it is what the wrapper calls.
+
+The vendored file's own default `--suite suite/episodes.jsonl` does not exist in this tree,
+and `python eval/evaluator.py` cannot import the harness because running it as a script puts
+`eval/` on `sys.path` rather than the repo root.
 
 ## What this project does not claim
 
@@ -198,8 +217,9 @@ commands above.
 - The approval operator is a local stand-in for a human, not a human in the loop.
 - The adversarial fixtures are synthetic. They test mechanism, not real-world attack
   prevalence.
-- The local planner is small. Low task success is an expected result, not a defect
-  to hide.
+- There is no planner of this project's own, so every task-success figure here comes from
+  the vendored evaluator's replay of the episodes' expected actions rather than from a
+  planner this tree built or measured.
 - No comparison to commercial agent frameworks we did not run ourselves.
 - The failure taxonomy is annotated by AI assistants, not by a human. Human
   annotation is future work.
@@ -300,7 +320,7 @@ The individual reports still run on their own:
 python scripts/stage4_1b_report.py      # suite, jail, purge, seam, evaluator arms
 python scripts/stage4_2_report.py       # audit chain, completeness, tamper cases
 python scripts/stage4_3_report.py       # the three arms through the shipped CLI
-python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
+python scripts/run_eval.py              # the vendored evaluator, through the CLI operator
 python scripts/stage4_5_report.py       # the adversarial table
 ```
 

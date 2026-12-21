@@ -18,6 +18,7 @@ from pathlib import Path
 from tests.support import REPO_ROOT
 
 DOCUMENTED = "python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results"
+WRAPPER = "python scripts/run_eval.py"
 ENV = {**os.environ, "PYTHONPATH": str(REPO_ROOT)}
 
 
@@ -28,10 +29,25 @@ def run(args: list, cwd: Path = REPO_ROOT) -> subprocess.CompletedProcess:
 
 
 class DocumentedCommandTests(unittest.TestCase):
-    def test_the_documented_command_is_in_both_readmes(self) -> None:
+    def test_the_wrapper_is_the_command_both_readmes_tell_a_reader_to_run(self) -> None:
+        """The two entry points are not equivalent, so the READMEs must not say they are.
+
+        The wrapper records which minter produced every token; the plain command writes the
+        same numbers without that record. Both work, and only one of them leaves evidence.
+        """
         for name in ("README.md", "results/README.md"):
             with self.subTest(file=name):
-                self.assertIn(DOCUMENTED, (REPO_ROOT / name).read_text(encoding="utf-8"))
+                text = (REPO_ROOT / name).read_text(encoding="utf-8")
+                self.assertIn(WRAPPER, text)
+                self.assertIn(DOCUMENTED, text, "the vendored entry point must still be documented")
+                self.assertIn("provenance", text.lower())
+
+    def test_the_committed_results_file_carries_the_provenance(self) -> None:
+        payload = json.loads(
+            (REPO_ROOT / "results" / "stage4.4_eval.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue({"driver", "driver_note", "arms_covered", "third_arm_note"} <= set(payload))
+        self.assertTrue(all(row.get("evaluator_arm_run") == row["arm"] for row in payload["rows"]))
 
     def test_the_documented_command_runs(self) -> None:
         out = Path(tempfile.mkdtemp()) / "out"

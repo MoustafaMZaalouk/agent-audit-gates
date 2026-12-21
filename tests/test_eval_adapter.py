@@ -71,7 +71,7 @@ class VendoredEvaluatorTests(unittest.TestCase):
 
     def test_the_pin_names_the_zip_it_came_from(self) -> None:
         record = json.loads((REPO_ROOT / "eval" / "VENDORED.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(record["source_zip_sha256"]), 64)
+        self.assertEqual(len(record["evaluator_source_zip_sha256"]), 64)
         self.assertTrue(record["vendored_from"].endswith(".zip"))
 
 

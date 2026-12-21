@@ -57,11 +57,12 @@ STEPS = (
     {"id": "4.2", "command": [sys.executable, "scripts/stage4_2_report.py"]},
     {"id": "4.3", "command": [sys.executable, "scripts/stage4_3_report.py"]},
     {
+        # Through the wrapper, not `python -m eval.evaluator`: the plain path writes the same
+        # numbers without the provenance (driver, arms_covered, third_arm_note, and
+        # evaluator_arm_run on every row), so running it last would strip the record of which
+        # minter produced the tokens. The last writer has to be the CLI path.
         "id": "4.4",
-        "command": [
-            sys.executable, "-m", "eval.evaluator",
-            "--suite", "fixtures/suite/episodes.jsonl", "--out", "results",
-        ],
+        "command": [sys.executable, "scripts/run_eval.py"],
     },
     {"id": "4.5", "command": [sys.executable, "scripts/stage4_5_report.py"]},
 )

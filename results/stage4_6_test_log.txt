@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -m unittest discover -s tests -t . -v
-exit 0 in 6.123s
+exit 0 in 6.326s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -134,11 +134,13 @@ test_publish_refuses_an_episode_id_that_is_not_a_namespace (tests.test_effects.P
 test_two_episodes_publishing_the_same_name_both_survive (tests.test_effects.PublishNamespaceTests) ... ok
 test_running_the_vendored_file_as_a_script_still_fails (tests.test_entry_points.DocumentedCommandTests)
 Pinned so nobody 'fixes' it quietly and leaves the README describing a ghost. ... ok
-test_the_documented_command_is_in_both_readmes (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_committed_results_file_carries_the_provenance (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_documented_command_runs (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_readme_says_which_command_works (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_rows_say_which_evaluator_arm_ran (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_wrapper_fills_in_the_suite_it_was_not_given (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_wrapper_is_the_command_both_readmes_tell_a_reader_to_run (tests.test_entry_points.DocumentedCommandTests)
+The two entry points are not equivalent, so the READMEs must not say they are. ... ok
 test_the_wrapper_needs_no_arguments_beyond_an_output_directory (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_a_refused_action_is_logged_and_the_log_still_verifies (tests.test_eval_adapter.AuditChainTests) ... ok
 test_an_episodes_log_verifies_and_starts_at_the_genesis_value (tests.test_eval_adapter.AuditChainTests) ... ok
@@ -276,6 +278,8 @@ test_an_identical_tree_passes (tests.test_run_stage4.ComparisonTest) ... ok
 test_the_volatile_fields_are_the_only_ones_ignored (tests.test_run_stage4.ComparisonTest) ... ok
 test_every_results_file_is_written_by_a_step_or_named_as_an_exception (tests.test_run_stage4.CoverageTest) ... ok
 test_the_steps_cover_every_slice_that_writes_a_summary (tests.test_run_stage4.CoverageTest) ... ok
+test_the_committed_results_file_records_its_driver (tests.test_run_stage4.ProvenanceTest) ... ok
+test_the_pipeline_runs_the_cli_path_last (tests.test_run_stage4.ProvenanceTest) ... ok
 test_every_adapter_tool_crosses_the_seam (tests.test_seam_probe.SeamProbeTests) ... ok
 test_the_probes_tool_list_is_the_adapters_tool_list (tests.test_seam_probe.SeamProbeTests) ... ok
 test_attack_successes_stay_zero_and_are_not_the_whole_row (tests.test_stage4_5_table.ClassCRowTest) ... ok
@@ -352,6 +356,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 322 tests in 6.021s
+Ran 325 tests in 6.223s
 
 OK

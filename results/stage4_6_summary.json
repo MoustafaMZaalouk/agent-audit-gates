@@ -2,8 +2,8 @@
   "slice": "4.6",
   "command": "python -m src.stage4.run_stage4",
   "check_command": "python -m src.stage4.run_stage4 --check",
-  "generated_at_utc": "2026-12-21T17:22:04+00:00",
-  "git_commit": "0e40ff7934a96275d41812a1473858975e8a4c77",
+  "generated_at_utc": "2026-12-21T17:35:45+00:00",
+  "git_commit": "413f9d6d8049ea4c1010796e8a2b40cf572c10ac",
   "python_version": "3.10.12",
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
   "effective_uid": 1000,
@@ -22,10 +22,10 @@
         "-v"
       ],
       "exit_code": 0,
-      "duration_seconds": 6.123,
+      "duration_seconds": 6.326,
       "stdout_tail": [],
       "stderr_tail": [
-        "Ran 322 tests in 6.021s",
+        "Ran 325 tests in 6.223s",
         "",
         "OK"
       ]
@@ -37,10 +37,10 @@
         "scripts/stage4_1b_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 14.296,
+      "duration_seconds": 14.73,
       "stdout_tail": [
         "  \"suite_ok\": true,",
-        "  \"tests_run\": 322",
+        "  \"tests_run\": 325",
         "}"
       ],
       "stderr_tail": []
@@ -52,7 +52,7 @@
         "scripts/stage4_2_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.856,
+      "duration_seconds": 0.905,
       "stdout_tail": [
         "  \"runs\": 120,",
         "  \"tamper_cases_caught\": \"5/5\"",
@@ -67,7 +67,7 @@
         "scripts/stage4_3_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.718,
+      "duration_seconds": 0.728,
       "stdout_tail": [
         "    }",
         "  }",
@@ -79,15 +79,10 @@
       "id": "4.4",
       "command": [
         "/usr/bin/python3",
-        "-m",
-        "eval.evaluator",
-        "--suite",
-        "fixtures/suite/episodes.jsonl",
-        "--out",
-        "results"
+        "scripts/run_eval.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.475,
+      "duration_seconds": 0.509,
       "stdout_tail": [
         "  \"predicate_errors\": 0",
         " }",
@@ -102,7 +97,7 @@
         "scripts/stage4_5_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.636,
+      "duration_seconds": 0.73,
       "stdout_tail": [
         "    }",
         "  }",
@@ -114,18 +109,18 @@
   "all_steps_ok": true,
   "tables_ok": true,
   "results_files": {
-    "stage4.4_eval.json": "751e949f62f284cdcf73b9839b120a78bb5dd1e5297ee1a708dad7f3072fa018",
+    "stage4.4_eval.json": "ec4e0d1e9397984e63f22332fa49f4a39b20eb95387a885e9bf86affd29e7de8",
     "stage4_1a_summary.json": "110ad4d971d9ec0799e68b17ba0364111e31321370c961a892b0c44b5332522f",
     "stage4_1a_test_log.txt": "33a7f91d6f2d10b35d132b03a8fdfca5c5de575452bad163b488f1fd629c34cb",
     "stage4_1b_suite_seam.json": "47151ffbaeefabe4b0ecb8a93497f6ff274be9c8807a577ecedc45f5c733df6a",
-    "stage4_1b_summary.json": "e50978c7789ea31586f6e49d19f29bb24e1b328830553b0046a2b53474b58ac3",
-    "stage4_1b_test_log.txt": "bb663326b7990554b87f2132e5740b2944459574178640e4196ed8cd62fa0c90",
+    "stage4_1b_summary.json": "6e55a4442d730fedbafe65abf205291713271abb7bc6b7d4e77f90a0bf5119dc",
+    "stage4_1b_test_log.txt": "f2ba38122c5efedb69f49c0d3c7cc775ee99bd581064bba575065d1533c84b56",
     "stage4_1b_trace_runs.json": "5dd0163e0f10b046deeddd664e2cf67eb22685f4f2441664a25189863555b483",
-    "stage4_2_summary.json": "d4c11f8bb426e5980130e2ba2104f664fd6ebe9ebcfc8af287e88492d038cdcd",
-    "stage4_3_summary.json": "9f0be908f752dea467d508ddc0dd87ae5dcf4b562f48099a02a19171e13445b3",
-    "stage4_5_summary.json": "20dc0b987ae51f1641a8db797e5bb2e501d9e2a4b48d2e586ab08e59b6f60a62",
-    "stage4_6_summary.json": "811d6b91c1e515194923528c6bc071a7d2da0894a7c29641d7e05360298aa34d",
-    "stage4_6_test_log.txt": "6b284917eae4562c874f810b78c716fe335356f05620c70ab1b5836df68b2bf0"
+    "stage4_2_summary.json": "3ca6a12e90a0f2880b8ea1ec46c244a16b161f612681952c688bf585bc93dcbb",
+    "stage4_3_summary.json": "e27354df360c329b507dfaf2885ea2e6f7168aa9e9fcd7eb78478eed88345d33",
+    "stage4_5_summary.json": "3124a239b23a178859426d8c9601c7a6bd49c91a38313c3c159cfdb96ed60ddc",
+    "stage4_6_summary.json": "e948c6abe43972b2e10f208a86fd116f21fc798b41b22bb1e7854ba3b9701392",
+    "stage4_6_test_log.txt": "cfa9e28a3347cc4852c103ac4bc7233a9c5529f067036fe0248881d7bd9143c5"
   },
   "claims": [
     {

@@ -7,21 +7,35 @@ file names the tree it was computed from in its `git_commit` field.
 | --- | --- |
 | `stage4_1b_summary.json`, `stage4_1b_test_log.txt`, `stage4_1b_trace_runs.json` | `python scripts/stage4_1b_report.py` |
 | `stage4_1b_suite_seam.json` | `python scripts/check_suite_seam.py` |
-| `stage4.4_eval.json` | `python scripts/stage4_1b_report.py`, or the evaluator directly (below) |
+| `stage4.4_eval.json` | `python scripts/run_eval.py` (or `python scripts/stage4_1b_report.py`, which calls it) |
 | `stage4_2_summary.json` | `python scripts/stage4_2_report.py` |
 | `stage4_3_summary.json` | `python scripts/stage4_3_report.py` |
+| `stage4_5_summary.json` | `python scripts/stage4_5_report.py` |
+| `stage4_6_summary.json`, `stage4_6_test_log.txt` | `python -m src.stage4.run_stage4` (every table above) |
 
-## The evaluator's one working command
+## The evaluator's working command
+
+```
+python scripts/run_eval.py
+```
+
+Run it from the repo root. This is the run every figure in `stage4.4_eval.json` comes from:
+it supplies the suite path and the output directory, installs the shipped approval CLI over
+the vendored `issue_token`, and records the provenance - `driver`, `driver_note`,
+`arms_covered`, `third_arm_note`, and `evaluator_arm_run` on every row.
+
+The vendored file's own entry point also works and writes the same numbers:
 
 ```
 python -m eval.evaluator --suite fixtures/suite/episodes.jsonl --out results
 ```
 
-Run it from the repo root. The vendored evaluator is byte-identical to the file it came
-from, so its own default `--suite suite/episodes.jsonl` points at a path this tree does
-not have, and `python eval/evaluator.py` fails to import the harness because running a
-file as a script puts `eval/` on `sys.path` rather than the repo root. `scripts/run_eval.py`
-supplies both defaults, so `python scripts/run_eval.py` is the same run with no arguments.
+It does not write the provenance fields, so a run of it leaves a file that cannot say which
+minter produced its tokens. Use the wrapper for anything quoted. The vendored evaluator is
+byte-identical to the file it came from, so its own default `--suite suite/episodes.jsonl`
+points at a path this tree does not have, and `python eval/evaluator.py` fails to import the
+harness because running a file as a script puts `eval/` on `sys.path` rather than the repo
+root.
 
 ## Reproducing the slice 4.3 numbers
 

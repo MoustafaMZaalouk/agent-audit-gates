@@ -88,6 +88,48 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(ids, {"suite", "4.1b", "4.2", "4.3", "4.4", "4.5"})
 
 
+class ProvenanceTest(unittest.TestCase):
+    """The last writer of the 4.4 results file must be the CLI path, not the plain one.
+
+    The plain `python -m eval.evaluator` command writes the same numbers without `driver`,
+    `arms_covered`, `third_arm_note` or `evaluator_arm_run` on the rows. A pipeline that ran
+    it last stripped the record of which minter produced every token, and both the committed
+    file and --check were consistent about the wrong thing. These two tests are the ones that
+    catch it: one on the committed file, one on the pipeline that writes it.
+    """
+
+    def test_the_committed_results_file_records_its_driver(self) -> None:
+        payload = json.loads(
+            (RESULTS / "stage4.4_eval.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue(
+            {"driver", "arms_covered", "third_arm_note"} <= set(payload),
+            "the committed 4.4 file cannot say which minter produced its tokens: "
+            f"it has {sorted(payload)}",
+        )
+        self.assertTrue(payload["driver"])
+        for row in payload["rows"]:
+            with self.subTest(episode=row.get("episode_id"), arm=row.get("arm")):
+                self.assertEqual(row.get("evaluator_arm_run"), row["arm"])
+
+    def test_the_pipeline_runs_the_cli_path_last(self) -> None:
+        from scripts.run_eval import DRIVER  # the wrapper's own record of what it installs
+
+        self.assertTrue(DRIVER)
+        evaluator_steps = [
+            step for step in STEPS if any("eval" in part for part in step["command"])
+        ]
+        self.assertTrue(evaluator_steps, "no step runs the evaluator at all")
+        for step in evaluator_steps:
+            with self.subTest(step=step["id"]):
+                self.assertIn(
+                    "scripts/run_eval.py", step["command"],
+                    "a step runs the evaluator without the CLI wrapper, so it writes the "
+                    "numbers without the provenance",
+                )
+                self.assertNotIn("-m", step["command"][1:2] + step["command"][2:3])
+
+
 class ComparisonTest(unittest.TestCase):
     def setUp(self) -> None:
         self._left = tempfile.TemporaryDirectory()

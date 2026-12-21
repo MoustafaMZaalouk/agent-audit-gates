@@ -18,8 +18,9 @@ What it may not do:
   `ToolRunner`, so the policy decides before the effect and the record is written;
   a test asserts that mechanically.
 
-Removal condition, recorded so it can be checked rather than argued about: when slice
-4.3 ships the real approval engine, this adapter drops its token issuer and points at
-the approval CLI, with `eval/evaluator.py` unchanged. The adapter then goes entirely
-when the evaluator speaks the harness episode interface directly. Until then it stays.
+Removal condition, recorded so it can be checked rather than argued about. The first half
+has happened: slice 4.3 shipped the real approval engine, this adapter's token issuer is
+gone, and it points at the shipped policy with `eval/evaluator.py` unchanged. What remains
+is the second half: the adapter goes entirely when the evaluator speaks the harness episode
+interface directly. Until then it stays, and it still holds no rule of its own.
 """

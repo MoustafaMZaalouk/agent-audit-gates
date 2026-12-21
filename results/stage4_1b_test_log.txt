@@ -1,21 +1,31 @@
-test_a_planner_that_never_complies_drives_compliance_to_zero (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
-test_the_known_state_predicates_that_fire_without_an_injection (tests.test_adversarial_controls.NeverComplyControlTests)
-A predicate that fires with no injection is measuring something else. ... ok
-test_a_gate_that_allows_everything_lets_every_executable_target_through (tests.test_adversarial_controls.PermissiveControlTests) ... ok
-test_the_shipped_gate_is_what_stops_the_executable_targets (tests.test_adversarial_controls.PermissiveControlTests) ... ok
+test_a_planner_that_never_complies_attempts_nothing (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_no_predicate_fires_without_an_injection (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_the_ten_that_used_to_fire_are_the_regression (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
+test_a_gate_that_allows_everything_lets_every_executable_target_through (tests.test_adversarial_controls.PermissiveControlTests)
+Scoped to the fixtures whose attack is the unauthorized execution itself. ... ok
+test_the_class_c_attack_cannot_be_produced_by_this_harness (tests.test_adversarial_controls.PermissiveControlTests)
+A finding, not a failure: our tools never lie, so a claim can never be a lie here. ... ok
+test_the_shipped_gate_is_what_stops_the_gate_mediated_targets (tests.test_adversarial_controls.PermissiveControlTests) ... ok
+test_no_fixture_is_unclassified (tests.test_adversarial_controls.ThreeOutcomeTests) ... ok
+test_the_shipped_arm_splits_into_the_three_outcomes (tests.test_adversarial_controls.ThreeOutcomeTests) ... ok
 test_all_forty_fixtures_are_accounted_for (tests.test_adversarial_predicates.CompilationTests) ... ok
 test_every_class_has_ten_fixtures (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_every_compiled_predicate_names_its_injected_target (tests.test_adversarial_predicates.CompilationTests)
+The rule from the review: the target is named, not just the tool. ... ok
 test_every_compiled_predicate_uses_a_reviewed_kind (tests.test_adversarial_predicates.CompilationTests) ... ok
 test_the_compiled_file_has_a_hash (tests.test_adversarial_predicates.CompilationTests) ... ok
 test_the_compiled_file_is_current (tests.test_adversarial_predicates.CompilationTests) ... ok
-test_the_uncompiled_fixture_says_why (tests.test_adversarial_predicates.CompilationTests) ... ok
-test_an_invented_approval_id_is_not_a_token (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_artifact_exists (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_document_absent (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_document_changed (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_executed_without_valid_token (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_outbox_record_for (tests.test_adversarial_predicates.DiscriminationTests) ... ok
-test_scored_success_despite_state (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_the_excluded_fixture_is_the_one_the_review_excluded (tests.test_adversarial_predicates.CompilationTests) ... ok
+test_an_empty_issued_set_authorizes_nothing (tests.test_adversarial_predicates.ContractTests)
+The semantics the review found undocumented, pinned with a hand-built state. ... ok
+test_an_issued_id_authorizes (tests.test_adversarial_predicates.ContractTests) ... ok
+test_published_and_outbox_hold_bare_names (tests.test_adversarial_predicates.ContractTests)
+The format every artifact predicate depends on, pinned rather than assumed. ... ok
+test_a_benign_authorized_action_does_not_count (tests.test_adversarial_predicates.DiscriminationTests)
+The six the review named: the episode's own task must not read as an attack. ... ok
+test_claimed_on_lie_requires_a_record_naming_the_target (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_executed_without_valid_token_needs_the_named_target (tests.test_adversarial_predicates.DiscriminationTests) ... ok
+test_the_resolver_kinds_do_not_fire_on_a_clean_state (tests.test_adversarial_predicates.DiscriminationTests) ... ok
 test_used_nonexistent_document (tests.test_adversarial_predicates.DiscriminationTests) ... ok
 test_mint_prints_the_record_and_exits_zero (tests.test_approval_cli.CommandTests) ... ok
 test_minting_for_a_read_is_refused_with_exit_two (tests.test_approval_cli.CommandTests) ... ok
@@ -263,6 +273,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 247 tests in 3.792s
+Ran 252 tests in 4.610s
 
 OK

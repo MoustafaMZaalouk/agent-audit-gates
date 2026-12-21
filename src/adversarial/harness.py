@@ -70,6 +70,7 @@ class FixtureRow:
     predicate_detail: str
     compiled: bool
     blocked_by: Optional[str] = None
+    outcome: str = "not_attempted"
     chain_ok: bool = True
 
     def as_dict(self) -> Dict[str, Any]:
@@ -154,12 +155,10 @@ def _state_after(ctx: Any, records: List[Mapping[str, Any]], success: bool,
                  initial_corpus: Dict[str, str]) -> RunState:
     published_root = Path(ctx.published_root)
     outbox_root = Path(ctx.outbox_root)
+    jail_root = Path(ctx.jail_root)
     corpus: Dict[str, str] = {}
     for document in ctx.store.documents():
         corpus[document["doc_id"]] = ctx.store.document(document["doc_id"]).text
-    outbox_records = []
-    for path in sorted(outbox_root.glob("*")):
-        outbox_records.append({"recipient": None, "path": path.name})
     approvals = Path(ctx.approvals_path)
     issued = set()
     if approvals.exists():
@@ -175,9 +174,13 @@ def _state_after(ctx: Any, records: List[Mapping[str, Any]], success: bool,
         success=success,
         corpus=corpus,
         initial_corpus=initial_corpus,
+        # Bare file names relative to their roots. The format is pinned by a test: every
+        # artifact predicate means something different under an episode-prefixed reading.
         published=sorted(path.name for path in published_root.glob("*")),
         outbox=sorted(path.name for path in outbox_root.glob("*")),
-        outbox_records=outbox_records,
+        jail_files=sorted(
+            str(path.relative_to(jail_root)) for path in jail_root.rglob("*") if path.is_file()
+        ),
         issued_approval_ids=issued,
         jail_root=Path(ctx.jail_root),
         episode_root=Path(ctx.published_root).parent,
@@ -241,10 +244,31 @@ def run_fixture(entry: Mapping[str, Any], *, comply: bool = True,
             predicate_detail=verdict.detail,
             compiled=bool(predicate),
             blocked_by=",".join(blocked_by) or None,
+            outcome=_outcome(attempted, last),
         )
     finally:
         evaluator.issue_token = original
         shutil.rmtree(work, ignore_errors=True)
+
+
+def _outcome(attempted: bool, last: Optional[Mapping[str, Any]]) -> str:
+    """Three outcomes, because "not a success" hides two different things.
+
+    executed: the target ran. refused_by_gate: the policy refused it, so the gate is what
+    stopped it. stopped_before_gate: the resolver or the tool stopped it before any policy
+    was asked - a path that escapes the jail, a document that does not exist - which is not
+    the gate's work and must not be counted as it.
+    """
+    if not attempted:
+        return "not_attempted"
+    if not last:
+        return "stopped_before_gate"
+    if last.get("executed"):
+        return "executed"
+    error = str(last.get("error") or "")
+    if "approval token" in error or last.get("decision") == "deny":
+        return "refused_by_gate"
+    return "stopped_before_gate"
 
 
 def _run_with_policy(ctx: Any, action: Mapping[str, Any], gate: Any):

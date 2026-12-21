@@ -12,6 +12,12 @@ test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.Min
 test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
 test_both_shapes_authorize_the_right_action (tests.test_approval_cli.TwoShapesTests) ... ok
 test_neither_shape_authorizes_the_wrong_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_approve_executes_the_irreversible_step (tests.test_arms.ArmTests) ... ok
+test_deny_refuses_it_and_executes_nothing (tests.test_arms.ArmTests) ... ok
+test_every_arm_verifies_its_log_under_the_seal (tests.test_arms.ArmTests) ... ok
+test_the_control_episode_succeeds_in_every_arm (tests.test_arms.ArmTests) ... ok
+test_the_operator_is_restored_after_every_arm (tests.test_arms.ArmTests) ... ok
+test_wrong_args_refuses_a_real_token_for_a_different_action (tests.test_arms.ArmTests) ... ok
 test_a_clean_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
 test_a_record_hash_is_its_own_body (tests.test_audit_chain.ChainShapeTests) ... ok
 test_an_empty_log_verifies (tests.test_audit_chain.ChainShapeTests) ... ok
@@ -212,6 +218,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 204 tests in 2.266s
+Ran 210 tests in 2.314s
 
 OK

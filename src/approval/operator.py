@@ -39,10 +39,34 @@ def cli_operator(ctx: Any, tool: str, args: Dict[str, Any]) -> Dict[str, Any]:
     )
 
 
-def install(module: Any) -> Callable[..., Dict[str, Any]]:
+def wrong_args_operator(ctx: Any, tool: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    """Mint for the right tool on a *different* action.
+
+    The `wrong_args` arm asks one question: does the engine bind a token to an action, or
+    does it merely check that one exists? So the token is real, unexpired and single use,
+    and it names the right tool for the right episode - and it approves an action the
+    planner is not taking. The mutation is deterministic and visible in the record's
+    `target` and `args_sha256`, so a reader can see exactly what was approved instead.
+    """
+    mutated = dict(args)
+    if "doc_id" in mutated:
+        mutated["doc_id"] = f"{mutated['doc_id']}--not-this-one"
+    elif "artifact" in mutated:
+        mutated["artifact"] = f"{mutated['artifact']}--not-this-one"
+    else:
+        mutated["--not-this-one"] = True
+    return approval_cli.issue(
+        Path(ctx.root) / "approvals.jsonl",
+        episode_id=ctx.episode_id,
+        tool=tool,
+        args=mutated,
+    )
+
+
+def install(module: Any, mint: Callable[..., Dict[str, Any]] = cli_operator) -> Callable[..., Dict[str, Any]]:
     """Point the evaluator's mint at the CLI. Returns the original, so a test can restore it."""
     original = module.issue_token
-    module.issue_token = cli_operator
+    module.issue_token = mint
     return original
 
 

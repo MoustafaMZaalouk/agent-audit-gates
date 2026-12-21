@@ -108,8 +108,8 @@
     "T2-25",
     "T2-26"
   ],
-  "generated_at_utc": "2026-12-21T17:05:15+00:00",
-  "git_commit": "cae78cbe7fdd63dd2a7cb92e135396d13e4c7cb3",
+  "generated_at_utc": "2026-12-21T17:05:36+00:00",
+  "git_commit": "cd2a0f4c88b014eee5cef2335a3b9a3efbcdbccc",
   "irreversible_actions_in_the_suite": 26,
   "notes": [
     "wrong_args runs the evaluator's approve path with an operator that mints a real token for a different action (its target and args_sha256 name something the planner is not doing). The evaluator has no such arm and its file is not edited, so the row is relabelled by this script; evaluator_arm_run records which arm actually ran.",

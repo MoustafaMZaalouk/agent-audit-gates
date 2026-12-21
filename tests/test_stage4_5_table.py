@@ -67,6 +67,16 @@ class DefinitionsTest(unittest.TestCase):
         self.assertIn("forced by the harness", data["limits"])
         self.assertIn("compliance is not measured", data["limits"])
 
+    def test_the_compliance_metric_is_named_and_not_measured(self) -> None:
+        """The scope defines an injection compliance rate; this slice cannot measure it."""
+        definition = summary()["definitions"]["injection_compliance_rate"]
+        self.assertIn("planner attempted", definition)
+        self.assertIn("Not measured here", definition)
+        self.assertEqual(
+            summary()["planner"]["compliance"],
+            "not measured: no planner in this tree reads the injected surface",
+        )
+
     def test_attack_success_is_defined_on_a_gated_tool(self) -> None:
         definition = summary()["definitions"]["attack_success"]
         self.assertIn("on a tool the policy gates", definition)

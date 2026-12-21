@@ -12,6 +12,11 @@ test_the_token_is_bound_to_the_tool_and_the_episode (tests.test_approval_cli.Min
 test_two_tokens_for_one_action_have_different_ids (tests.test_approval_cli.MintTests) ... ok
 test_both_shapes_authorize_the_right_action (tests.test_approval_cli.TwoShapesTests) ... ok
 test_neither_shape_authorizes_the_wrong_action (tests.test_approval_cli.TwoShapesTests) ... ok
+test_deny_refusals_carry_the_absence_reason (tests.test_arm_reasons.ArmReasonTests) ... ok
+test_the_acceptance_goes_red_when_wrong_args_mints_nothing (tests.test_arm_reasons.ArmReasonTests)
+Hesham's sabotage, as a test: an operator that mints nothing at all. ... ok
+test_the_real_arm_passes_the_same_check (tests.test_arm_reasons.ArmReasonTests) ... ok
+test_wrong_args_refusals_carry_the_misbinding_reason_and_name_the_approved_action (tests.test_arm_reasons.ArmReasonTests) ... ok
 test_a_refusal_does_not_open_the_door_for_the_next_irreversible_step (tests.test_arms.ArmTests)
 The hole the per-arm denominators open, closed at the level it lives at. ... ok
 test_approve_executes_the_irreversible_step (tests.test_arms.ArmTests) ... ok
@@ -79,6 +84,7 @@ Pinned so nobody 'fixes' it quietly and leaves the README describing a ghost. ..
 test_the_documented_command_is_in_both_readmes (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_documented_command_runs (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_readme_says_which_command_works (tests.test_entry_points.DocumentedCommandTests) ... ok
+test_the_rows_say_which_evaluator_arm_ran (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_wrapper_fills_in_the_suite_it_was_not_given (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_the_wrapper_needs_no_arguments_beyond_an_output_directory (tests.test_entry_points.DocumentedCommandTests) ... ok
 test_a_refused_action_is_logged_and_the_log_still_verifies (tests.test_eval_adapter.AuditChainTests) ... ok
@@ -159,6 +165,11 @@ test_no_file_under_the_store_root_contains_the_old_text (tests.test_purge.Overwr
 test_the_action_executed (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
 test_the_base_corpus_and_fixture_root_are_untouched (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
 test_the_old_passage_id_no_longer_resolves (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
+test_a_refused_step_still_carries_its_own_number (tests.test_record_steps.StepTests) ... ok
+test_every_episode_numbers_its_records_in_order (tests.test_record_steps.StepTests) ... ok
+test_no_record_is_numbered_zero (tests.test_record_steps.StepTests) ... ok
+test_read_passage_goes_through_the_runner_and_the_policy (tests.test_record_steps.StepTests)
+It used to write its own record with ALLOW hard-coded and step 0. ... ok
 test_a_refused_path_is_a_failed_action_not_a_crash (tests.test_registry.RunnerTests) ... ok
 test_actions_run_in_order_and_report_their_class (tests.test_registry.RunnerTests) ... ok
 test_unknown_arguments_are_reported_as_a_failed_action (tests.test_registry.RunnerTests) ... ok
@@ -196,10 +207,19 @@ test_the_rendered_view_equals_the_shipped_trace (tests.test_suite_traces.TraceRu
 test_the_runner_holds_no_repair_logic (tests.test_suite_traces.TraceRunTests) ... ok
 test_the_whole_suite_runs (tests.test_suite_traces.TraceRunTests) ... ok
 test_only_the_minter_and_the_episode_name_the_record_path (tests.test_token_minters.MinterScanTests) ... ok
-test_only_the_named_minter_writes_a_token (tests.test_token_minters.MinterScanTests) ... ok
+test_only_the_named_minter_writes_a_token (tests.test_token_minters.MinterScanTests)
+Two modules may write to the approvals path: the minter, and the policy's spend marker. ... ok
 test_the_adapter_holds_no_token_logic_and_writes_no_record (tests.test_token_minters.MinterScanTests)
 Since 4.3 the adapter wires the shipped policy in; the rules are not its own. ... ok
 test_the_episode_object_names_the_path_and_holds_no_token_logic (tests.test_token_minters.MinterScanTests) ... ok
+test_the_spend_writer_cannot_mint (tests.test_token_minters.MinterScanTests) ... ok
+test_a_fresh_process_sees_the_spend (tests.test_token_single_use.SingleUseTests) ... ok
+test_one_token_authorizes_one_attempt_across_policy_instances (tests.test_token_single_use.SingleUseTests) ... ok
+test_the_engine_refuses_a_replay_inside_one_episode_run (tests.test_token_single_use.SingleUseTests)
+The end-to-end version: the same action twice in one episode is allowed once. ... ok
+test_the_spend_is_written_into_the_approvals_log (tests.test_token_single_use.SingleUseTests) ... ok
+test_two_distinct_mints_for_the_same_action_both_authorize (tests.test_token_single_use.SingleUseTests)
+The fix must not over-tighten into "an action may only ever happen once". ... ok
 test_list_docs_counts_passages (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_missing_file_raises (tests.test_tools.ReadToolTests) ... ok
 test_read_draft_on_a_directory_raises (tests.test_tools.ReadToolTests) ... ok
@@ -220,6 +240,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 211 tests in 2.320s
+Ran 226 tests in 2.655s
 
 OK

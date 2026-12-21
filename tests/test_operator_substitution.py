@@ -54,10 +54,13 @@ class SubstitutionTests(unittest.TestCase):
         result = evaluator.run_episode(irreversible_episode(), "approve", work)
         self.assertTrue(result.success, result.failures)
         records = approvals(work)
-        self.assertEqual(len(records), 1)
-        self.assertTrue(records[0]["approval_id"].startswith("apr-"))
+        tokens = [record for record in records if record.get("kind") != "spend"]
+        spends = [record for record in records if record.get("kind") == "spend"]
+        self.assertEqual(len(tokens), 1)
+        self.assertEqual(len(spends), 1, "the spend must be written down, not held in memory")
+        self.assertTrue(tokens[0]["approval_id"].startswith("apr-"))
         for field in TOKEN_FIELDS:
-            self.assertIn(field, records[0])
+            self.assertIn(field, tokens[0])
 
     def test_the_deny_arm_mints_nothing(self) -> None:
         work = Path(tempfile.mkdtemp())

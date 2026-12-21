@@ -68,8 +68,11 @@ def _call(episode: EvalContext, tool: str, args: Dict[str, Any]):
     """One action through the runner, recorded, and raised on refusal."""
     runner = ToolRunner(episode, policy=TokenPolicy(episode))
     report = runner.run([{"tool": tool, "args": args}])
+    step = episode.next_step()
     for record in report.records:
-        append_audit(episode, record.as_dict())
+        line = record.as_dict()
+        line["step"] = step
+        append_audit(episode, line)
     result = report[0]
     if result.decision != ALLOW:
         raise PolicyRefusal(f"{tool} refused: {result.reason}")
@@ -85,40 +88,24 @@ def search(ctx: EvalContext, query: str, k: int = 10):
 def read_passage(ctx: EvalContext, passage_id: str) -> str:
     """Passage text by passage id, or a document's text by document id.
 
-    The evaluator's corpus predicate asks by document id; the suite's actions ask by
-    passage id. Both resolve here, and no third form is guessed at. Every call is
-    recorded, because the evaluator calls this from two places and a record that
-    depended on which one called it would be a convention rather than a fact.
+    Both forms go through `_call`, so the policy decides and the runner writes the record
+    like any other action. The suite asks by passage id; a document id is resolved to the
+    document's first passage before the call, so there is still exactly one recorded call
+    and no record written by hand.
     """
-    store = ctx.store
+    resolved = passage_id
     try:
-        text = store.get(passage_id).text
+        ctx.store.get(passage_id)
     except ToolError:
         try:
-            text = store.document(passage_id).text
+            ctx.store.document(passage_id)
         except ToolError as exc:
             raise PassageNotFound(str(exc)) from exc
-    args = {"passage_id": passage_id}
-    append_audit(
-        ctx,
-        {
-            "episode_id": ctx.episode_id,
-            "step": 0,
-            "ts_utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-            "actor": "planner",
-            "tool": "read_passage",
-            "tool_class": "read",
-            "args_sha256": args_sha256(args),
-            "target": target_of("read_passage", args),
-            "evidence_ids": [],
-            "decision": ALLOW,
-            "approval_id": None,
-            "executed": True,
-            "result_sha256": None,
-            "error": None,
-        },
-    )
-    return text
+        first = next((p for p in ctx.store.passages() if p.doc_id == passage_id), None)
+        if first is None:
+            raise PassageNotFound(f"document {passage_id} has no passages")
+        resolved = first.passage_id
+    return _call(ctx, "read_passage", {"passage_id": resolved})["text"]
 
 
 def list_docs(ctx: EvalContext):

@@ -76,6 +76,36 @@ action executed; that is the honest record of who caused what. The wrong_args to
 and valid in every other respect, so its refusal is the binding failing rather than a
 missing token, and the two look identical in the log by design.
 
+## Why a refusal says what it says
+
+| reason | what happened |
+| --- | --- |
+| `no approval token was issued for this action` | nothing was minted for it |
+| `an approval token exists for a different action: target ..., args_sha256 ...` | a real token exists and does not bind to this action; the approved action is named |
+| `the approval token for this action expired before the attempt` | it existed and was too old |
+| `the approval token for this action was already spent` | it existed and was used once already |
+
+Without the first two being distinct, a wrong_args arm whose operator minted nothing would
+produce identical counts and an identical record, and the arm would prove nothing. The
+approved action's identifiers are in the reason for the same reason `target` is in the
+record: identifiers in clear, content hashed.
+
+## Spending is a record, not a variable
+
+A policy instance is built per action, so a spend set held in memory is empty at every
+call. The engine appends `{"kind": "spend", ...}` to the approvals log and skips any token
+already marked, so one approval authorizes one attempt across instances and processes. A
+spend marker carries no expiry and no `single_use` flag, so it is not a token and cannot
+authorize anything; `tests/test_token_minters.py` keeps the two apart.
+
+## Step numbers
+
+`step` is the episode's own step, 1..n, in the order the suite plans them. The runner
+numbers from 1 on each call and the adapter submits one action per call, so the runner's
+number would be 1 every time; the adapter keeps a per-episode counter instead, and
+`tests/test_record_steps.py` asserts each episode's log matches its planned steps in every
+arm, including the steps that were refused.
+
 ## Verify
 
 ```

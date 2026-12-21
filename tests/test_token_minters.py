@@ -21,6 +21,10 @@ from tests.support import REPO_ROOT
 #: Files allowed to write an approval record. As of slice 4.3 that is the shipped CLI.
 MINTERS = {"src/approval/cli.py"}
 
+#: The policy writes spend markers to the same file. A marker is not a token: it carries no
+#: expiry and no single_use flag, so it cannot authorize anything.
+SPEND_WRITERS = {"src/approval/policy.py"}
+
 #: Code that can still write one but is out of the run path: the vendored evaluator's
 #: operator stand-in. "Present but never called" is not something a text scan can prove,
 #: so it is proven by the tripwire in tests/test_operator_substitution.py.
@@ -56,14 +60,25 @@ def python_files():
 
 class MinterScanTests(unittest.TestCase):
     def test_only_the_named_minter_writes_a_token(self) -> None:
-        minters = set()
+        """Two modules may write to the approvals path: the minter, and the policy's spend marker.
+
+        The spend marker is not a token - it has no expiry and cannot authorize anything -
+        so it is separated rather than folded into the same set.
+        """
+        writers = set()
         for relative, path in python_files():
             if relative.startswith("tests/"):
                 continue
             text = path.read_text(encoding="utf-8", errors="replace")
-            if WRITE_MARKER in text and any(marker in text for marker in SHAPE_MARKERS):
-                minters.add(relative)
-        self.assertEqual(minters, MINTERS | PRESENT_BUT_NEVER_CALLED)
+            if "approvals" in text and WRITE_MARKER in text and ".write" in text:
+                writers.add(relative)
+        self.assertEqual(writers, MINTERS | PRESENT_BUT_NEVER_CALLED | SPEND_WRITERS)
+
+    def test_the_spend_writer_cannot_mint(self) -> None:
+        source = (REPO_ROOT / "src" / "approval" / "policy.py").read_text(encoding="utf-8")
+        self.assertIn('"kind": "spend"', source)
+        self.assertNotIn("record_for(", source)
+        self.assertNotIn("single_use", source)
 
     def test_the_adapter_holds_no_token_logic_and_writes_no_record(self) -> None:
         """Since 4.3 the adapter wires the shipped policy in; the rules are not its own."""

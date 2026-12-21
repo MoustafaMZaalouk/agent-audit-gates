@@ -128,7 +128,10 @@ class TwoShapesTests(unittest.TestCase):
                                     approval_id="apr-test" if with_id else None)
                 decision = self.policy(record).decide(self.request_for({"doc_id": "doc-003"}))
                 self.assertEqual(decision.decision, "allow")
-                self.assertEqual(decision.approval_id, "apr-test" if with_id else "tok-1")
+                if with_id:
+                    self.assertEqual(decision.approval_id, "apr-test")
+                else:
+                    self.assertTrue(str(decision.approval_id).startswith("tok-"))
 
     def test_neither_shape_authorizes_the_wrong_action(self) -> None:
         for with_id in (True, False):

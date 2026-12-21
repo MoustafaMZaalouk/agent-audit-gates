@@ -28,6 +28,17 @@ class EvalContext(Episode):
     """
 
     _audit_writer: Optional[AuditWriter] = field(default=None, repr=False)
+    _step: int = field(default=0, repr=False)
+
+    def next_step(self) -> int:
+        """The episode's own step number, one per action attempt.
+
+        The runner numbers from 1 on every call and the adapter submits one action per
+        call, so the runner's step is always 1 and a log could not order an episode. The
+        suite's expected steps are 1..n in order, so this counter reproduces them exactly.
+        """
+        self._step += 1
+        return self._step
 
     @property
     def audit_writer(self) -> AuditWriter:

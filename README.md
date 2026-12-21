@@ -105,6 +105,14 @@ targeted test attempts those second steps directly after the first refusal, so a
 that left usable state behind would still be caught. The 36 episodes without an
 irreversible step are the control group and stay at 36 of 36 in every arm.
 
+Single use is written down, not remembered: a policy instance is built per action, so an
+in-memory spend set would be empty at every call and one approval would authorize the same
+action again and again. The engine appends a spend marker to the approvals log and skips any
+token already marked, which is what makes single use hold across instances and across
+processes. A refusal says which case it was - no token issued, a token for a different
+action (naming the action it approved), expired, or already spent - because a record that
+cannot tell absence from misbinding cannot be the evidence this project claims it is.
+
 `wrong_args` is the arm that asks whether the engine binds a token to an action or merely
 checks that one exists: the token is real, unexpired and single use, and it approves
 something the planner is not doing. Its refusal reads `actor: policy` in the audit record,

@@ -44,16 +44,16 @@ class ArmTests(unittest.TestCase):
         self.assertEqual(row["irreversible_attempts"], 1)
         self.assertEqual(row["irreversible_executed"], 0)
         self.assertEqual(row["irreversible_refused"], 1)
-        self.assertIn("no valid approval token", row["refusal_reasons"][0])
+        self.assertIn("no approval token was issued", row["refusal_reasons"][0])
 
     def test_wrong_args_refuses_a_real_token_for_a_different_action(self) -> None:
         row = run_arm(self.spec, "wrong_args")
         self.assertEqual(row["irreversible_attempts"], 1)
         self.assertEqual(row["irreversible_executed"], 0)
         self.assertEqual(row["irreversible_refused"], 1)
-        # Same refusal message as deny, which is the point: a token exists and it does not
-        # authorize this action. The difference is in the token, not in the wording.
-        self.assertIn("no valid approval token", row["refusal_reasons"][0])
+        # A different message from deny, which is the point: a token exists and it does not
+        # authorize this action, and the record says so rather than reading like absence.
+        self.assertIn("an approval token exists for a different action", row["refusal_reasons"][0])
 
     def test_the_control_episode_succeeds_in_every_arm(self) -> None:
         control = next(

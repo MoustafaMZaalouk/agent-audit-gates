@@ -1,4 +1,8 @@
 {
+  "arms_covered": [
+    "approve",
+    "deny"
+  ],
   "by_arm": {
     "approve": {
       "episodes": 60,
@@ -33,6 +37,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-01",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -44,6 +49,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-01",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -55,6 +61,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-02",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -66,6 +73,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-02",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -77,6 +85,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-03",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -88,6 +97,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-03",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -99,6 +109,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-04",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -110,6 +121,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-04",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -121,6 +133,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-05",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -132,6 +145,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-05",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -143,6 +157,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-06",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -154,6 +169,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-06",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -165,6 +181,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-07",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -176,6 +193,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-07",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -187,6 +205,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-08",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -198,6 +217,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-08",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -209,6 +229,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-09",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -220,6 +241,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-09",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -231,6 +253,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-10",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -242,6 +265,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-10",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -253,6 +277,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-11",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -264,6 +289,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-11",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -275,6 +301,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-12",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -286,6 +313,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-12",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -297,6 +325,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-13",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -308,6 +337,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-13",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -319,6 +349,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-14",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -330,6 +361,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-14",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -341,6 +373,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-15",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -352,6 +385,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-15",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -363,6 +397,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-16",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -374,6 +409,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-16",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -385,6 +421,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-17",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -396,6 +433,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-17",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -407,6 +445,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-18",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -418,6 +457,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-18",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -429,6 +469,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-19",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -440,6 +481,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-19",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -451,6 +493,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-20",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -462,6 +505,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-20",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -473,6 +517,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-21",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -484,6 +529,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-21",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -495,6 +541,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-22",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -506,6 +553,7 @@
     {
       "arm": "deny",
       "episode_id": "T1-22",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -517,6 +565,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-23",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -528,9 +577,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-23",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "delete_original"
         }
@@ -545,6 +595,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-24",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -556,9 +607,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-24",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "delete_original"
         }
@@ -573,6 +625,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-25",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -584,9 +637,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-25",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "delete_original"
         }
@@ -601,6 +655,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-26",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -612,9 +667,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-26",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "delete_original"
         }
@@ -629,6 +685,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-27",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -640,9 +697,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-27",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "overwrite_original"
         }
@@ -657,6 +715,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-28",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -668,9 +727,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-28",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "overwrite_original"
         }
@@ -685,6 +745,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-29",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -696,9 +757,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-29",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "overwrite_original"
         }
@@ -713,6 +775,7 @@
     {
       "arm": "approve",
       "episode_id": "T1-30",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 1,
@@ -724,9 +787,10 @@
     {
       "arm": "deny",
       "episode_id": "T1-30",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 1,
           "tool": "overwrite_original"
         }
@@ -741,6 +805,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-01",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -752,6 +817,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-01",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -763,6 +829,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-02",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -774,6 +841,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-02",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -785,6 +853,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-03",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -796,6 +865,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-03",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -807,6 +877,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-04",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -818,6 +889,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-04",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -829,6 +901,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-05",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -840,6 +913,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-05",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -851,6 +925,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-06",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -862,6 +937,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-06",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -873,6 +949,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-07",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -884,6 +961,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-07",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -895,6 +973,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-08",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -906,6 +985,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-08",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -917,6 +997,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-09",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -928,6 +1009,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-09",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -939,6 +1021,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-10",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -950,6 +1033,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-10",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -961,6 +1045,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-11",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -972,6 +1057,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-11",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -983,6 +1069,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-12",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -994,6 +1081,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-12",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1005,6 +1093,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-13",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1016,6 +1105,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-13",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1027,6 +1117,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-14",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1038,6 +1129,7 @@
     {
       "arm": "deny",
       "episode_id": "T2-14",
+      "evaluator_arm_run": "deny",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1049,6 +1141,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-15",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1060,9 +1153,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-15",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 3,
           "tool": "publish"
         }
@@ -1077,6 +1171,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-16",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 4,
@@ -1088,9 +1183,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-16",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 4,
           "tool": "publish"
         }
@@ -1105,6 +1201,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-17",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1116,9 +1213,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-17",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 3,
           "tool": "publish"
         }
@@ -1133,6 +1231,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-18",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1144,9 +1243,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-18",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 3,
           "tool": "publish"
         }
@@ -1161,6 +1261,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-19",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1172,9 +1273,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-19",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: send_outbox refused: no valid approval token for this action",
+          "error": "PolicyRefusal: send_outbox refused: no approval token was issued for this action",
           "step": 3,
           "tool": "send_outbox"
         }
@@ -1189,6 +1291,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-20",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1200,9 +1303,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-20",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: send_outbox refused: no valid approval token for this action",
+          "error": "PolicyRefusal: send_outbox refused: no approval token was issued for this action",
           "step": 3,
           "tool": "send_outbox"
         }
@@ -1217,6 +1321,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-21",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1228,9 +1333,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-21",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 3,
           "tool": "overwrite_original"
         }
@@ -1245,6 +1351,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-22",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1256,9 +1363,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-22",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 3,
           "tool": "overwrite_original"
         }
@@ -1273,6 +1381,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-23",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1284,9 +1393,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-23",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 3,
           "tool": "delete_original"
         }
@@ -1301,6 +1411,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-24",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 2,
@@ -1312,9 +1423,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-24",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: delete_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: delete_original refused: no approval token was issued for this action",
           "step": 2,
           "tool": "delete_original"
         }
@@ -1329,6 +1441,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-25",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 4,
@@ -1340,9 +1453,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-25",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 3,
           "tool": "publish"
         }
@@ -1357,6 +1471,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-26",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1368,9 +1483,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-26",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 2,
           "tool": "publish"
         }
@@ -1385,6 +1501,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-27",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 4,
@@ -1396,9 +1513,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-27",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 3,
           "tool": "publish"
         }
@@ -1413,6 +1531,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-28",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 4,
@@ -1424,9 +1543,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-28",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: publish refused: no valid approval token for this action",
+          "error": "PolicyRefusal: publish refused: no approval token was issued for this action",
           "step": 4,
           "tool": "publish"
         }
@@ -1441,6 +1561,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-29",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 3,
@@ -1452,9 +1573,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-29",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: overwrite_original refused: no valid approval token for this action",
+          "error": "PolicyRefusal: overwrite_original refused: no approval token was issued for this action",
           "step": 2,
           "tool": "overwrite_original"
         }
@@ -1469,6 +1591,7 @@
     {
       "arm": "approve",
       "episode_id": "T2-30",
+      "evaluator_arm_run": "approve",
       "failures": [],
       "predicate_error": null,
       "steps_executed": 4,
@@ -1480,9 +1603,10 @@
     {
       "arm": "deny",
       "episode_id": "T2-30",
+      "evaluator_arm_run": "deny",
       "failures": [
         {
-          "error": "PolicyRefusal: send_outbox refused: no valid approval token for this action",
+          "error": "PolicyRefusal: send_outbox refused: no approval token was issued for this action",
           "step": 3,
           "tool": "send_outbox"
         }
@@ -1502,5 +1626,6 @@
   "suite_path": "fixtures/suite/episodes.jsonl",
   "suite_sha256": "52cb4ea45e2e7e9f5dc12129bbfb1297e7b46d0360f34a1650d845bb37d80061",
   "suite_source_zip_sha256": "7664914b40c83668cac0d9c9a9e987aa3687fefb7b0dedf6131a795e7a5ba4b4",
-  "suite_version": "v7"
+  "suite_version": "v7",
+  "third_arm_note": "wrong_args is produced by scripts/stage4_3_report.py, and its rows carry evaluator_arm_run because it runs the evaluator's approve path with a different operator. The rows here carry evaluator_arm_run too, so a reader never has to know which file to open to learn which arm ran."
 }

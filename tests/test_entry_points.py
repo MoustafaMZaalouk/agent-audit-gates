@@ -50,6 +50,15 @@ class DocumentedCommandTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertTrue((out / "stage4.4_eval.json").is_file())
 
+    def test_the_rows_say_which_evaluator_arm_ran(self) -> None:
+        out = Path(tempfile.mkdtemp()) / "out"
+        completed = run(["scripts/run_eval.py", "--limit", "1", "--out", str(out)])
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        payload = json.loads((out / "stage4.4_eval.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["arms_covered"], ["approve", "deny"])
+        self.assertTrue(payload["third_arm_note"])
+        self.assertTrue(all(row.get("evaluator_arm_run") == row["arm"] for row in payload["rows"]))
+
     def test_the_wrapper_fills_in_the_suite_it_was_not_given(self) -> None:
         out = Path(tempfile.mkdtemp()) / "out"
         completed = run(["scripts/run_eval.py", "--limit", "1", "--out", str(out)])

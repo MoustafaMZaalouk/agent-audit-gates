@@ -58,6 +58,15 @@ def record_driver(path: Path) -> None:
         return
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["driver"] = DRIVER
+    payload["arms_covered"] = ["approve", "deny"]
+    payload["third_arm_note"] = (
+        "wrong_args is produced by scripts/stage4_3_report.py, and its rows carry "
+        "evaluator_arm_run because it runs the evaluator's approve path with a different "
+        "operator. The rows here carry evaluator_arm_run too, so a reader never has to know "
+        "which file to open to learn which arm ran."
+    )
+    for row in payload.get("rows", []):
+        row.setdefault("evaluator_arm_run", row.get("arm"))
     payload["driver_note"] = (
         "Every token in every arm was minted by python -m src.approval.cli, installed over "
         "the vendored evaluator's operator stand-in at run time. The vendored file is "

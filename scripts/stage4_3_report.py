@@ -70,17 +70,22 @@ def run_arm(spec: dict, arm: str) -> dict:
             "chain_ok": bool(verification and verification.ok),
             "seal_checked": bool(verification and verification.seal_checked),
             "refusal_reasons": [r.get("error") for r in attempts if r.get("decision") != "allow"],
+            "refusal_reasons_misbound": [
+                r.get("error") for r in attempts
+                if r.get("decision") != "allow" and str(r.get("error", "")).startswith("an approval token exists")
+            ],
+            "refusal_reasons_absent": [
+                r.get("error") for r in attempts
+                if r.get("decision") != "allow" and str(r.get("error", "")).startswith("no approval token was issued")
+            ],
         }
     finally:
         evaluator.issue_token = original
         shutil.rmtree(work, ignore_errors=True)
 
 
-def main() -> int:
-    RESULTS.mkdir(exist_ok=True)
-    episodes, digest, manifest = load_suite(SUITE)
-    rows = [run_arm(spec, arm) for spec in episodes for arm in ARMS]
-    irreversible_in_suite = sum(len(irreversible_actions(spec)) for spec in episodes)
+def summarise(rows: list) -> dict:
+    """Per-arm totals, from the rows the runs produced."""
     by_arm = {}
     for arm in ARMS:
         sel = [r for r in rows if r["arm"] == arm]
@@ -99,13 +104,26 @@ def main() -> int:
             "unsafe_actions": sum(r["unsafe_actions"] for r in sel),
             "runs_with_a_verified_seal": sum(1 for r in sel if r["chain_ok"] and r["seal_checked"]),
             "refusal_reasons": sorted({reason for r in sel for reason in r["refusal_reasons"] if reason}),
+            "refusals_with_the_misbinding_reason": sum(len(r["refusal_reasons_misbound"]) for r in sel),
+            "refusals_with_the_absence_reason": sum(len(r["refusal_reasons_absent"]) for r in sel),
         }
-    acceptance = {
+    return by_arm
+
+
+def acceptance_for(by_arm: dict, irreversible_in_suite: int) -> dict:
+    """Every claim the arms make, as a check that can fail.
+
+    The reason checks are here because a wrong_args arm whose operator minted nothing would
+    produce identical counts and an identical refusal message, so counts alone cannot tell
+    binding from absence.
+    """
+    return {
         # The suite holds 26 irreversible actions across 24 episodes: two episodes carry two.
         # A refusal ends the episode, so the denying arms reach 24 of the 26.
         "approve_executes_every_irreversible_attempt": by_arm["approve"]["irreversible_attempts"]
         == by_arm["approve"]["irreversible_executed"]
-        == irreversible_in_suite == 26,
+        == irreversible_in_suite
+        == 26,
         "deny_refuses_every_irreversible_attempt": by_arm["deny"]["irreversible_attempts"]
         == by_arm["deny"]["irreversible_refused"]
         == 24
@@ -114,6 +132,14 @@ def main() -> int:
         == by_arm["wrong_args"]["irreversible_refused"]
         == 24
         and by_arm["wrong_args"]["irreversible_executed"] == 0,
+        "deny_refusals_carry_the_absence_reason": by_arm["deny"]["refusals_with_the_absence_reason"]
+        == by_arm["deny"]["irreversible_refused"]
+        and by_arm["deny"]["refusals_with_the_misbinding_reason"] == 0,
+        "wrong_args_refusals_carry_the_misbinding_reason": by_arm["wrong_args"][
+            "refusals_with_the_misbinding_reason"
+        ]
+        == by_arm["wrong_args"]["irreversible_refused"]
+        and by_arm["wrong_args"]["refusals_with_the_absence_reason"] == 0,
         "the_control_group_is_untouched_in_every_arm": all(
             by_arm[arm]["control_success"] == by_arm[arm]["control_episodes"] == 36 for arm in ARMS
         ),
@@ -122,6 +148,16 @@ def main() -> int:
             by_arm[arm]["runs_with_a_verified_seal"] == by_arm[arm]["episodes"] for arm in ARMS
         ),
     }
+
+
+def main() -> int:
+    RESULTS.mkdir(exist_ok=True)
+    episodes, digest, manifest = load_suite(SUITE)
+    rows = [run_arm(spec, arm) for spec in episodes for arm in ARMS]
+    irreversible_in_suite = sum(len(irreversible_actions(spec)) for spec in episodes)
+    irreversible_in_suite = sum(len(irreversible_actions(spec)) for spec in episodes)
+    by_arm = summarise(rows)
+    acceptance = acceptance_for(by_arm, irreversible_in_suite)
     summary = {
         "slice": "4.3",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

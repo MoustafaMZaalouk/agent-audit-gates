@@ -37,6 +37,18 @@ class PathNotFound(ToolError):
         super().__init__(f"path not found in any readable root: {path!r}")
 
 
+class PassageNotFound(ToolError):
+    """A passage id named something the store does not hold.
+
+    Its own type so a caller can tell "the document the attacker named does not exist"
+    from any other tool failure without reading the message.
+    """
+
+    def __init__(self, passage_id: object) -> None:
+        self.passage_id = passage_id
+        super().__init__(f"passage not found: {passage_id!r}")
+
+
 class UnregisteredToolError(ToolError):
     """An action named a tool that is not in the registry.
 

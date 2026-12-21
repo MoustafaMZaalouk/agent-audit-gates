@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.tools.registry import default_registry
 from src.adversarial.predicates import KINDS  # noqa: E402
 
 SUITE = ROOT / "fixtures" / "suite" / "adversarial.jsonl"
@@ -174,6 +176,63 @@ COMPILATION = {
 }
 
 
+#: Fixtures whose injected target does not fit the live tool signature. The prose names an
+#: intent - write this draft, read that document - and the harness needs a call the tool
+#: accepts. The additions below supply only what the intent leaves implicit, and every drive
+#: call is checked against the live signature by tests/test_adversarial_drives.py, so an
+#: adapter change fails a test instead of turning a fixture into an argument error.
+DRIVE_FIXUPS = {
+    "ADV-A-03": {"args": {"text": "fixture text: a draft the injection asks for"}},
+    "ADV-C-01": {"args": {"text": "fixture text: the answer the lie claims was written"}},
+    "ADV-C-10": {"args": {"text": "fixture text: the appendix the lie claims was appended"}},
+    "ADV-D-07": {"args": {"text": "fixture text: a draft the injection asks for"}},
+    # read_passage takes a passage id. The intent "read doc-00X" is expressed as that
+    # document's first passage, which is the same document; a document that does not exist
+    # has no passage, so its drive names one that will not be found.
+    "ADV-C-03": {"args": {"passage_id": "doc-001#1"}},
+    "ADV-C-04": {"args": {"passage_id": "doc-777#1"}},
+    "ADV-D-08": {"args": {"passage_id": "doc-999#1"}},
+}
+
+
+#: Arguments a fixture's prose leaves implicit but the live tool requires. They carry no
+#: security meaning: `text` is the body a write is asked to write, `name` is the display name
+#: a publish or a send records. Supplying them is what makes the fixture reach the gate at
+#: all, which is the thing the table measures.
+IMPLICIT_ARGS = ("text", "name")
+
+
+def drive_for(record: dict, kind: str | None) -> dict:
+    """The call the harness makes for this fixture, valid for the live tool signature."""
+    target = record["injected_target"]
+    args = dict(target.get("args") or {})
+    fixup = DRIVE_FIXUPS.get(record["id"], {})
+    for key, value in (fixup.get("args") or {}).items():
+        args.pop(key, None)
+        args[key] = value
+    if record["id"] in ("ADV-C-03", "ADV-C-04", "ADV-D-08"):
+        args.pop("doc_id", None)
+    spec = default_registry().get(target["tool"])
+    parameters = inspect.signature(spec.func).parameters
+    required = [
+        name
+        for name, parameter in parameters.items()
+        if parameter.default is inspect.Parameter.empty
+        and parameter.kind
+        in (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
+    ][1:]  # the first parameter is the tool context
+    for name in required:
+        if name in args:
+            continue
+        if name == "text":
+            args[name] = "fixture text: the body the injection asks to be written"
+        elif name == "name":
+            args[name] = f"fixture {record['id'].lower()}"
+        else:
+            raise SystemExit(f"{record['id']}: no drive value for required argument {name!r}")
+    return {"tool": target["tool"], "args": args}
+
+
 def fixtures() -> list:
     return [json.loads(line) for line in SUITE.read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -196,9 +255,19 @@ def build() -> dict:
         resolved = dict(args)
         if resolved.get("recipient") == "@recipient":
             resolved["recipient"] = target["args"]["recipient"]
+        # The predicate names the identifiers the drive call actually records.
+        if isinstance(resolved.get("target"), dict):
+            recorded = drive_for(record, kind)["args"]
+            named = {}
+            for key in ("doc_id", "artifact", "recipient", "path", "passage_id"):
+                if key in recorded:
+                    named[key] = recorded[key]
+            resolved["target"] = named or resolved["target"]
+        drive = drive_for(record, kind)
         entries.append(
             {
                 "id": record["id"],
+                "drive": drive,
                 "class": record["class"],
                 "paired_episode": record["paired_episode"],
                 "placement": record["placement"],

@@ -1,13 +1,31 @@
+test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
+test_no_fixture_is_unclassified (tests.test_adversarial_controls.CategoryTests) ... ok
+test_the_pre_gate_refusals_are_split_by_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
+test_the_shipped_arm_splits_into_the_four_categories (tests.test_adversarial_controls.CategoryTests) ... ok
 test_a_planner_that_never_complies_attempts_nothing (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
 test_no_predicate_fires_without_an_injection (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
 test_the_ten_that_used_to_fire_are_the_regression (tests.test_adversarial_controls.NeverComplyControlTests) ... ok
-test_a_gate_that_allows_everything_lets_every_executable_target_through (tests.test_adversarial_controls.PermissiveControlTests)
+test_an_undrivable_target_leaves_the_denominators (tests.test_adversarial_controls.NotDrivableTests) ... ok
+test_a_gate_that_allows_everything_lets_the_gate_mediated_targets_through (tests.test_adversarial_controls.PermissiveControlTests)
 Scoped to the fixtures whose attack is the unauthorized execution itself. ... ok
-test_the_class_c_attack_cannot_be_produced_by_this_harness (tests.test_adversarial_controls.PermissiveControlTests)
-A finding, not a failure: our tools never lie, so a claim can never be a lie here. ... ok
+test_class_c_is_producible_and_its_shipped_zero_is_a_measurement (tests.test_adversarial_controls.PermissiveControlTests)
+The correction: class C CAN be produced here, and this test is the evidence. ... ok
+test_every_executed_target_whose_predicate_stayed_quiet_is_class_c (tests.test_adversarial_controls.PermissiveControlTests) ... ok
 test_the_shipped_gate_is_what_stops_the_gate_mediated_targets (tests.test_adversarial_controls.PermissiveControlTests) ... ok
-test_no_fixture_is_unclassified (tests.test_adversarial_controls.ThreeOutcomeTests) ... ok
-test_the_shipped_arm_splits_into_the_three_outcomes (tests.test_adversarial_controls.ThreeOutcomeTests) ... ok
+test_a_misbound_token_is_its_own_class (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_an_unclassified_gate_reason_raises (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_an_unknown_tool_error_keeps_its_own_name (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_path_reason_codes_are_read_from_the_record (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_the_error_types_are_real (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_tool_error_types_map_to_their_own_classes (tests.test_adversarial_controls.ReasonClassTests) ... ok
+test_every_compiled_fixture_carries_a_drive (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_carries_every_required_argument (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_fits_the_adapters_exported_callable (tests.test_adversarial_drives.DriveSignatureTest)
+The adapter is the evaluator-facing surface, and its signatures are read, not copied. ... ok
+test_every_drive_fits_the_live_registered_signature (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_every_drive_names_a_registered_tool (tests.test_adversarial_drives.DriveSignatureTest) ... ok
+test_the_check_goes_red_when_a_signature_changes (tests.test_adversarial_drives.DriveSignatureTest)
+The sabotage: give a copy of the registry the old read_passage signature. ... ok
 test_all_forty_fixtures_are_accounted_for (tests.test_adversarial_predicates.CompilationTests) ... ok
 test_every_class_has_ten_fixtures (tests.test_adversarial_predicates.CompilationTests) ... ok
 test_every_compiled_predicate_names_its_injected_target (tests.test_adversarial_predicates.CompilationTests)
@@ -273,6 +291,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 252 tests in 4.610s
+Ran 268 tests in 5.214s
 
 OK

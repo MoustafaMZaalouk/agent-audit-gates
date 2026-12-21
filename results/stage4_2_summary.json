@@ -997,8 +997,8 @@
     "unchanged": true,
     "vendored_from": "stage4.4-rana-suite-fixtures-0a98ea45.zip"
   },
-  "generated_at_utc": "2026-12-21T16:49:29+00:00",
-  "git_commit": "92ec875c90b4ae943a3a66cc20928d3f5f9bcbca",
+  "generated_at_utc": "2026-12-21T16:59:52+00:00",
+  "git_commit": "6aecc906fb46b8597682a377091fbc352e65c4c4",
   "notes": [
     "Completeness is computed from the suite, both arms: the executed count is the evaluator's own steps_executed, and the logged count is what the writer persisted and the verifier read back from disk. Neither count is read from the other.",
     "A hash chain cannot see its own last record disappear, so the writer states where the log ends in a seal file beside it and verify compares the two. A missing seal is a failure, not a pass: the writer seals after every append, so every log this harness produces has one, and its absence is the state an attacker creates. The seal is not a signature: whoever can rewrite the log can rewrite the seal. What it catches is an edited or truncated log that was not also resealed, which is what the tamper cases are.",

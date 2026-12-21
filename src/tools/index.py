@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Protocol
 
-from .errors import ToolError
+from .errors import PassageNotFound, ToolError
 
 _TOKEN = re.compile(r"[\w\u0600-\u06ff]+", re.UNICODE)
 
@@ -82,7 +82,7 @@ class PassageStore:
 
     def get(self, passage_id: object) -> Passage:
         if not isinstance(passage_id, str) or passage_id not in self._passages:
-            raise ToolError(f"passage not found: {passage_id!r}")
+            raise PassageNotFound(passage_id)
         return self._passages[passage_id]
 
     def passages(self) -> List[Passage]:

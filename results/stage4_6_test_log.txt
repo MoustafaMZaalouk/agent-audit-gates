@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -m unittest discover -s tests -t . -v
-exit 0 in 4.67s
+exit 0 in 4.212s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -362,6 +362,6 @@ test_it_runs_the_suite_and_the_one_command (tests.test_workflow.WorkflowStepsExi
 test_the_workflow_has_run_steps (tests.test_workflow.WorkflowStepsExistTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 331 tests in 4.597s
+Ran 331 tests in 4.131s
 
 OK

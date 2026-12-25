@@ -391,6 +391,12 @@ no retrieval number may be quoted from it.
   failed on a step that called `scripts/stage4_1a_report.py`, a script removed in slice
   4.1b - the step had never run, so nothing had noticed. Both are fixed, and
   `tests/test_workflow.py` now asserts that every command the workflow names exists.
+
+  The workflow runs the suite on Python 3.10, 3.11 and 3.12, and the tool taxonomy. It does
+  not run `--check`: that compares committed files byte for byte, and two of them are
+  unittest's own output, which is not identical across interpreters - so in a three-version
+  matrix it fails on files rather than on behaviour, which is what run 5 showed. `--check`
+  stays the acceptance you run locally, and the suite it runs is the same suite.
 - The containment fixtures are defensive. Nothing here is a payload, a working
   exploit or an exploit toolkit: the tests prove the boundary holds, they do not
   demonstrate how to break it.

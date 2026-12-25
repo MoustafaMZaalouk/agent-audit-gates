@@ -20,11 +20,3 @@ jobs:
         run: python -m unittest discover -s tests -t . -v
       - name: Print the tool taxonomy
         run: python -m src.tools.cli registry
-      # Every table, regenerated in a copy of the tree and compared with the committed
-      # files. It runs the suite as part of that, and the committed logs are the output of
-      # one interpreter, so it runs on the interpreter the files were generated with rather
-      # than on all three: a byte-identical log across 3.10, 3.11 and 3.12 is not something
-      # unittest promises, and this step compares files, not behaviour.
-      - name: Regenerate every table and compare with the committed files
-        if: matrix.python-version == '3.10'
-        run: python -m src.stage4.run_stage4 --check

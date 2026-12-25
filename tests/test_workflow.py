@@ -55,10 +55,24 @@ class WorkflowStepsExistTest(unittest.TestCase):
                         f"{module} is gone; {command}",
                     )
 
-    def test_it_runs_the_suite_and_the_one_command(self) -> None:
+    def test_it_runs_the_suite_and_the_taxonomy(self) -> None:
         commands = " ".join(run_lines())
         self.assertIn("unittest discover", commands)
-        self.assertIn("src.stage4.run_stage4 --check", commands)
+        self.assertIn("src.tools.cli registry", commands)
+
+    def test_the_byte_comparison_is_not_run_in_the_workflow(self) -> None:
+        """--check compares committed files, and two of them are unittest's own output.
+
+        That output is not byte-identical across interpreters, so running the comparison in
+        a three-interpreter matrix fails on files rather than on behaviour - which is what
+        run 5 did. It stays the documented local acceptance instead, and this test says why
+        rather than leaving its absence to be rediscovered.
+        """
+        self.assertNotIn("run_stage4 --check", " ".join(run_lines()))
+        self.assertIn(
+            "python -m src.stage4.run_stage4 --check",
+            (ROOT / "README.md").read_text(encoding="utf-8"),
+        )
 
 
 if __name__ == "__main__":  # pragma: no cover

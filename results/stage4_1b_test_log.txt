@@ -356,10 +356,12 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 test_every_module_it_runs_exists (tests.test_workflow.WorkflowStepsExistTest) ... ok
 test_every_script_it_runs_exists (tests.test_workflow.WorkflowStepsExistTest) ... ok
-test_it_runs_the_suite_and_the_one_command (tests.test_workflow.WorkflowStepsExistTest) ... ok
+test_it_runs_the_suite_and_the_taxonomy (tests.test_workflow.WorkflowStepsExistTest) ... ok
+test_the_byte_comparison_is_not_run_in_the_workflow (tests.test_workflow.WorkflowStepsExistTest)
+--check compares committed files, and two of them are unittest's own output. ... ok
 test_the_workflow_has_run_steps (tests.test_workflow.WorkflowStepsExistTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 332 tests in 5.714s
+Ran 333 tests in 4.808s
 
 OK

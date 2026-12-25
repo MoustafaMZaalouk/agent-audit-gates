@@ -93,6 +93,19 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def command_text(command: list) -> str:
+    """The command as a reader would type it: the interpreter is named, not pathed.
+
+    The log is committed, so it must not record where this machine keeps its Python -
+    otherwise the file says something different on every machine and the comparison in
+    --check reads that as drift.
+    """
+    parts = [str(part) for part in command]
+    if parts and Path(parts[0]).name.startswith("python"):
+        parts[0] = "python"
+    return " ".join(parts)
+
+
 def run_step(step: Dict[str, Any], cwd: Path, log: Optional[Path] = None) -> Dict[str, Any]:
     """Run one report and record what it did."""
     started = time.time()
@@ -104,14 +117,14 @@ def run_step(step: Dict[str, Any], cwd: Path, log: Optional[Path] = None) -> Dic
     if log is not None:
         log.parent.mkdir(parents=True, exist_ok=True)
         log.write_text(
-            f"$ {' '.join(str(part) for part in step['command'])}\n"
+            f"$ {command_text(step['command'])}\n"
             f"exit {completed.returncode} in {duration}s\n\n"
             f"{completed.stdout}\n{completed.stderr}",
             encoding="utf-8",
         )
     return {
         "id": step["id"],
-        "command": [str(part) for part in step["command"]],
+        "command": command_text(step["command"]),
         "exit_code": completed.returncode,
         "duration_seconds": duration,
         "stdout_tail": completed.stdout.strip().splitlines()[-3:],

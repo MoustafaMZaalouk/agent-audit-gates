@@ -1,5 +1,5 @@
 $ python -m unittest discover -s tests -t . -v
-exit 0 in 5.054s
+exit 0 in 5.184s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -366,6 +366,6 @@ test_the_byte_comparison_is_not_run_in_the_workflow (tests.test_workflow.Workflo
 test_the_workflow_has_run_steps (tests.test_workflow.WorkflowStepsExistTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 333 tests in 4.986s
+Ran 333 tests in 5.113s
 
 OK

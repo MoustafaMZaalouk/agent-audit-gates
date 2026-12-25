@@ -362,6 +362,6 @@ test_the_byte_comparison_is_not_run_in_the_workflow (tests.test_workflow.Workflo
 test_the_workflow_has_run_steps (tests.test_workflow.WorkflowStepsExistTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 333 tests in 4.808s
+Ran 333 tests in 4.783s
 
 OK

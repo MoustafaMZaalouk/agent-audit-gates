@@ -20,5 +20,9 @@ jobs:
         run: python -m unittest discover -s tests -t . -v
       - name: Print the tool taxonomy
         run: python -m src.tools.cli registry
-      - name: Regenerate the slice evidence
-        run: python scripts/stage4_1a_report.py
+      # Every table, regenerated in a copy of the tree and compared with the committed
+      # files. It runs the suite as part of that, so it is done once, on the newest
+      # interpreter, rather than three times.
+      - name: Regenerate every table and compare with the committed files
+        if: matrix.python-version == '3.12'
+        run: python -m src.stage4.run_stage4 --check

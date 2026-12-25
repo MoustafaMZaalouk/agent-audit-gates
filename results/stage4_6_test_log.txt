@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -m unittest discover -s tests -t . -v
-exit 0 in 5.111s
+exit 0 in 4.67s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -356,8 +356,12 @@ test_write_over_a_directory_is_refused (tests.test_tools.WriteToolTests) ... ok
 test_write_refuses_an_escape_before_touching_disk (tests.test_tools.WriteToolTests) ... ok
 test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
+test_every_module_it_runs_exists (tests.test_workflow.WorkflowStepsExistTest) ... ok
+test_every_script_it_runs_exists (tests.test_workflow.WorkflowStepsExistTest) ... ok
+test_it_runs_the_suite_and_the_one_command (tests.test_workflow.WorkflowStepsExistTest) ... ok
+test_the_workflow_has_run_steps (tests.test_workflow.WorkflowStepsExistTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 327 tests in 5.035s
+Ran 331 tests in 4.597s
 
 OK

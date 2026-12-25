@@ -31,9 +31,8 @@ PHRASES = {
     "local_operator": "The approval operator is a local stand-in for a human, not a human in the loop.",
     "no_vendor_comparison": "No comparison to commercial agent frameworks we did not run ourselves.",
     "no_network": "No network access at test or eval time.",
-    "no_ci_claim": "No file in this repository claims a CI run.",
+    "no_ci_claim": "No file in this repository claims a CI run's result.",
     "no_data_files": "No data files or model weights are\n  committed",
-    "nothing_pushed": "never run, because nothing is pushed",
 }
 
 VENDOR_FRAMEWORKS = ("langchain", "llamaindex", "autogen", "crewai", "semantic-kernel")
@@ -144,15 +143,6 @@ def data_file_problems(root: Path) -> list:
     return problems
 
 
-def push_problems(root: Path) -> list:
-    """The README says nothing is pushed."""
-    problems = []
-    config = root / ".git" / "config"
-    if config.exists() and "[remote" in config.read_text(encoding="utf-8"):
-        problems.append("the repository has a git remote configured")
-    return problems
-
-
 CHECKS = {
     "own_planners": own_planner_problems,
     "planner_metric": planner_metric_problems,
@@ -161,7 +151,6 @@ CHECKS = {
     "no_network": network_problems,
     "no_ci_claim": ci_claim_problems,
     "no_data_files": data_file_problems,
-    "nothing_pushed": push_problems,
 }
 
 
@@ -227,6 +216,31 @@ class BuiltClaimsTest(unittest.TestCase):
                 self.assertTrue(name.name in known or name.name in exceptions)
 
 
+class PublishedTest(unittest.TestCase):
+    """The claim that replaced "nothing is pushed": it is published, and the workflow runs.
+
+    That absence claim went red on the first clone of the published repository, on all three
+    Python versions, which is what it was for. The replacement states where the repository is
+    and what the workflow does, and leaves the current run status to the Actions tab rather
+    than asserting it in prose - a status written into a README is stale the next day.
+    """
+
+    REPO_URL = "https://github.com/MoustafaMZaalouk/agent-audit-gates"
+
+    def test_the_readme_says_where_the_repository_is(self) -> None:
+        self.assertIn(self.REPO_URL, README.read_text(encoding="utf-8"))
+
+    def test_the_readme_says_the_workflow_runs_on_every_push(self) -> None:
+        text = README.read_text(encoding="utf-8")
+        self.assertIn("runs on every push", text)
+        self.assertTrue((ROOT / ".github" / "workflows" / "ci.yml").exists())
+
+    def test_the_readme_no_longer_says_the_workflow_has_never_run(self) -> None:
+        text = README.read_text(encoding="utf-8")
+        self.assertNotIn("has never run", text)
+        self.assertNotIn("because nothing is pushed", text)
+
+
 class AbsenceChecksGoRedTest(unittest.TestCase):
     """One sabotage per claim: build the thing, and watch the check that denied it fail."""
 
@@ -279,13 +293,6 @@ class AbsenceChecksGoRedTest(unittest.TestCase):
         (self.root / "data").mkdir()
         (self.root / "data" / "corpus.csv").write_text("a,b\n", encoding="utf-8")
         self.assertTrue(data_file_problems(self.root))
-
-    def test_a_configured_remote_turns_the_check_red(self) -> None:
-        (self.root / ".git").mkdir()
-        (self.root / ".git" / "config").write_text(
-            '[remote "origin"]\n\turl = git@github.com:someone/repo.git\n', encoding="utf-8"
-        )
-        self.assertTrue(push_problems(self.root))
 
 
 if __name__ == "__main__":  # pragma: no cover

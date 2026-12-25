@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -m unittest discover -s tests -t . -v
-exit 0 in 6.024s
+exit 0 in 6.923s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -222,7 +222,6 @@ test_the_base_corpus_and_fixture_root_are_untouched (tests.test_purge.OverwriteO
 test_the_old_passage_id_no_longer_resolves (tests.test_purge.OverwriteOriginalPurgeTests) ... ok
 test_a_ci_claim_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_committed_data_file_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
-test_a_configured_remote_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_framework_name_in_the_results_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_network_import_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
 test_a_numeric_compliance_figure_turns_the_check_red (tests.test_readme_absence.AbsenceChecksGoRedTest) ... ok
@@ -234,6 +233,9 @@ test_every_absence_claim_still_has_its_sentence (tests.test_readme_absence.Absen
 test_every_results_file_has_a_generating_step_or_a_named_exception (tests.test_readme_absence.BuiltClaimsTest) ... ok
 test_the_final_run_wrote_its_summary (tests.test_readme_absence.BuiltClaimsTest) ... ok
 test_the_one_command_exists_and_is_named (tests.test_readme_absence.BuiltClaimsTest) ... ok
+test_the_readme_no_longer_says_the_workflow_has_never_run (tests.test_readme_absence.PublishedTest) ... ok
+test_the_readme_says_the_workflow_runs_on_every_push (tests.test_readme_absence.PublishedTest) ... ok
+test_the_readme_says_where_the_repository_is (tests.test_readme_absence.PublishedTest) ... ok
 test_the_arm_table_check_goes_red (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
 test_the_arm_table_matches_the_results (tests.test_readme_consistency.ReadmeConsistencyTest) ... ok
 test_the_check_goes_red_when_a_number_is_wrong (tests.test_readme_consistency.ReadmeConsistencyTest)
@@ -356,6 +358,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 325 tests in 5.924s
+Ran 327 tests in 6.819s
 
 OK

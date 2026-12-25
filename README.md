@@ -14,6 +14,7 @@ judgement. Whether a planner can be induced to attempt a forbidden action at all
 different question, and this tree does not answer it; `docs/ADVERSARIAL.md` says what it
 does answer instead.
 
+**Published at https://github.com/MoustafaMZaalouk/agent-audit-gates.**
 **Status: slices 4.1a through 4.6 built here, plus a vendored evaluation track.**
 This tree builds the tool layer, the jail, the four irreversible tools, the policy seam, the
 audit writer with its hash chain and `verify`, the approval CLI that mints, checks and spends
@@ -379,8 +380,12 @@ no retrieval number may be quoted from it.
 - No network access at test or eval time. No data files or model weights are
   committed; `DATA_CARD.md` (later slice) records every source and licence.
 - Every quoted number resolves to a committed file under `results/`.
-- No file in this repository claims a CI run. The workflow is committed and has
-  never run, because nothing is pushed.
+- No file in this repository claims a CI run's result. The workflow in
+  `.github/workflows/ci.yml` runs on every push, and its status is on
+  the repository's Actions tab rather than asserted here: a status written into a README
+  is stale the next day. Run 1 failed, and it was right to - this README still asserted
+  that nothing had been pushed, which any clone of the published repository contradicts.
+  The commit that carries this sentence is the fix, and the suite it runs is the check.
 - The containment fixtures are defensive. Nothing here is a payload, a working
   exploit or an exploit toolkit: the tests prove the boundary holds, they do not
   demonstrate how to break it.

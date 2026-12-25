@@ -163,6 +163,19 @@ class ComparisonTest(unittest.TestCase):
         self.assertFalse(report["ok"])
         self.assertEqual(report["missing"], ["summary.json"])
 
+    def test_the_machine_fields_are_ignored_so_the_check_runs_elsewhere(self) -> None:
+        """The check has to pass on a machine other than the one that wrote the files.
+
+        The third CI run failed on exactly this: the committed files recorded the sandbox's
+        interpreter, platform and uid, the copy recorded the runner's, and the comparison
+        called it drift. A results file describes the numbers; the machine is context.
+        """
+        from src.stage4.run_stage4 import VOLATILE_KEYS
+
+        for key in ("python_version", "platform", "effective_uid", "generated_at_utc", "git_commit"):
+            with self.subTest(key=key):
+                self.assertIn(key, VOLATILE_KEYS)
+
     def test_the_volatile_fields_are_the_only_ones_ignored(self) -> None:
         stripped = normalise(
             {"generated_at_utc": "x", "git_commit": "y", "count": 3, "nested": {"duration_seconds": 1}}

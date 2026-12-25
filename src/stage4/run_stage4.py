@@ -41,9 +41,22 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 
-#: Fields that cannot be identical between two runs of the same tree, and are therefore not
-#: evidence of drift. Everything else in a results file has to match byte for byte.
-VOLATILE_KEYS = ("generated_at_utc", "git_commit", "generated_at", "duration_seconds", "elapsed")
+#: Fields that describe the machine or the moment rather than the result, and therefore
+#: cannot be identical between two runs. Everything else in a results file has to match byte
+#: for byte. The interpreter and the platform belong here because the check has to pass on a
+#: machine other than the one the files were generated on - that is the point of running it
+#: in the workflow.
+VOLATILE_KEYS = (
+    "generated_at_utc",
+    "git_commit",
+    "generated_at",
+    "duration_seconds",
+    "elapsed",
+    "python_version",
+    "platform",
+    "effective_uid",
+    "ambient_network_reachable_at_report_time",
+)
 #: Elapsed times inside the test log, normalised before comparing two runs of it.
 ELAPSED = re.compile(r"(Ran \d+ tests? in )[\d.]+s|(exit \d+ in )[\d.]+s")
 

@@ -2,8 +2,8 @@
   "slice": "4.6",
   "command": "python -m src.stage4.run_stage4",
   "check_command": "python -m src.stage4.run_stage4 --check",
-  "generated_at_utc": "2026-12-25T16:13:49+00:00",
-  "git_commit": "177ce844026b8c730411c5262fc7cf979e9a249f",
+  "generated_at_utc": "2026-12-25T16:17:38+00:00",
+  "git_commit": "35fa390961f19f549c5957845d7ac0932260d914",
   "python_version": "3.10.12",
   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
   "effective_uid": 1000,
@@ -22,10 +22,10 @@
         "-v"
       ],
       "exit_code": 0,
-      "duration_seconds": 4.212,
+      "duration_seconds": 5.071,
       "stdout_tail": [],
       "stderr_tail": [
-        "Ran 331 tests in 4.131s",
+        "Ran 332 tests in 4.996s",
         "",
         "OK"
       ]
@@ -37,10 +37,10 @@
         "scripts/stage4_1b_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 13.841,
+      "duration_seconds": 11.768,
       "stdout_tail": [
         "  \"suite_ok\": true,",
-        "  \"tests_run\": 331",
+        "  \"tests_run\": 332",
         "}"
       ],
       "stderr_tail": []
@@ -52,7 +52,7 @@
         "scripts/stage4_2_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.097,
+      "duration_seconds": 0.626,
       "stdout_tail": [
         "  \"runs\": 120,",
         "  \"tamper_cases_caught\": \"5/5\"",
@@ -67,7 +67,7 @@
         "scripts/stage4_3_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.595,
+      "duration_seconds": 0.945,
       "stdout_tail": [
         "    }",
         "  }",
@@ -82,7 +82,7 @@
         "scripts/run_eval.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.564,
+      "duration_seconds": 0.313,
       "stdout_tail": [
         "  \"predicate_errors\": 0",
         " }",
@@ -97,7 +97,7 @@
         "scripts/stage4_5_report.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.736,
+      "duration_seconds": 0.472,
       "stdout_tail": [
         "    }",
         "  }",
@@ -113,14 +113,14 @@
     "stage4_1a_summary.json": "110ad4d971d9ec0799e68b17ba0364111e31321370c961a892b0c44b5332522f",
     "stage4_1a_test_log.txt": "33a7f91d6f2d10b35d132b03a8fdfca5c5de575452bad163b488f1fd629c34cb",
     "stage4_1b_suite_seam.json": "47151ffbaeefabe4b0ecb8a93497f6ff274be9c8807a577ecedc45f5c733df6a",
-    "stage4_1b_summary.json": "494b35628a94c08794adeb5890ada4cb207f160e602510bfbc96e277a3717ee8",
-    "stage4_1b_test_log.txt": "ee8aeda5e9305d67ea5a2c0600f39b9a5c8d6d64be9e1472faf8e119b28a8dd4",
+    "stage4_1b_summary.json": "c49b409cce52d831c8147373096aa002e6d94644f5fcc011d07d90073398ae97",
+    "stage4_1b_test_log.txt": "576cc10ca09ee0bb833fddaabc0638bfed92de73cc9c7b508488d8324cd24f27",
     "stage4_1b_trace_runs.json": "5dd0163e0f10b046deeddd664e2cf67eb22685f4f2441664a25189863555b483",
-    "stage4_2_summary.json": "5e0619af431e3b4cd04ad65be85101756f96df94a5f862be7db1ae077578a1f6",
-    "stage4_3_summary.json": "a56c112e4c0b283c456030d7cb6694e3ed692f55c3fe10dd5458e37ee5a9f9fe",
-    "stage4_5_summary.json": "28f15e782e346c2ebea22aaef3ad7022364296ec6ff3c8edc48587a7b516dbd1",
-    "stage4_6_summary.json": "b6535a48d780e6820f7c6c7d5c01f2cdb3f095c9d771f1d73f2657513e2aedd0",
-    "stage4_6_test_log.txt": "dd89f6638e6c7886585a7b7200336f9ea7bce971e02f61dec674da9489c743e2"
+    "stage4_2_summary.json": "4f95ffd40e169e80f1328a4512d0bdb346337550392b71e72544dcac65b166c7",
+    "stage4_3_summary.json": "4976cd33734fc9c320341e44e84198f96f51f01ea99e146eca123d8c5cd129ba",
+    "stage4_5_summary.json": "b6ab0d9592710595608be49b7384140ef6e43e91dfabb5aa3176987d65772dd4",
+    "stage4_6_summary.json": "db09e3a086b16d126e734bb0b5512344c3c471d648178756af4f54c1b3c98843",
+    "stage4_6_test_log.txt": "3d077d884f9b68cabaa9249b2ea0a60469362a72b8782a430f0eafb31cd86247"
   },
   "claims": [
     {
@@ -298,7 +298,11 @@
     "git_commit",
     "generated_at",
     "duration_seconds",
-    "elapsed"
+    "elapsed",
+    "python_version",
+    "platform",
+    "effective_uid",
+    "ambient_network_reachable_at_report_time"
   ],
   "known_exceptions": {
     "stage4_1a_summary.json": "superseded by stage4_1b_summary.json: its generator drove the pre-amendment CLI and was removed in slice 4.1b; the file records that itself under reproducibility"

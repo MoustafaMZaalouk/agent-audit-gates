@@ -305,8 +305,9 @@ without opening anything else.
 
 `--check` is the acceptance the scope names. It copies the tree to a temporary directory,
 regenerates everything there, and compares the result with the committed files, ignoring
-only the fields that cannot match between two runs: the timestamp and the commit each file
-was generated from. It takes a couple of minutes on an ordinary machine - it runs the whole
+only the fields that describe the machine or the moment rather than the result: the
+timestamp, the commit each file was generated from, the interpreter, the platform and the
+effective uid. Every number and every state list has to match. It takes a couple of minutes on an ordinary machine - it runs the whole
 suite and every report twice - so a pause there is the work, not a hang. A number that has drifted from its file, or a table that no longer
 regenerates, fails the check and is named.
 

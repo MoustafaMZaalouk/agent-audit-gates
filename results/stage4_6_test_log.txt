@@ -1,5 +1,5 @@
 $ /usr/bin/python3 -m unittest discover -s tests -t . -v
-exit 0 in 6.923s
+exit 0 in 5.111s
 
 
 test_every_gate_refusal_carries_the_policys_own_reason_class (tests.test_adversarial_controls.CategoryTests) ... ok
@@ -358,6 +358,6 @@ test_write_refuses_non_string_text (tests.test_tools.WriteToolTests) ... ok
 test_write_then_read_roundtrip (tests.test_tools.WriteToolTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 327 tests in 6.819s
+Ran 327 tests in 5.035s
 
 OK

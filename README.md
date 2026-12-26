@@ -384,19 +384,21 @@ no retrieval number may be quoted from it.
 - No file in this repository claims a CI run's result. The workflow in
   `.github/workflows/ci.yml` runs on every push, and its status is on the repository's
   Actions tab rather than asserted here: a status written into a README is stale the next
-  day. Its first two runs both failed, for two different reasons, and both are worth
-  knowing because they are what never having run the workflow buys you. Run 1 failed on a
-  test: this README asserted that nothing had been pushed, and a clone of a published
-  repository contradicts that. Run 2 passed the suite on all three interpreters and then
-  failed on a step that called `scripts/stage4_1a_report.py`, a script removed in slice
-  4.1b - the step had never run, so nothing had noticed. Both are fixed, and
-  `tests/test_workflow.py` now asserts that every command the workflow names exists.
+  day. The first six runs are worth recording, because they are what never having run the
+  workflow buys you. Run 1 failed on a test: this README asserted that nothing had been
+  pushed, and a clone of a published repository contradicts that. Run 2 passed the suite on
+  all three interpreters and then failed on a step that called
+  `scripts/stage4_1a_report.py`, a script removed in slice 4.1b - the step had never run, so
+  nothing had noticed. `tests/test_workflow.py` now asserts that every command the workflow
+  names exists.
 
-  The workflow runs the suite on Python 3.10, 3.11 and 3.12, and the tool taxonomy. It does
-  not run `--check`: that compares committed files byte for byte, and two of them are
-  unittest's own output, which is not identical across interpreters - so in a three-version
-  matrix it fails on files rather than on behaviour, which is what run 5 showed. `--check`
-  stays the acceptance you run locally, and the suite it runs is the same suite.
+  Runs 3, 4 and 5 failed on the step that regenerated every table and compared it with the
+  committed files: on Python 3.12 in runs 3 and 4, and on Python 3.10 in run 5. That step
+  was removed from the workflow rather than made to pass. It compares committed files byte
+  for byte, and two of them are unittest's own output, which is not identical across
+  interpreters, so in a three-version matrix it fails on files rather than on behaviour.
+  `--check` stays the acceptance you run locally, and the suite it runs is the same suite.
+  Run 6 is the first green run: the suite on 3.10, 3.11 and 3.12, and the tool taxonomy.
 - The containment fixtures are defensive. Nothing here is a payload, a working
   exploit or an exploit toolkit: the tests prove the boundary holds, they do not
   demonstrate how to break it.
